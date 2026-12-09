@@ -1055,7 +1055,7 @@ const OSRM_TIMEOUT=3000; /* ms for ALL attempts together; after that the page sw
 async function osrmFoot(a,b){const k=a.join()+'>'+b.join();if(OSC.has(k))return OSC.get(k);
   const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),OSRM_TIMEOUT);
   try{for(const base of OSRM_BASES){if(ac.signal.aborted)break;try{
-    const r=await fetch(`${base}${a[1]},${a[0]};${b[1]},${b[0]}?overview=false&steps=true&alternatives=false`,{signal:ac.signal});if(!r.ok)continue;
+    const r=await fetch(`${base}${a[1]},${a[0]};${b[1]},${b[0]}?overview=full&geometries=geojson&steps=true&alternatives=false`,{signal:ac.signal});if(!r.ok)continue;
     const j=await r.json(),rt=j.routes&&j.routes[0];if(!rt||!rt.legs||!rt.legs[0]||!rt.legs[0].steps)continue;
     const v=rt.distance/Math.max(1,rt.duration);if(rt.distance>80&&(v>2.6||v<.5))continue;
     OSC.set(k,rt);return rt}catch(e){}}}finally{clearTimeout(tm)}
@@ -1069,9 +1069,20 @@ function manInfo(m,name){const t=m.type,mo=m.modifier||'straight',nm=(name||'').
   if(t==='roundabout'||t==='rotary'||t==='roundabout turn')return{ic:'↻',tx:L2('로터리를 돌아 나가요','Go around the roundabout')};
   const T=MTX[mo]||MTX.straight,pre=t==='fork'?L2('갈림길에서 ','At the fork: '):'';
   return{ic:MIC[mo]||'↑',tx:pre+(T[LI()]||T[1])+(nm?(LANG==='ko'?` (${nm})`:LANG==='en'?' onto '+nm:LANG==='vi'?' vào '+nm:`（${nm}）`):'')}}
-function walkCards(rt,target){const out=[];rt.legs[0].steps.forEach(st=>{const m=st.maneuver;if(m.type==='arrive')return;const d=Math.round(st.distance),mo=m.modifier||'straight';
+const geoD=(a,b)=>{const r=Math.PI/180,x=(b[1]-a[1])*r,y=(b[0]-a[0])*r,h=Math.sin(x/2)**2+Math.cos(a[1]*r)*Math.cos(b[1]*r)*Math.sin(y/2)**2;return 12742000*Math.asin(Math.sqrt(h))};
+const geoNear=(g,p)=>{let b=0,bd=1e12;for(let i=0;i<g.length;i++){const d=(g[i][0]-p[0])**2+(g[i][1]-p[1])**2;if(d<bd){bd=d;b=i}}return b};
+/* Douglas-Peucker on a small local metre grid */
+function geoSimp(P,tol){if(P.length<3)return P;const c=Math.cos(P[0][1]*Math.PI/180),M=P.map(p=>[(p[0]-P[0][0])*111320*c,(p[1]-P[0][1])*110540]),keep=new Uint8Array(P.length);keep[0]=keep[P.length-1]=1;
+  const st=[[0,P.length-1]];while(st.length){const[a,b]=st.pop();let mx=0,mi=-1;const vx=M[b][0]-M[a][0],vy=M[b][1]-M[a][1],l2=vx*vx+vy*vy;
+    for(let i=a+1;i<b;i++){const t=l2?Math.max(0,Math.min(1,((M[i][0]-M[a][0])*vx+(M[i][1]-M[a][1])*vy)/l2)):0,d=Math.hypot(M[i][0]-M[a][0]-vx*t,M[i][1]-M[a][1]-vy*t);if(d>mx){mx=d;mi=i}}
+    if(mx>tol&&mi>0){keep[mi]=1;st.push([a,mi],[mi,b])}}return P.filter((_,i)=>keep[i])}
+function segMap(c){const g=c.g;if(!g||g.length<2)return '';let acc=0,e=c.gi||0;const lim=Math.min(1200,(c.m||0)+45);
+  for(let i=(c.gi||0)+1;i<g.length;i++){acc+=geoD(g[i-1],g[i]);e=i;if(acc>=lim)break}
+  const sl=geoSimp(g.slice(c.gi||0,e+1),3);if(sl.length<2||acc<8)return '';
+  return mwFrame({pts:sl.map(p=>({lat:p[1],lng:p[0]}))})}
+function walkCards(rt,target){const out=[],geo=rt.geometry&&Array.isArray(rt.geometry.coordinates)&&rt.geometry.coordinates.length>1?rt.geometry.coordinates:null;rt.legs[0].steps.forEach(st=>{const m=st.maneuver;if(m.type==='arrive')return;const d=Math.round(st.distance),mo=m.modifier||'straight';
     if(out.length&&(m.type==='new name'||m.type==='continue')&&mo==='straight'){out[out.length-1].m+=d;out[out.length-1].s+=st.duration;return}
-    const i=manInfo(m,st.name);out.push({k:'walk',ic:i.ic,tx:i.tx,m:d,s:st.duration,ll:[m.location[1],m.location[0]],target})});
+    const i=manInfo(m,st.name);out.push({k:'walk',ic:i.ic,tx:i.tx,m:d,s:st.duration,ll:[m.location[1],m.location[0]],target,g:geo,gi:geo?geoNear(geo,m.location):0})});
   let rm=0,rs=0;for(let i=out.length-1;i>=0;i--){rm+=out[i].m;rs+=out[i].s;out[i].rm=rm;out[i].rs=rs}return out}
 const fmM=n=>n<1000?Math.round(n)+' m':(n/1000).toFixed(1)+' km',fmT=s=>Math.max(1,Math.round(s/60));
 let SEG=null;
@@ -1102,7 +1113,8 @@ async function spotPhoto(key,f){if(!f)return;flash(L2('사진을 올리는 중�
 function segCard(c,i,n){const key=c.ll?spotKey(c.ll):'',ph=c.k==='walk'||c.k==='walkfb'?spotPh(key):null;
   const dist=c.k==='walk'?`<div class="scm"><b>${fmM(c.m)}</b><small>${L5('걸은 뒤 다음 안내 · 약 '+fmT(c.s)+'분','then next turn · ~'+fmT(c.s)+' min','歩いたら次の案内・約'+fmT(c.s)+'分','走完后下一步提示·约'+fmT(c.s)+'分钟','sau đó hướng dẫn tiếp · khoảng '+fmT(c.s)+' phút')}</small></div>`:c.k==='walkfb'?`<div class="scm"><b>≈ ${fmM(c.m)}</b><small>${L5('추정 거리 · 약 '+fmT(c.s)+'분','estimated · ~'+fmT(c.s)+' min','推定距離・約'+fmT(c.s)+'分','估算距离·约'+fmT(c.s)+'分钟','khoảng cách ước tính · khoảng '+fmT(c.s)+' phút')}</small></div>`:c.k==='ride'?`<div class="scm">${c.min?`<b>~${c.min} ${L2('분','min')}</b>`:''}<small>${L2('추정 시간','estimated time')}</small></div>`:'';
   const rem=c.k==='walk'?`<div class="scr">📍 ${L5(`${c.target}까지 ${fmM(c.rm)} 남음 · 약 ${fmT(c.rs)}분`,`${fmM(c.rm)} left to ${c.target} · ~${fmT(c.rs)} min`,`${c.target}まであと${fmM(c.rm)}・約${fmT(c.rs)}分`,`距${c.target}还有${fmM(c.rm)}·约${fmT(c.rs)}分钟`,`Còn ${fmM(c.rm)} đến ${c.target} · khoảng ${fmT(c.rs)} phút`)}</div>`:'';
-  const top=ph?`<div class="scp"><img src="${esc(ph.src)}" alt=""><div class="ov">${c.ic} ${c.k==='walk'?fmM(c.m):''}</div><span class="vf${ph.ok?'':' c'}" data-keep>${ph.ok?'✓ '+L2('현장 확인됨','Verified'):'📷 '+L2('제보 사진 · 검수 대기','Community photo · pending review')}</span></div>`:`<div class="sci">${c.ic}</div>`;
+  const top0=ph?`<div class="scp"><img src="${esc(ph.src)}" alt=""><div class="ov">${c.ic} ${c.k==='walk'?fmM(c.m):''}</div><span class="vf${ph.ok?'':' c'}" data-keep>${ph.ok?'✓ '+L2('현장 확인됨','Verified'):'📷 '+L2('제보 사진 · 검수 대기','Community photo · pending review')}</span></div>`:`<div class="sci">${c.ic}</div>`;
+  const mapH=c.k==='walk'?segMap(c):'',top=mapH?mapH+(ph?top0:''):top0;
   return `<div class="sc">${top}<div class="scb">${ph?'':''}<p class="sct">${esc(c.tx)}</p>${c.k==='ride'?`<p class="scd">${esc(c.d)}</p>`:''}${dist}${rem}${!ph&&(c.k==='walk'||c.k==='walkfb')?phBtn(key):''}${c.k==='walkfb'?`<p class="scd">${L2('실시간 도보 경로를 불러오지 못했어요. 아래 네이버 지도로 확인하세요.','Live walking route not available. Please check the Naver Map route below.')}</p>`:''}</div></div>`}
 function segPage(){if(!SEG){location.hash='#/trip';return}const{a,b,city,back,cards}=SEG;
   document.title=nmL(a)+' → '+nmL(b)+' · PathPal Korea';
