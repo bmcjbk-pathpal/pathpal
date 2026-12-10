@@ -232,7 +232,7 @@ body.dirs .mk{display:none}.dr{display:inline-block;font-size:13px;color:var(--m
  header.nav{padding:10px 16px}header.nav .pill{display:none}
  nav.tabbar{position:fixed;left:0;right:0;bottom:0;top:auto;height:auto;z-index:30;background:#fff;border-top:1px solid var(--line);padding:6px 10px calc(6px + env(safe-area-inset-bottom,0px));margin:0;box-shadow:0 -4px 16px rgba(0,0,0,.05)}
  nav.tabbar .seg{display:flex;width:100%;background:none;border:0;padding:0;gap:0;margin:0;box-shadow:none;border-radius:0}
- nav.tabbar .seg button{flex:1;background:none;border-radius:12px;padding:11px 4px;font-size:13.5px;font-weight:600;color:var(--mut);box-shadow:none}
+ nav.tabbar .seg button{flex:1;background:none;border-radius:12px;padding:11px 4px;font-size:13.5px;font-weight:600;color:var(--mut);box-shadow:none}.tabbar #tb button{flex:1 1 auto;padding-left:6px;padding-right:6px}.tabbar .seg button{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:clip}.tabbar .seg button span{white-space:nowrap}
  nav.tabbar .seg button[aria-pressed=true]{color:var(--teal2);background:#f0efea;font-weight:800}
  main{padding-bottom:40px}
  .hero h1.big{font-size:clamp(30px,9vw,40px)}
@@ -532,8 +532,10 @@ const gps=()=>new Promise(ok=>{if(!navigator.geolocation)return ok(null);let d=0
 const hav=(a,b)=>{const r=Math.PI/180,x=(b.lat-a.lat)*r,y=(b.lng-a.lng)*r,h=Math.sin(x/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(y/2)**2;return 12742000*Math.asin(Math.sqrt(h))};
 
 function render(){const h=location.hash.slice(2),r=R.find(x=>x.id===h);if(location.hash!==CURH){PREVH=CURH;CURH=location.hash;if(r){if(PREVH===null)RBACK=null;else if(!R.some(x=>'#/'+x.id===PREVH)&&PREVH!=='#/seg')RBACK=PREVH}}if(!r||EDL!==r.id){editing=false;EDI=-1;HELPO=false;hwClose()}EDL=r?r.id:null;stayClose();const lnd=(h===''&&!FV.started)||h==='start',bld=h.startsWith('build/');WZ.tok++;if(!lnd&&!bld)FV.started=1;r?page(r):lnd?landing():bld?wizard(+h.slice(6)||1,0):h.startsWith('zc/')?zcPage(h.slice(3)):h.startsWith('sp/')?spPage(h.slice(3)):h==='guides'?guides():h==='seg'?segPage():h==='trip'?tripView():h==='tours'?tours():feed();document.body.classList.toggle('feed',!r&&h!=='seg');document.body.classList.toggle('home',false);document.body.classList.toggle('wz',lnd||bld);document.body.classList.toggle('dirs',!!r||h==='seg');document.body.classList.toggle('trip',false);document.body.classList.toggle('wide',false);renderTabs();window.scrollTo(0,0)}
-function renderTabs(){const h=location.hash.slice(2),r=R.find(x=>x.id===h),tabs=[['피드',''],['내 일정','#/trip'],['공항·역 길안내','#/guides']];const cur=(r||h==='guides'||h==='seg')?2:h==='trip'?1:0;
-$('tb').innerHTML=tabs.map((t,i)=>`<button aria-pressed="${i===cur}" onclick="location.hash='${t[1]}'"><span>${t[0]}</span>${i===1&&SP.length?`<em class="cnt">${SP.length}</em>`:''}${i===2&&recRoutes().length?`<em class="cnt">${recRoutes().length}</em>`:''}</button>`).join('')}
+function renderTabs(){const h=location.hash.slice(2),r=R.find(x=>x.id===h),tabs=[['피드',''],['내 일정','#/trip'],['데이 프로그램','#/tours'],['길찾기','#/guides']];const cur=h==='tours'?2:(r||h==='guides'||h==='seg')?3:h==='trip'?1:0;
+$('tb').innerHTML=tabs.map((t,i)=>`<button aria-pressed="${i===cur}" onclick="location.hash='${t[1]}'"><span>${t[0]}</span>${i===1&&SP.length?`<em class="cnt">${SP.length}</em>`:''}${i===3&&recRoutes().length?`<em class="cnt">${recRoutes().length}</em>`:''}</button>`).join('');fitTabs()}
+function fitTabs(){const bs=[...document.querySelectorAll('#tb button')];if(!bs.length)return;const sps=bs.map(b=>b.querySelector('span')).filter(Boolean);sps.forEach(sp=>sp.style.fontSize='');if(!document.getElementById('tb').clientWidth)return;let f=parseFloat(getComputedStyle(sps[0]).fontSize)||13.5;const over=()=>bs.some(b=>b.scrollWidth>b.clientWidth+0.5);while(f>8.5&&over()){f-=0.5;sps.forEach(sp=>sp.style.fontSize=f+'px')}}
+window.addEventListener('resize',()=>fitTabs());(function(){const t=document.getElementById('tb');if(t&&window.MutationObserver){let q=0;new MutationObserver(()=>{if(q)return;q=setTimeout(()=>{q=0;fitTabs()},60)}).observe(t,{childList:true,characterData:true,subtree:true})}})();
 const TC={culture:'역사·문화',food:'먹거리',night:'야경',exp:'체험',photo:'사진'};
 const TI={culture:'🏯',food:'🥢',night:'🌙',exp:'🎨',photo:'📸'};
 // 아래 상품은 화면 구성을 보기 위한 예시예요. 실제 서비스에서는 제휴 여행사의 상품 정보와 가격이 들어가요.
