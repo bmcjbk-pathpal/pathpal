@@ -434,7 +434,7 @@ details.crl{margin-top:14px;font-size:12.5px;color:#6b7078}details.crl summary{c
 
 .trw{display:flex;gap:6px;align-items:flex-start;margin:-2px 0 2px}.trw small{flex:0 0 auto;font-size:10px;font-weight:700;color:#6b7078;background:#e9eef7;border-radius:6px;padding:3px 5px;margin-top:6px}.trw .trp{flex:1;min-width:0;font-size:12px!important;color:#4b5563;background:#fafbfd;padding:6px 8px!important;border-radius:8px!important}.trw textarea.trp{min-height:40px!important}
 details.trm{font-size:12px}details.trm summary{cursor:pointer;color:#6b7078;margin:2px 0 4px}
-.spu{list-style:none;margin:6px 0;padding:0}.spi{display:flex;align-items:center;gap:4px;border-top:1px solid var(--line)}.spi:first-child{border-top:0}.spl{flex:1;min-width:0;text-align:left;background:none;border:0;font:inherit;cursor:pointer;padding:8px 0;color:inherit}.spl b{display:block;font-size:13.5px;white-space:normal;overflow-wrap:anywhere}.spl small{color:var(--mut);font-size:12px}.spl:hover b{text-decoration:underline}.spw{margin-top:6px}.sx{border:0;background:none;color:var(--mut);cursor:pointer;font:inherit;font-size:15px;line-height:1;padding:0 4px}.sx.all{display:block;font-size:12px;text-decoration:underline;padding:6px 0;margin:2px 0 8px}</style>
+.spu{list-style:none;margin:6px 0;padding:0}.spi{display:flex;align-items:center;gap:4px;border-top:1px solid var(--line)}.spi:first-child{border-top:0}.spl{flex:1;min-width:0;text-align:left;background:none;border:0;font:inherit;cursor:pointer;padding:8px 0;color:inherit}.spl b{display:block;font-size:13.5px;white-space:normal;overflow-wrap:anywhere}.spl small{color:var(--mut);font-size:12px}.spl:hover b{text-decoration:underline}.spw{margin-top:6px}.sx{border:0;background:none;color:var(--mut);cursor:pointer;font:inherit;font-size:15px;line-height:1;padding:0 4px}.sx.all{display:block;font-size:12px;text-decoration:underline;padding:6px 0;margin:2px 0 8px}.npl{display:block;font-weight:700;font-size:13px;margin:10px 0 4px}.npsel{width:100%;padding:12px 14px;border:1.5px solid var(--line,#d9d6cf);border-radius:14px;background:#fff;font:inherit;margin-bottom:8px}</style>
 <!-- Travelpayouts -->
 <script nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2">
   (function () {
@@ -521,7 +521,8 @@ async function sbLoad(){if(!SB)return;try{const q=await SB.from(SB_TABLE).select
 async function sbIns(row){if(!SB)throw new Error('offline');const r=await SB.from(SB_TABLE).insert(row);if(r.error)throw r.error}
 async function sbUp(blob,path){if(!SB)throw new Error('offline');const u=await SB.storage.from(SB_BUCKET).upload(path,blob,{contentType:'image/jpeg',cacheControl:'31536000',upsert:false});if(u.error)throw u.error;return SB.storage.from(SB_BUCKET).getPublicUrl(path).data.publicUrl}
 /* shrink a phone photo before upload: max 1200px wide, JPEG quality 0.8 */
-function shrink(f){return new Promise((ok,no)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const k=Math.min(1,1200/im.width),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?ok(b):no(new Error('encode')),'image/jpeg',.8)};im.onerror=()=>no(new Error('image'));im.src=u})}
+function shrink(f){const old=()=>shrinkOld(f);if(!window.createImageBitmap||f.size<1000000)return old();return createImageBitmap(f,{resizeWidth:1200,resizeQuality:'medium'}).then(bm=>new Promise((ok,no)=>{const c=document.createElement('canvas');c.width=bm.width;c.height=bm.height;c.getContext('2d').drawImage(bm,0,0);try{bm.close()}catch(e){}c.toBlob(b=>b?ok(b):no(new Error('encode')),'image/jpeg',.8)})).catch(old)}
+function shrinkOld(f){return new Promise((ok,no)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const k=Math.min(1,1200/im.width),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?ok(b):no(new Error('encode')),'image/jpeg',.8)};im.onerror=()=>no(new Error('image'));im.src=u})}
 const blobData=b=>new Promise(ok=>{const fr=new FileReader();fr.onload=()=>ok(fr.result);fr.readAsDataURL(b)});
 const safeKey=k=>String(k).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60);
 /* GPS anchor ("I'm here") kept in storage so a camera round-trip can't lose it */
@@ -1295,6 +1296,8 @@ function go(id,dv){HELPO=false;const o0=pos[id]||0;pos[id]=Math.max(0,o0+dv);if(
 
 // Creator mode (code-gated): steps + photos are saved to Supabase so every visitor sees them
 let ADIR='straight',NPF=null;
+function posOpts(r){const n=r.steps.length,o=[];for(let k=0;k<=n;k++){const lab=k===0?L2('맨 앞에 넣기','At the very start'):k===n?L2('맨 끝에 넣기','At the end'):`${L2(k+'단계 뒤','After step '+k)} · ${(stT(r.steps[k-1],'t')||'').slice(0,18)}`;o.push(`<option value="${k}"${k===n?' selected':''}>${esc(lab)}</option>`)}return o.join('')}
+
 function crBox(r){if(isCr())return `<button class="btn ghost" onclick="editing=!editing;EDI=-1;page(R.find(x=>x.id==='${r.id}'))" data-keep>${editing?L2('편집 닫기','Close editing'):L2('편집 열기 (제작자)','Open editing (creator)')}</button>${editing?`<button class="btn ghost" onclick="crOut('${r.id}')" data-keep>${L2('제작자 모드 끄기','Leave creator mode')}</button>`:''}`;
   return `<details class="crl"><summary>${L2('제작자 로그인','Creator login')}</summary><input type="password" id="crc" placeholder="creator code" autocomplete="off"><button class="btn ghost" onclick="crLogin('${r.id}')">${L2('확인','OK')}</button></details>`}
 function sugBox(r){return `<div class="box" data-keep><h3>${L2('순서·위치 의견 남기기','Suggest a better order or spot')}</h3><p class="note" style="margin:0 0 8px">${L2('길이 바뀌었거나 순서가 이상하면 알려 주세요. 제작자가 확인한 뒤 반영해요.','Tell us if the route changed or the order looks wrong. A creator will review it.')}</p>
@@ -1318,7 +1321,7 @@ function edCard(r,s,i,A){const d=s.distance&&s.distance.m,isA=A&&A.rid===r.id&&A
 function editor(r){const A=anc();
   return `<div class="box" style="margin-top:0"><h3>${L2('단계','Steps')} (${r.steps.length})</h3>${r.steps.map((s,i)=>edCard(r,s,i,A)).join('')}
   <div class="addb"><h3 style="margin:14px 0 6px">${L2('단계 추가','Add step')}</h3><div class="chips adr">${Object.keys(DL.ko).map(k=>`<button class="chip" aria-pressed="${k===ADIR}" onclick="adr('${k}',this)">${DL.ko[k]}</button>`).join('')}</div>
-  <input type="text" id="nt" placeholder="${L2('한 줄 제목 (예: 개찰구를 나와 왼쪽)','One line (e.g. Exit the gate, turn left)')}"><label class="fl big" data-keep>📷 <span id="npn">${L2('사진 선택','Choose photo')}</span><input type="file" accept="image/*" capture="environment" hidden onchange="npSel(this)"></label>
+  <label class="npl" for="npos" data-keep>${L2('넣을 위치','Insert position')}</label><select id="npos" class="npsel" data-keep>${posOpts(r)}</select><input type="text" id="nt" placeholder="${L2('한 줄 제목 (예: 개찰구를 나와 왼쪽)','One line (e.g. Exit the gate, turn left)')}"><label class="fl big" data-keep>📷 <span id="npn">${L2('사진 선택','Choose photo')}</span><input type="file" accept="image/*" capture="environment" hidden onchange="npSel(this)"></label>
   <button class="btn" onclick="add('${r.id}')">${L2('단계 추가','Add step')}</button></div>
   <p class="note">${L2('저장하면 바로 모든 방문자에게 보여요. 사진은 가로 1200px로 줄여 올려요.','Saved steps are shown to every visitor. Photos are resized to 1200px wide.')}</p></div>`}
 function adr(k,b){ADIR=k;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))}
@@ -1348,7 +1351,8 @@ async function upStep(r,j,f){flash(L2('사진을 올리는 중…','Uploading ph
   const st=r.steps[j],first=!phs(st).length,a=phs(st).map(x=>({u:x.u,c:x.c||''}));a.push({u:url,c:''});st.photos=a;st.photo=a[0].u;if(first&&r.kind!=='howto')await autoDist(r,j);return true}
 async function pho(id,i,f){if(!f)return;const r=R.find(x=>x.id===id);if(await upStep(r,i,f))save(r)}
 async function add(id){const r=R.find(x=>x.id===id),t=(($('nt')||{}).value||'').trim();if(!t){flash(L2('제목을 먼저 입력해 주세요.','Please enter a title first.'));return}
-  r.steps.push({dir:ADIR,t,d:''});const j=r.steps.length-1;if(NPF){await upStep(r,j,NPF)}else{const A=anc();if(!A||A.rid!==id)ancPut({rid:id,i:j,t:Date.now(),g:await gps()})}NPF=null;ADIR='straight';const nst=r.steps[j];if(/[가-힣]/.test(t)){save(r,0,1);trStep(r,nst,'t')}else save(r)}
+  const sel=$('npos'),n0=r.steps.length;let pos=sel?parseInt(sel.value,10):n0;if(!(pos>=0&&pos<=n0))pos=n0;const atEnd=pos===n0;
+  r.steps.splice(pos,0,{dir:ADIR,t,d:''});const j=pos;if(NPF){await upStep(r,j,NPF)}else if(atEnd){const A=anc();if(!A||A.rid!==id)ancPut({rid:id,i:j,t:Date.now(),g:await gps()})}NPF=null;ADIR='straight';const nst=r.steps[j];if(/[가-힣]/.test(t)){save(r,0,1);trStep(r,nst,'t')}else save(r)}
 
 function help(id){
   const r=R.find(x=>x.id===id),d=document.createElement('div');d.className='sheet';d.setAttribute('role','dialog');d.onclick=e=>{if(e.target===d)d.remove()};
