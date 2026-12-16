@@ -523,10 +523,6 @@ body.hmpg main{max-width:560px;padding:0 0 40px}
 .hic{display:flex;flex-direction:column;align-items:center;gap:7px;border:0;background:none;color:#F2F3F4;font:600 12.5px 'Inter Tight','Noto Sans KR',sans-serif;cursor:pointer;padding:0;text-align:center}
 .hico{width:56px;height:56px;border-radius:16px;background:#1F2226;display:grid;place-items:center}
 .hico svg{width:26px;height:26px}
-.hbn{display:grid;grid-template-columns:1fr auto;column-gap:10px;width:100%;text-align:left;border:0;border-radius:14px;background:#5E9E8E;color:#fff;padding:14px 16px;margin:0 0 14px;cursor:pointer;font:inherit}
-.hbn b{grid-column:1;font-size:16px}
-.hbn small{grid-column:1;font-size:13px;opacity:.92}
-.hbn i{grid-column:2;grid-row:1/span 2;align-self:center;font-style:normal;font-size:24px}
 .hls{background:#1F2226;border-radius:14px;overflow:hidden}
 .hrw{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:none;color:#F2F3F4;padding:14px 16px;border-top:1px solid #2a2e33;cursor:pointer;font:inherit}
 .hrw:first-child{border-top:0}
@@ -564,6 +560,24 @@ body.hmpg main{max-width:560px;padding:0 0 40px}
 #app .ktlk b{font-size:17px;display:block}
 #app .ktlk span.kts{display:block;flex:none;background:none!important;border:0!important;padding:0!important;border-radius:0!important;box-shadow:none!important}#app .ktlk span.kts{color:rgba(255,255,255,.88);font-size:13.5px;line-height:1.45}
 #app .ktlk em{font-style:normal;justify-self:start;margin-top:6px;background:#fff;color:#15181e;border-radius:999px;padding:7px 14px;font-weight:700;font-size:13px}
+</style>
+<style id="rtpcss">
+/* Route & Walk-me-there screens: compact top, big photo, fixed bottom bar */
+body.dirs #app .bkb{display:none}
+body.dirs #app>.back{margin:0 0 2px;padding:4px 0;font-size:14px;min-height:0}
+body.dirs #app>h2{font-size:15px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0 0 8px;font-weight:700;letter-spacing:0;color:#5b6470}
+body.dirs #app>.dr,body.dirs #app>.cnt,body.dirs #app>.chips+.cnt{display:none}
+body.dirs .cnt{display:none}
+body.dirs .bar{margin-bottom:8px}
+body.dirs .turn{grid-template-columns:40px 1fr;gap:10px;margin-bottom:8px}
+body.dirs .turn .ar{height:40px;font-size:22px;border-radius:12px}
+body.dirs .turn b{font-size:17px;line-height:1.35}
+body.dirs .stage img{max-height:62vh;object-fit:contain;background:#000}
+body.dirs .stage svg{max-height:30vh}
+body.dirs .mwf{height:56vh}
+body.dirs .nv{position:fixed;left:0;right:0;bottom:0;z-index:60;max-width:760px;margin:0 auto;display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #e4e2dc;box-shadow:0 -6px 18px rgba(0,0,0,.08)}
+body.dirs .nv .btn{margin:0}
+body.dirs #app{padding-bottom:96px}
 </style>
 </head>
 <body>
@@ -1247,7 +1261,7 @@ function setCity(c){city=c;HB.res=null;HB.msg='';guides()}
 function page(r){
   const L=view[r.id]||r.lang,key=r.id+'|'+L,src=L===r.lang?{steps:r.steps}:cache[key],fbv=get('fb:'+r.id);
   document.title=(r.kind==='howto'?r.title:r.from+' → '+r.to)+' · Nawagaja';
-  $('app').innerHTML=`<button class="back" onclick="location.hash='${RBACK==null?'#/guides':(RBACK||'#/')}'" data-keep>${RBACK==null||RBACK==='#/guides'?L2('← 안내 목록','← Directions list'):L2('← 이전 화면','← Back')}</button>
+  $('app').innerHTML=`<button class="back" onclick="location.hash='${RBACK==null?'#/guides':(RBACK||'#/')}'" data-keep>${RBACK==null||RBACK==='#/guides'?L2('← 안내 목록','← Directions list'):L5('✕ 길안내 닫기','✕ Close directions','✕ 案内を閉じる','✕ 关闭导航','✕ Đóng chỉ đường')}</button>
   <h2>${r.kind==='howto'?'🎫 '+hwT(r):esc(r.from)+' → '+esc(r.to)}</h2><span class="dr">${r.kind==='howto'?'방향 화살표 안내':'도보 가이드 · 현장 표지판을 함께 확인하세요'}</span>
   <div class="chips" role="group" aria-label="언어" style="${LANG!=='ko'?'display:none':''}">${Object.keys(NAMES).map(l=>`<button class="chip" aria-pressed="${L===l}" onclick="setLang('${r.id}','${l}')">${NAMES[l]}</button>`).join('')}
   <span id="tstat" style="font-size:12.5px;color:var(--mut)">${busy[key]?'AI로 번역하는 중…':''}</span></div>
@@ -1396,7 +1410,7 @@ function hubMini(r){const n=r.steps.length,i=Math.min(HBI,n-1),st=r.steps[i],tr=
 function hbxT(id){HBX=HBX===id?'':id;HBI=0;segPage()}
 function hbxG(d){const r=R.find(x=>x.id===HBX);if(!r)return;HBI=Math.max(0,Math.min(r.steps.length-1,HBI+d));segPage()}
 function hubEdit(rid,si){location.hash='#/'+rid;setTimeout(()=>{const r=R.find(x=>x.id===rid);if(r&&isCr()){editing=true;EDI=si;page(r)}},250)}
-const segBtns=(i,n,back)=>`<button class="btn big" onclick="${i===n-1?`${SEG&&SEG.last?'fdbAuto();':''}location.hash='${back||'#/trip'}'`:`go('seg',1)`}" data-keep>${i===n-1?L2('완료','Done'):L2('여기까지 왔어요 · 다음','I’m here · next')}</button>${i>0?`<button class="btn ghost" onclick="go('seg',-1)" data-keep>${L2('← 이전','← Previous')}</button>`:''}`;
+const segBtns=(i,n,back)=>`<div class="nv"><button class="btn ghost nvp" ${i>0?'':'disabled'} onclick="go('seg',-1)" data-keep>${L5('← 이전','← Back','← 前へ','← 上一步','← Trước')}</button><button class="btn big nvn" onclick="${i===n-1?`${SEG&&SEG.last?'fdbAuto();':''}location.hash='${back||'#/trip'}'`:`go('seg',1)`}" data-keep>${i===n-1?L5('완료','Done','完了','完成','Xong'):L5('여기까지 왔어요 · 다음 →','I’m here · Next →','ここまで来た · 次へ →','我到了 · 下一步 →','Tôi đã đến · Tiếp →')}</button></div>`;
 function segSync(){const cs=SEG&&SEG.cards;if(!cs)return;const n=cs.length,i=Math.min(pos.seg||0,n-1),sc=document.querySelector('#app .sc .scb');if(!sc||!document.querySelector('#app .mwf')||!cs[i].g){segPage();return}
   SEGNM=1;let h;try{h=segCard(cs[i],i,n)}finally{SEGNM=0}const t=document.createElement('div');t.innerHTML=h;const nb=t.querySelector('.scb');if(nb)sc.innerHTML=nb.innerHTML;
   document.querySelectorAll('#app .bar i').forEach((e,k)=>e.className=k<=i?'on':'');const cn=document.querySelector('#app div.cnt');if(cn)cn.textContent=(i+1)+' / '+n;const bt=document.getElementById('sgBtn');if(bt)bt.innerHTML=segBtns(i,n,SEG.back);try{trTree(document.getElementById('app'))}catch(e){}}
@@ -1974,7 +1988,7 @@ function edOpen(id,mode,i){const p=PST[id];EDM={id,mode,i,zid:'',res:null,busy:0
 function edLg(ref,x,city){const g=ref&&ref.ll&&x.ll?legInfo(ref,x,city):null;if(!g||g.k==='u')return '';const km=g.m<1000?g.m+'m':(g.m/1000).toFixed(1)+'km';return g.k==='w'?L5('도보 ','Walk ','徒歩 ','步行 ','Đi bộ ')+g.min+u('m')+' · '+km:L5('택시 ','Taxi ','タクシー ','出租车 ','Taxi ')+g.tmin+u('m')+' · '+km}
 function edDraw(){const E=EDM,m=document.getElementById('esh');if(!E||!m)return;const {id,mode,i}=E,p=PST[id],S=edS(id),used=new Set(S.map(q=>q.x.n)),ref=S[i].x,ref2=mode==='add'&&S[i+1]?S[i+1].x:null;
   const mid=x=>{let d=0;if(ref.ll&&x.ll){d=zgeo(ref.ll,x.ll);if(ref2&&ref2.ll)d=(d+zgeo(ref2.ll,x.ll))/2}return d};
-  const ok=x=>x.ll&&!used.has(x.n)&&cityOf(x)===p.city&&!/노래방|PC방|찜질방|바 골목|바 거리/.test(x.n);
+  const ok=x=>x.ll&&!x.hike&&!used.has(x.n)&&cityOf(x)===p.city&&!/노래방|PC방|찜질방|바 골목|바 거리/.test(x.n);
   let list=Object.values(SALL).filter(ok);list=E.zid?list.filter(x=>x.z===E.zid).slice(0,12):list.map(x=>({x,d:mid(x)})).sort((a,b)=>a.d-b.d).slice(0,3).map(o=>o.x);
   const row=(x,sub,fn)=>{const lg=edLg(ref,x,p.city);return `<button class="eop" onclick="${fn}"><div><b data-keep>${esc(mainN(x))}</b><small data-keep>${esc(sub!==undefined?sub:subN(x))}</small></div><span data-keep>${lg}</span></button>`};
   const zs=ZONES.filter(z=>z.c===p.city).map(z=>`<button class="chip" aria-pressed="${E.zid===z.id}" onclick="edZone('${z.id}')">${esc(z.n)}</button>`).join('');
@@ -2502,7 +2516,6 @@ function homePage(){document.title='Nawagaja — First Trip to Korea: Incheon Ai
  <div class="hst"><b>${esc(l1)}</b>${bar}<small>${esc(l2)}</small></div>
  <div class="hph"><img src="${ph}" alt="" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=()=>this.remove();this.src='${hImg(CITYIMG[city])||IMG.gbg}'"></div>
  <div class="hics">${icon('dir',L5('길찾기','Directions','道案内','路线','Chỉ đường'),"location.hash='#/guides'")}${icon('today',L5('오늘','Today','今日','今日','Hôm nay'),"location.hash='#/today'")}${icon('walk','Walk me there',`homeWalk('${pid}')`)}${icon('taxi',L5('택시 카드','Taxi card','タクシーカード','出租车卡','Thẻ taxi'),`homeTaxi('${pid}')`)}</div>
- <button class="hbn" onclick="ktGo('all')" data-keep><b>K-unique tours</b><small>${L5('이번 주말, 한국 사람처럼 놀아 보세요','Do what Koreans do this weekend','今週末は韓国人のように遊ぼう','这个周末像韩国人一样玩','Cuối tuần này, chơi như người Hàn')}</small><i aria-hidden="true">›</i></button>
  <div class="hls">${rows}</div></div>${menu}`}
 
 /* ---------- Inner pages ---------- */
@@ -2530,6 +2543,76 @@ function backInfo(h,r){const HOME=['',L5('홈','Home','ホーム','首页','Tran
  if(h.startsWith('sp/'))return ['#/trip',L5('내 일정','My trip','マイトリップ','我的行程','Chuyến đi của tôi')];
  return HOME}
 function addBack(h,r){const app=$('app');if(!app||app.querySelector(':scope>.bkb'))return;const [to,lab]=backInfo(h,r);app.insertAdjacentHTML('afterbegin',`<div class="bkb" data-keep><button onclick="location.hash='${to}'">‹ ${lab}</button></div>`)}
+
+/* ===== Hiking day posts (Picks) ===== */
+(function(){
+const NKX='요금과 이용 조건은 가게마다 달라요 · 현장 확인 필요';
+const HK=[
+// n, en, ja, zh, d(ko), stay, lat, lng, zone, note
+['북한산 숨은벽 산행','Bukhansan hike: Sumeunbyeok → Baegundae','北漢山登山：スムンビョク→白雲台','北汉山登山：隐壁→白云台','밤골에서 숨은벽 능선을 타고 백운대(836m)에 오른 뒤 우이동으로 내려와요. 양쪽이 절벽인 바위 능선이라 경험자용이에요.',360,37.6470,126.9780,'z15','등산화·장갑 필수 · 비·눈 오는 날은 피하세요'],
+['우이동 산행 뒤풀이 골목','Post-hike pajeon & makgeolli in Ui-dong','牛耳洞の下山後グルメ通り（チヂミ＆マッコリ）','牛耳洞下山美食街（煎饼与米酒）','북한산우이역 앞 등산로 입구 식당가. 하산 후 파전·두부김치에 막걸리 한잔이 한국 등산의 정석이에요.',70,37.6625,127.0122,'z15',NKX],
+['스파렉스 동대문','Spa Rex Dongdaemun (jjimjilbang)','スパレックス東大門（チムジルバン）','Spa Rex东大门（汗蒸房）','동대문역사문화공원역 14번 출구 앞 24시간 찜질방. 온탕과 찜질방에서 산행 피로를 풀어요.',150,37.5690,127.0095,'z1','24시간 · 요금은 현장 확인'],
+['족두리봉 산행','Easy Bukhansan hike: Jokduri Peak','北漢山の軽登山：チョクトゥリ峰','北汉山轻松登山：簇头里峰','불광역 근처에서 출발해 족두리봉까지 오르는 짧은 코스. 북한산 능선과 서울 시내가 한눈에 보여요.',100,37.6150,126.9300,'z15',''],
+['금정산 고당봉 산행','Geumjeongsan hike: Beomeosa → Godangbong','金井山登山：梵魚寺→姑堂峰','金井山登山：梵鱼寺→姑堂峰','범어사에서 북문을 지나 금정산 정상 고당봉(801m)에 오른 뒤 산성마을로 내려와요.',300,35.2744,129.0670,'z11','등산화 필수 · 하산은 산성마을 쪽이에요'],
+['금정산성마을','Geumjeong Sanseong Village (goat stew & makgeolli)','金井山城マウル（黒ヤギ料理＆マッコリ）','金井山城村（黑山羊与米酒）','산성 안 먹거리 마을. 흑염소 불고기와 전통 산성막걸리가 유명해요.',80,35.2488,129.0070,'z11',NKX],
+['허심청','Heosimcheong Spa (Dongnae hot springs)','虚心庁（東莱温泉）','虚心厅（东莱温泉）','동래 온천장의 대형 온천. 산행 뒤 따뜻한 온천물에 몸을 풀어요.',150,35.2200,129.0835,'z11','요금·운영시간은 현장 확인'],
+['금정산성 산성길','Geumjeong Fortress easy walk','金井山城の城壁道さんぽ','金井山城城墙步道','산성 성곽을 따라 완만하게 걷는 초급 코스. 산성마을까지 이어져요.',150,35.2186,129.0160,'z11',''],
+['남산 삼릉-금오봉 산행','Namsan hike: Samneung → Geumobong','南山登山：三陵→金鰲峰','南山登山：三陵→金鳌峰','삼릉 소나무숲에서 출발해 마애불을 지나 금오봉(468m)에 올랐다 돌아와요. 산 전체가 노천 박물관이에요.',220,35.7965,129.2090,'z9','등산화 권장 · 물을 챙기세요'],
+['삼릉고향손칼국수','Samneung Gohyang Kalguksu','三陵コヒャン手打ちカルグクス','三陵故乡手擀刀削面','삼릉 입구 앞 손칼국수집. 해물파전·도토리묵에 막걸리를 곁들이기 좋아요.',60,35.7948,129.2056,'z9','08:30~20:30 · 연중무휴'],
+['더케이호텔경주 스파월드','The-K Hotel Gyeongju Spa World (hot spring)','ザ・ケイホテル慶州 スパワールド（温泉）','The-K酒店庆州水疗世界（温泉）','보문 쪽 호텔의 천연 온천 스파. 산행 뒤 온천욕으로 푹 쉬어요.',150,35.8370,129.2910,'z8','06:00~21:00 · 매주 월요일 휴무'],
+['남산 용장골 산행','Easy Namsan hike: Yongjanggol Valley','南山の軽登山：茸長谷','南山轻松登山：茸长谷','용장골 계곡을 따라 걷는 완만한 코스. 계곡과 소나무숲이 좋아요.',80,35.7790,129.2000,'z9','']];
+const LE={'북한산 숨은벽 산행':[37.6631,127.0119],'금정산 고당봉 산행':[35.2488,129.0070],'금정산성 산성길':[35.2488,129.0070]};
+HK.forEach(a=>{SALL[a[0]]={le:LE[a[0]],n:a[0],en:a[1],d:a[4],stay:a[5],ll:[a[6],a[7]],z:a[8],note:a[9]||undefined,hike:/산행|산성길/.test(a[0])?1:0};NMX[a[0]]=[a[2],a[3]]});
+I18N_ROWS.push(
+ ['산행','Hiking day','登山の日','登山日','Ngày leo núi'],
+ ['등산화·장갑 필수 · 비·눈 오는 날은 피하세요','Hiking boots & gloves needed · skip on rainy or snowy days','登山靴・手袋必須・雨や雪の日は避けましょう','必须穿登山鞋、戴手套 · 雨雪天请避开','Cần giày leo núi & găng tay · tránh ngày mưa, tuyết'],
+ ['24시간 · 요금은 현장 확인','Open 24 h · check prices on site','24時間営業・料金は現地で確認','24小时营业 · 价格请现场确认','Mở 24 giờ · kiểm tra giá tại chỗ'],
+ ['등산화 필수 · 하산은 산성마을 쪽이에요','Hiking boots needed · you come down to Sanseong Village','登山靴必須・下山は山城マウル側です','必须穿登山鞋 · 从山城村方向下山','Cần giày leo núi · xuống núi về phía làng Sanseong'],
+ ['요금·운영시간은 현장 확인','Check prices and hours on site','料金・営業時間は現地で確認','价格与营业时间请现场确认','Kiểm tra giá và giờ mở cửa tại chỗ'],
+ ['등산화 권장 · 물을 챙기세요','Hiking boots recommended · bring water','登山靴推奨・水を持参しましょう','建议穿登山鞋 · 记得带水','Nên đi giày leo núi · mang theo nước'],
+ ['08:30~20:30 · 연중무휴','08:30–20:30 · open every day','08:30〜20:30・年中無休','08:30～20:30 · 全年无休','08:30–20:30 · mở cửa mỗi ngày'],
+ ['06:00~21:00 · 매주 월요일 휴무','06:00–21:00 · closed Mondays','06:00〜21:00・毎週月曜休み','06:00～21:00 · 每周一休息','06:00–21:00 · nghỉ thứ Hai'],
+ ['밤골에서 숨은벽 능선을 타고 백운대(836m)에 오른 뒤 우이동으로 내려와요. 양쪽이 절벽인 바위 능선이라 경험자용이에요.','From Bamgol, climb the Sumeunbyeok ridge to Baegundae (836 m), then descend to Ui-dong. A rocky ridge with drops on both sides: for experienced hikers.','パムコルからスムンビョク稜線を登って白雲台（836m）へ、牛耳洞に下ります。両側が崖の岩稜なので経験者向けです。','从栗谷沿隐壁山脊登上白云台（836米），再下山到牛耳洞。两侧是悬崖的岩石山脊，适合有经验者。','Từ Bamgol leo sống núi Sumeunbyeok lên Baegundae (836 m), rồi xuống Ui-dong. Sống đá hai bên là vách, dành cho người có kinh nghiệm.'],
+ ['북한산우이역 앞 등산로 입구 식당가. 하산 후 파전·두부김치에 막걸리 한잔이 한국 등산의 정석이에요.','Eateries at the trail entrance by Bukhansan Ui Station. Pajeon, tofu-kimchi and a bowl of makgeolli after the hike is the Korean classic.','北漢山牛耳駅前の登山口食堂街。下山後のチヂミと豆腐キムチにマッコリは韓国登山の定番です。','北汉山牛耳站前登山口的餐馆街。下山后吃煎饼、豆腐泡菜配一碗米酒是韩国登山的经典。','Phố quán ăn ở cửa đường mòn cạnh ga Bukhansan Ui. Pajeon, đậu phụ kimchi và một bát makgeolli sau khi leo núi là kiểu Hàn kinh điển.'],
+ ['동대문역사문화공원역 14번 출구 앞 24시간 찜질방. 온탕과 찜질방에서 산행 피로를 풀어요.','A 24-hour jjimjilbang right by Exit 14 of Dongdaemun History & Culture Park Station. Soak away the hike in hot baths and saunas.','東大門歴史文化公園駅14番出口前の24時間チムジルバン。温浴とサウナで登山の疲れを癒せます。','东大门历史文化公园站14号出口前的24小时汗蒸房。在温泉和汗蒸房消除登山疲劳。','Jjimjilbang 24 giờ ngay cửa số 14 ga Dongdaemun History & Culture Park. Ngâm nước nóng, xông hơi để hết mệt sau khi leo núi.'],
+ ['불광역 근처에서 출발해 족두리봉까지 오르는 짧은 코스. 북한산 능선과 서울 시내가 한눈에 보여요.','A short climb from near Bulgwang Station up to Jokduri Peak, with Bukhansan ridges and downtown Seoul in one view.','仏光駅近くから族頭里峰まで登る短いコース。北漢山の稜線とソウル市内が一望できます。','从佛光站附近出发登上簇头里峰的短路线，可一览北汉山山脊和首尔市区。','Tuyến ngắn từ gần ga Bulgwang lên đỉnh Jokduri, ngắm cả sống núi Bukhansan và trung tâm Seoul.'],
+ ['범어사에서 북문을 지나 금정산 정상 고당봉(801m)에 오른 뒤 산성마을로 내려와요.','From Beomeosa Temple, pass the North Gate to Godangbong (801 m), the top of Geumjeongsan, then come down to Sanseong Village.','梵魚寺から北門を通って金井山の山頂・姑堂峰（801m）に登り、山城マウルへ下ります。','从梵鱼寺经北门登上金井山顶姑堂峰（801米），再下山到山城村。','Từ chùa Beomeosa qua Cổng Bắc lên Godangbong (801 m), đỉnh Geumjeongsan, rồi xuống làng Sanseong.'],
+ ['산성 안 먹거리 마을. 흑염소 불고기와 전통 산성막걸리가 유명해요.','A food village inside the fortress, known for black-goat bulgogi and traditional Sanseong makgeolli.','山城の中のグルメ村。黒ヤギのプルコギと伝統の山城マッコリが有名です。','山城内的美食村，以黑山羊烤肉和传统山城米酒闻名。','Làng ẩm thực trong thành, nổi tiếng với bulgogi dê đen và rượu makgeolli Sanseong truyền thống.'],
+ ['동래 온천장의 대형 온천. 산행 뒤 따뜻한 온천물에 몸을 풀어요.','A large hot-spring spa in Dongnae Oncheonjang. Ease your legs in warm spring water after the hike.','東莱温泉場の大型温泉。登山の後に温かい温泉で体をほぐしましょう。','东莱温泉场的大型温泉。登山后在温泉中放松身体。','Suối nước nóng lớn ở Dongnae Oncheonjang. Thư giãn trong nước khoáng ấm sau khi leo núi.'],
+ ['산성 성곽을 따라 완만하게 걷는 초급 코스. 산성마을까지 이어져요.','A gentle beginner walk along the fortress wall that leads to Sanseong Village.','山城の城壁に沿ってゆるやかに歩く初級コース。山城マウルまで続きます。','沿山城城墙缓缓而行的初级路线，一直通到山城村。','Tuyến dễ đi dọc tường thành, dẫn tới làng Sanseong.'],
+ ['삼릉 소나무숲에서 출발해 마애불을 지나 금오봉(468m)에 올랐다 돌아와요. 산 전체가 노천 박물관이에요.','Start in the Samneung pine forest, pass rock-carved Buddhas up to Geumobong (468 m) and back. The whole mountain is an open-air museum.','三陵の松林から出発し、磨崖仏を通って金鰲峰（468m）まで往復。山全体が屋外博物館です。','从三陵松林出发，经过摩崖佛登上金鳌峰（468米）再返回。整座山就是露天博物馆。','Bắt đầu ở rừng thông Samneung, qua các tượng Phật khắc đá lên Geumobong (468 m) rồi quay lại. Cả ngọn núi là bảo tàng ngoài trời.'],
+ ['삼릉 입구 앞 손칼국수집. 해물파전·도토리묵에 막걸리를 곁들이기 좋아요.','A handmade-noodle spot at the Samneung entrance. Seafood pajeon and acorn jelly go well with makgeolli.','三陵入口前の手打ちカルグクス店。海鮮チヂミやどんぐりムクにマッコリがよく合います。','三陵入口前的手擀面店，海鲜煎饼、橡子凉粉配米酒正合适。','Quán mì cắt tay ở cửa Samneung. Pajeon hải sản, thạch hạt dẻ sồi rất hợp với makgeolli.'],
+ ['보문 쪽 호텔의 천연 온천 스파. 산행 뒤 온천욕으로 푹 쉬어요.','A natural hot-spring spa at a hotel near Bomun. Rest well in the baths after the hike.','普門エリアのホテルにある天然温泉スパ。登山の後は温泉でゆっくり休みましょう。','普门一带酒店的天然温泉水疗。登山后泡温泉好好休息。','Spa suối nước nóng tự nhiên ở khách sạn gần Bomun. Nghỉ ngơi thật tốt sau khi leo núi.'],
+ ['용장골 계곡을 따라 걷는 완만한 코스. 계곡과 소나무숲이 좋아요.','A gentle trail along Yongjanggol Valley with streams and pine forest.','茸長谷の渓谷に沿って歩くゆるやかなコース。渓谷と松林が魅力です。','沿茸长谷溪谷漫步的缓坡路线，溪谷和松林很美。','Tuyến nhẹ nhàng dọc thung lũng Yongjanggol, có suối và rừng thông.']
+);
+const HKP=[
+ {city:'Seoul',lv:2,start:420,s:['북한산 숨은벽 산행','우이동 산행 뒤풀이 골목','스파렉스 동대문'],
+  t:['북한산 백운대 산행 + 막걸리·찜질방','Bukhansan summit hike + makgeolli & spa','北漢山・白雲台登山＋マッコリ＆チムジルバン','北汉山白云台登山＋米酒与汗蒸','Leo đỉnh Bukhansan + makgeolli & jjimjilbang'],
+  y:['아침 7시에 산행을 시작해, 내려와서 파전에 막걸리 한잔, 오후엔 찜질방에서 푹 쉬는 하루예요. 저녁은 숙소 근처에서 가볍게.','Start hiking at 7 am, come down to pajeon and makgeolli, then rest at a jjimjilbang in the afternoon. Keep dinner light near your stay.','朝7時に登山開始。下山後はチヂミとマッコリ、午後はチムジルバンでゆっくり休む一日です。夕食は宿の近くで軽めに。','早上7点开始登山，下山后吃煎饼配米酒，下午在汗蒸房好好休息。晚餐就在住处附近简单吃。','Bắt đầu leo lúc 7 giờ sáng, xuống núi ăn pajeon với makgeolli, chiều nghỉ ở jjimjilbang. Tối ăn nhẹ gần chỗ ở.']},
+ {city:'Seoul',lv:0,start:480,s:['족두리봉 산행','은평한옥마을','L','진관사','경복궁','D','광장시장'],
+  t:['족두리봉 가벼운 산행 + 은평한옥마을','Easy Jokduri Peak hike + Eunpyeong Hanok Village','族頭里峰の軽登山＋恩平韓屋村','簇头里峰轻松登山＋恩平韩屋村','Leo nhẹ đỉnh Jokduri + làng hanok Eunpyeong'],
+  y:['아침 8시에 짧게 산에 올랐다가, 한옥마을과 진관사를 둘러보고 오후엔 시내 고궁과 시장으로 이어가요.','A short morning climb at 8 am, then the hanok village and Jingwansa, and downtown palaces and markets in the afternoon.','朝8時に短く山を登り、韓屋村と津寛寺を巡って、午後は市内の古宮と市場へ。','早上8点短程登山，游览韩屋村和津宽寺，下午去市区的古宫和市场。','Leo núi ngắn lúc 8 giờ sáng, thăm làng hanok và chùa Jingwansa, chiều về cung điện và chợ trong thành phố.']},
+ {city:'Busan',lv:2,start:450,s:['금정산 고당봉 산행','금정산성마을','허심청'],
+  t:['금정산 고당봉 산행 + 산성막걸리·온천','Geumjeongsan summit hike + makgeolli & hot springs','金井山・姑堂峰登山＋山城マッコリ＆温泉','金井山姑堂峰登山＋山城米酒与温泉','Leo đỉnh Geumjeongsan + makgeolli & suối nước nóng'],
+  y:['아침 7시 반에 범어사에서 출발해 정상에 오르고, 산성마을에서 흑염소와 산성막걸리, 오후엔 동래 온천에서 쉬어요.','Leave Beomeosa at 7:30 am for the summit, eat black goat and Sanseong makgeolli in the fortress village, then rest at the Dongnae hot springs.','朝7時半に梵魚寺を出発して山頂へ。山城マウルで黒ヤギと山城マッコリ、午後は東莱温泉で休みます。','早上7点半从梵鱼寺出发登顶，在山城村吃黑山羊配山城米酒，下午在东莱温泉休息。','Rời chùa Beomeosa lúc 7:30 sáng lên đỉnh, ăn dê đen và makgeolli ở làng Sanseong, chiều nghỉ ở suối nước nóng Dongnae.']},
+ {city:'Busan',lv:0,start:540,s:['금정산성 산성길','금정산성마을','해운대해수욕장','D','광안리해수욕장'],
+  t:['금정산성 산성길 + 해운대·광안리','Geumjeong Fortress walk + Haeundae & Gwangalli','金井山城さんぽ＋海雲台・広安里','金井山城步道＋海云台与广安里','Dạo thành Geumjeong + Haeundae & Gwangalli'],
+  y:['오전 9시에 산성 성곽길을 가볍게 걷고 산성마을에서 점심, 오후엔 해운대와 광안리 바다로 가요.','A light 9 am walk on the fortress wall, lunch in Sanseong Village, then the beaches of Haeundae and Gwangalli.','午前は城壁道を軽く歩いて山城マウルで昼食、午後は海雲台と広安里の海へ。','上午轻松走城墙步道，在山城村吃午饭，下午去海云台和广安里海边。','Sáng đi bộ nhẹ trên tường thành, ăn trưa ở làng Sanseong, chiều ra biển Haeundae và Gwangalli.']},
+ {city:'Gyeongju',lv:2,start:450,s:['남산 삼릉-금오봉 산행','삼릉고향손칼국수','더케이호텔경주 스파월드'],
+  t:['경주 남산 금오봉 산행 + 칼국수·온천','Namsan Geumobong hike + noodles & hot springs','慶州南山・金鰲峰登山＋カルグクス＆温泉','庆州南山金鳌峰登山＋刀削面与温泉','Leo Geumobong núi Namsan + mì & suối nước nóng'],
+  y:['아침 7시 반 삼릉 소나무숲에서 출발해 금오봉에 오르고, 내려와서 칼국수와 막걸리, 오후엔 보문 온천에서 쉬어요.','Leave the Samneung pine forest at 7:30 am for Geumobong, then noodles and makgeolli, and an afternoon soak at a Bomun hot spring.','朝7時半に三陵の松林を出発して金鰲峰へ。下山後はカルグクスとマッコリ、午後は普門の温泉で休みます。','早上7点半从三陵松林出发登上金鳌峰，下山后吃刀削面配米酒，下午在普门温泉休息。','Rời rừng thông Samneung lúc 7:30 sáng lên Geumobong, xuống ăn mì và makgeolli, chiều ngâm suối nước nóng Bomun.']},
+ {city:'Gyeongju',lv:0,start:570,s:['남산 용장골 산행','삼릉고향손칼국수','대릉원 천마총','황리단길'],
+  t:['남산 용장골 산책 + 대릉원·황리단길','Easy Yongjanggol walk + Daereungwon & Hwangnidan-gil','南山・茸長谷さんぽ＋大陵苑・皇理団通り','南山茸长谷漫步＋大陵苑与皇理团路','Dạo Yongjanggol + Daereungwon & Hwangnidan-gil'],
+  y:['오전 9시 반 용장골 계곡을 가볍게 걷고, 삼릉 앞에서 칼국수로 점심, 오후엔 대릉원과 황리단길을 둘러봐요.','A gentle valley walk at 9:30 am, noodles for lunch by Samneung, then Daereungwon tombs and Hwangnidan-gil in the afternoon.','朝9時半に茸長谷の渓谷を軽く歩き、三陵前でカルグクスの昼食、午後は大陵苑と皇理団通りへ。','上午9点半轻松走茸长谷溪谷，在三陵前吃刀削面午餐，下午游览大陵苑和皇理团路。','Đi bộ nhẹ thung lũng Yongjanggol lúc 9:30 sáng, ăn trưa mì ở Samneung, chiều thăm Daereungwon và Hwangnidan-gil.']}];
+HKP.forEach(h=>I18N_ROWS.push(h.t));
+function tlHike(h){let t=h.start;const items=[];let prev=null;
+  h.s.forEach(k=>{if(k==='L'||k==='D'){const lab=k==='L'?'점심':'저녁';t=Math.max(t,k==='L'?690:1020);items.push({k:'meal',lab,z:prev?prev.z:'',time:hm(t)});t+=60;return}
+    const x=SALL[k];if(!x)return;if(prev){const g=legInfo(prev.le?{n:prev.n,ll:prev.le}:prev,x,h.city);items.push({k:'leg',g});t+=g.min}const a=t;t+=x.stay;items.push({k:'stop',x,time:hm(a),prev,sl:a<690?'am':a<1020?'pm':'eve'});prev=x});
+  return{items,start:h.start,end:t}}
+window.hikePosts=function(city){return HKP.filter(h=>!city||h.city===city).map(h=>Object.assign({city:h.city,badge:'산행',title:h.t[0],meta:'hike',sty:h.y,hlv:h.lv},tlHike(h)))};
+const _dp=defPosts;defPosts=function(){if(DEFP&&DEFP._hk)return DEFP;const a=_dp();if(!a._hk){const out=[];['Seoul','Gyeongju','Busan'].forEach(c=>{a.filter(p=>p.city===c).forEach(p=>out.push(p));hikePosts(c).forEach(p=>out.push(p))});out._hk=1;DEFP=out}return DEFP};
+const _st=storyT;storyT=function(p,st){if(p.sty&&!p.ed)return p.sty[LI()]||p.sty[1];return _st(p,st)};
+})();
 
 addEventListener('hashchange',render);render();i18nStart();sbLoad();
 </script>
