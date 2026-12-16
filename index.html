@@ -579,10 +579,17 @@ body.dirs .mwf{height:56vh}
 body.dirs .nv{position:fixed;left:0;right:0;bottom:0;z-index:60;max-width:760px;margin:0 auto;display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #e4e2dc;box-shadow:0 -6px 18px rgba(0,0,0,.08)}
 body.dirs .nv .btn{margin:0}
 body.dirs #app{padding-bottom:96px}
+
+/* Brand mark: one logo everywhere */
+.tgk{border-radius:8px}
+.mk2{display:inline-block!important;width:22px;height:22px;background:url(/favicon.svg) center/contain no-repeat;border-radius:5px;vertical-align:middle}
+.mk2>*{display:none!important}
+.em2,.av{overflow:hidden}
+.em2 .mk2,.av .mk2{width:100%;height:100%;border-radius:0}
 </style>
 </head>
 <body>
-<header class="nav"><button class="logo" onclick="(location.hash===''||location.hash==='#')?render():location.hash=''" aria-label="Nawagaja home" data-keep><svg class="tgk" viewBox="0 0 40 40" aria-hidden="true"><g transform="rotate(-33.7 20 20)"><circle cx="20" cy="20" r="11" fill="#0047A0"/><path d="M9 20a11 11 0 0 1 22 0a5.5 5.5 0 0 1-11 0a5.5 5.5 0 0 0-11 0z" fill="#CD2E3A"/></g></svg><span class="lgt"><b>Nawagaja</b><small>나와, 가자!</small></span></button><div class="pcsr" data-keep><input id="pcsi" type="search" placeholder="Search Seoul, Busan, Gyeongju" aria-label="Search"></div><span class="sp"></span><select id="langsel" data-keep aria-label="Language" onchange="setSiteLang(this.value)" style="font:inherit;font-size:15px;border:1px solid #cfd4da;border-radius:999px;padding:8px 12px;margin-right:10px;background:#fff;color:#0b1220"><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option><option value="zh">中文</option><option value="vi">Tiếng Việt</option></select></header><nav class="tabbar" aria-label="메뉴"><div class="seg" id="tb" role="group"></div></nav>
+<header class="nav"><button class="logo" onclick="(location.hash===''||location.hash==='#')?render():location.hash=''" aria-label="Nawagaja home" data-keep><svg class="tgk" viewBox="0 0 180 180" aria-hidden="true"><rect width="180" height="180" rx="40" fill="#17191C"/><path d="M48 46V128H96M126 34V146M126 90H150" fill="none" stroke="#fff" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/><circle cx="48" cy="46" r="18" fill="#00a84d" stroke="#17191C" stroke-width="6"/><circle cx="150" cy="90" r="18" fill="#ef7c1c" stroke="#17191C" stroke-width="6"/></svg><span class="lgt"><b>Nawagaja</b><small>나와, 가자!</small></span></button><div class="pcsr" data-keep><input id="pcsi" type="search" placeholder="Search Seoul, Busan, Gyeongju" aria-label="Search"></div><span class="sp"></span><select id="langsel" data-keep aria-label="Language" onchange="setSiteLang(this.value)" style="font:inherit;font-size:15px;border:1px solid #cfd4da;border-radius:999px;padding:8px 12px;margin-right:10px;background:#fff;color:#0b1220"><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option><option value="zh">中文</option><option value="vi">Tiếng Việt</option></select></header><nav class="tabbar" aria-label="메뉴"><div class="seg" id="tb" role="group"></div></nav>
 <main id="app"></main><footer class="ft"><span>Nawagaja</span><span>여행자 안내 · 현지 사정에 따라 운영시간과 요금은 변동될 수 있어요.</span><button onclick="fdbOpen()">💬 의견 남기기</button><nav class="ftn" aria-label="Travel guides" data-keep><a href="/guides/incheon-airport-t1-to-seoul/">Incheon Airport T1 to Seoul Station &amp; Myeongdong</a><a href="/guides/how-to-buy-tmoney-card-korea/">How to Buy &amp; Top Up a T-money Card in Korea</a><a href="/itinerary/seoul-3-days-itinerary/">Seoul 3 Day Itinerary</a><a href="/itinerary/seoul-4-days-bukhansan-hiking/">Seoul 4 Day Itinerary with Bukhansan Hiking</a><a href="/itinerary/busan-gyeongju-itinerary/">Busan &amp; Gyeongju Itinerary</a></nav></footer><div id="toast" role="status"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
 <script>
@@ -2450,7 +2457,7 @@ const SVGI={
  chat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>',
  menu:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>'
 };
-const TGK='<svg class="tgk" viewBox="0 0 40 40" aria-hidden="true"><g transform="rotate(-33.7 20 20)"><circle cx="20" cy="20" r="11" fill="#0047A0"/><path d="M9 20a11 11 0 0 1 22 0a5.5 5.5 0 0 1-11 0a5.5 5.5 0 0 0-11 0z" fill="#CD2E3A"/></g></svg>';
+const TGK='<svg class="tgk" viewBox="0 0 180 180" aria-hidden="true"><rect width="180" height="180" rx="40" fill="#17191C"/><path d="M48 46V128H96M126 34V146M126 90H150" fill="none" stroke="#fff" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/><circle cx="48" cy="46" r="18" fill="#00a84d" stroke="#17191C" stroke-width="6"/><circle cx="150" cy="90" r="18" fill="#ef7c1c" stroke="#17191C" stroke-width="6"/></svg>';
 function langDot(){return `<div class="ldot"><button class="ldb" onclick="this.parentNode.classList.toggle('on')" aria-label="Language" data-keep>${LCODE[LANG]||'EN'}</button><div class="ldm">${Object.keys(LANGS).map(k=>`<button onclick="setSiteLang('${k}')" aria-pressed="${k===LANG}" data-keep>${LANGS[k]}</button>`).join('')}</div></div>`}
 
 /* ---------- First-visit three screens ---------- */
