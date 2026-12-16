@@ -1,0 +1,346 @@
+{
+ "_how": "Hubs to curate, in order. stage 1 = first 20 (precise, uploaded together after approval). Stage 2+ is filled by the daily 10am collection. status: todo | done.",
+ "hubs": [
+  {
+   "id": "insadong",
+   "name": "Insadong",
+   "ll": null,
+   "stage": 1,
+   "status": "done"
+  },
+  {
+   "id": "mangwon",
+   "name": "Mangwon Market",
+   "ll": null,
+   "stage": 1,
+   "status": "done"
+  },
+  {
+   "id": "seongsu",
+   "name": "Seongsu-dong",
+   "ll": null,
+   "stage": 1,
+   "status": "done"
+  },
+  {
+   "id": "gyeongbokgung",
+   "name": "Gyeongbokgung · Bukchon · Tongin Market",
+   "ll": [
+    37.579,
+    126.98
+   ],
+   "stage": 1,
+   "status": "todo"
+  },
+  {
+   "id": "ikseon",
+   "name": "Ikseon-dong · Jongno 3-ga · Gwangjang Market",
+   "ll": [
+    37.5717,
+    126.994
+   ],
+   "stage": 1,
+   "status": "todo"
+  },
+  {
+   "id": "hongdae",
+   "name": "Hongdae · Yeonnam-dong",
+   "ll": [
+    37.556,
+    126.923
+   ],
+   "stage": 1,
+   "status": "todo"
+  },
+  {
+   "id": "itaewon",
+   "name": "Itaewon · Hannam-dong",
+   "ll": [
+    37.5345,
+    126.9945
+   ],
+   "stage": 1,
+   "status": "todo"
+  },
+  {
+   "id": "myeongdong",
+   "name": "Myeongdong · Euljiro · Dongdaemun (DDP)",
+   "ll": [
+    37.564,
+    126.996
+   ],
+   "stage": 1,
+   "status": "todo"
+  },
+  {
+   "id": "namsan",
+   "name": "Namsan · Haebangchon",
+   "ll": [
+    37.546,
+    126.986
+   ],
+   "stage": 1,
+   "status": "todo"
+  },
+  {
+   "id": "jamsil",
+   "name": "Jamsil · Seokchon Lake",
+   "ll": [
+    37.51,
+    127.1
+   ],
+   "stage": 1,
+   "status": "todo"
+  },
+  {
+   "id": "coex",
+   "name": "COEX · Samseong · Gangnam",
+   "ll": [
+    37.5115,
+    127.0595
+   ],
+   "stage": 1,
+   "status": "todo"
+  },
+  {
+   "id": "eunpyeong",
+   "name": "Eunpyeong Hanok Village · Ui-dong (Bukhansan)",
+   "ll": [
+    37.637,
+    126.923
+   ],
+   "stage": 1,
+   "status": "todo"
+  },
+  {
+   "id": "haeundae",
+   "name": "Haeundae",
+   "ll": [
+    35.161,
+    129.16
+   ],
+   "stage": 1,
+   "status": "todo"
+  },
+  {
+   "id": "gwangalli",
+   "name": "Gwangalli",
+   "ll": [
+    35.154,
+    129.118
+   ],
+   "stage": 1,
+   "status": "todo"
+  },
+  {
+   "id": "nampo",
+   "name": "Nampo-dong · Jagalchi",
+   "ll": [
+    35.098,
+    129.03
+   ],
+   "stage": 1,
+   "status": "todo"
+  },
+  {
+   "id": "centum",
+   "name": "Centum City",
+   "ll": [
+    35.17,
+    129.131
+   ],
+   "stage": 1,
+   "status": "todo"
+  },
+  {
+   "id": "sanseong",
+   "name": "Geumjeong Sanseong Village",
+   "ll": [
+    35.2488,
+    129.007
+   ],
+   "stage": 1,
+   "status": "todo"
+  },
+  {
+   "id": "hwangnidan",
+   "name": "Daereungwon · Hwangnidan-gil",
+   "ll": [
+    35.837,
+    129.211
+   ],
+   "stage": 1,
+   "status": "todo"
+  },
+  {
+   "id": "bulguksa",
+   "name": "Bulguksa",
+   "ll": [
+    35.79,
+    129.332
+   ],
+   "stage": 1,
+   "status": "todo"
+  },
+  {
+   "id": "bomun",
+   "name": "Bomun Lake",
+   "ll": [
+    35.84,
+    129.285
+   ],
+   "stage": 1,
+   "status": "todo"
+  },
+  {
+   "id": "garosugil",
+   "name": "Sinsa · Garosu-gil",
+   "ll": [
+    37.5205,
+    127.023
+   ],
+   "stage": 2,
+   "status": "todo"
+  },
+  {
+   "id": "yeouido",
+   "name": "Yeouido",
+   "ll": [
+    37.527,
+    126.931
+   ],
+   "stage": 2,
+   "status": "todo"
+  },
+  {
+   "id": "noryangjin",
+   "name": "Noryangjin",
+   "ll": [
+    37.5135,
+    126.94
+   ],
+   "stage": 2,
+   "status": "todo"
+  },
+  {
+   "id": "yongsan",
+   "name": "Yongsan · National Museum",
+   "ll": [
+    37.524,
+    126.98
+   ],
+   "stage": 2,
+   "status": "todo"
+  },
+  {
+   "id": "seochon",
+   "name": "Seochon",
+   "ll": [
+    37.58,
+    126.97
+   ],
+   "stage": 2,
+   "status": "todo"
+  },
+  {
+   "id": "gamcheon",
+   "name": "Gamcheon Culture Village",
+   "ll": [
+    35.0975,
+    129.0106
+   ],
+   "stage": 2,
+   "status": "todo"
+  },
+  {
+   "id": "yeongdo",
+   "name": "Yeongdo · Huinnyeoul",
+   "ll": [
+    35.079,
+    129.045
+   ],
+   "stage": 2,
+   "status": "todo"
+  },
+  {
+   "id": "songdo",
+   "name": "Songdo Beach",
+   "ll": [
+    35.076,
+    129.017
+   ],
+   "stage": 2,
+   "status": "todo"
+  },
+  {
+   "id": "choryang",
+   "name": "Choryang · Busan Station",
+   "ll": [
+    35.116,
+    129.038
+   ],
+   "stage": 2,
+   "status": "todo"
+  },
+  {
+   "id": "gijang",
+   "name": "Haedong Yonggungsa · Gijang",
+   "ll": [
+    35.188,
+    129.223
+   ],
+   "stage": 2,
+   "status": "todo"
+  },
+  {
+   "id": "cheongsapo",
+   "name": "Dalmaji · Cheongsapo",
+   "ll": [
+    35.16,
+    129.19
+   ],
+   "stage": 2,
+   "status": "todo"
+  },
+  {
+   "id": "seomyeon",
+   "name": "Seomyeon · Jeonpo",
+   "ll": [
+    35.157,
+    129.06
+   ],
+   "stage": 2,
+   "status": "todo"
+  },
+  {
+   "id": "gyochon",
+   "name": "Gyochon Village · Woljeonggyo",
+   "ll": [
+    35.83,
+    129.217
+   ],
+   "stage": 2,
+   "status": "todo"
+  },
+  {
+   "id": "namsan_gj",
+   "name": "Gyeongju Namsan · Samneung",
+   "ll": [
+    35.796,
+    129.209
+   ],
+   "stage": 2,
+   "status": "todo"
+  },
+  {
+   "id": "yangdong",
+   "name": "Yangdong Village",
+   "ll": [
+    35.999,
+    129.255
+   ],
+   "stage": 2,
+   "status": "todo"
+  }
+ ]
+}

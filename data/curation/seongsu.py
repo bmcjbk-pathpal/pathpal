@@ -1,0 +1,17 @@
+P=[
+('signature','ChIJtftAMZGkfDUR-dM7GT6Vl3g','Somunnan Seongsu Gamjatang','소문난성수감자탕','Pork-bone stew (gamjatang), a Seongsu classic','1명이에요. 뼈해장국 주세요.','Spicy',None,None,[],0.25,None,'The big stew is sized for 2+; ask for the single-bowl version.'),
+('signature','ChIJv-1nw06lfDUR67nQ6vg3hTQ','Anmok Seongsu (pork rice soup)','안목','Clean pork-and-rice soup (dwaeji gukbap)','국밥 1개 주세요.','None',True,None,[],0.61,None,'Add garlic and kimchi halfway for a change of taste.'),
+('signature','ChIJN_sofAClfDUR20-lg7J4KUU','Gebang Sikdang (soy crab)','게방식당','Soy-marinated raw crab with rice','간장게장 정식 1인분 주세요.','Mild',True,None,[],0.53,None,'Booking recommended; pricier than most.'),
+('signature','ChIJgXtCleelfDURFWjehha4OZI','Damsot Seongsu (pot rice)','담솥','Stone-pot rice trays with side dishes','솥밥 1개 주세요.','None',True,None,[],0.24,None,None),
+('signature','ChIJYbOM0tKlfDUR9R_nrKk_LK4','Sawi Sikdang (beef BBQ)','사위식당 성수','Grilled beef intestines and BBQ','2인분 주세요.','None',False,None,['bbq'],0.07,None,'BBQ: usually for 2 or more.'),
+('signature','ChIJF3e9TgClfDUR2LOIgZkcQPY','Daeseongjib (chicken)',None,'Korean fried chicken and dak-galbi','1명이에요.','Mild',None,None,[],0.61,None,'Portions are large; good for sharing.'),
+('solo_quick','ChIJK6Lr9ISkfDUROA_IxaxY5JY','Haemil Kalguksu Gimbap','해밀칼국수김밥','Clam-broth knife-cut noodles and gimbap','칼국수 1개 주세요.','None',True,'about 9,000–11,000 KRW',[],0.35,None,'The regular soup is not spicy.'),
+('solo_quick','ChIJhetCMpmkfDUR8t_CMKcMhCw','Family Handmade Kalguksu Bossam','훼미리손칼국수보쌈','Knife-cut noodles, fast service','칼국수 1개 주세요.','None',True,'about 10,000 KRW',[],0.89,'3rd generation','Fast and solo-friendly.'),
+('non_spicy','ChIJxft0BAClfDURKXff2Q8CBWU','Neungdong Minari Seongsu','능동미나리 성수','Beef gomtang soup with water parsley','곰탕 1개 주세요.','None',True,None,[],0.22,None,'Long queue at noon; famous for beef tartare too.'),
+('non_spicy','ChIJZ-sIZJ-lfDURBNhHcbm8uYo','Epikore (vegan bowls)','에피코어','Fully vegan Korean-inspired rice bowls','1명이에요.','None',True,None,['vegan'],0.31,None,'Fully vegan.'),
+('market_casual','ChIJqW7Uqo2lfDURHss_BAbwIkk','Jayeondo Sogeumppang (salt bread)','자연도소금빵','Salt-butter rolls, order at the kiosk','소금빵 2개 주세요.','None',True,None,[],0.36,None,'Kiosk order; queues on weekends.'),
+('market_casual','ChIJSWbMHo6lfDURZ127zgf64EM','Fresh Bread Factory',None,'Fresh-baked breads and sandwiches','이거 하나 주세요.','None',True,None,[],0.34,None,'Expect a line.'),
+('market_casual','ChIJRY-8dAClfDURVHOPxYXvVaA','Beton (bakery cafe)',None,'Bakery cafe with pastries and coffee','이거 하나 주세요.','None',True,None,[],0.31,None,None),
+('market_casual','ChIJ8anLPpykfDUR4cJ5jAu0L-8','Seongsu Baking Studio',None,'Award-winning baguettes and jambon-beurre','잠봉뵈르 하나 주세요.','None',True,None,[],0.77,None,None),
+('market_casual','ChIJuRw_kcnjZTURxtAfZK9RZf4','Chedda & Oli (brunch)',None,'Brunch sandwiches and salads near Seoul Forest','1명이에요.','None',True,None,['veg_option'],0.86,None,None),
+]

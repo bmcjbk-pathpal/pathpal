@@ -2,7 +2,7 @@
 """Turn curated candidate tables (cur/<hub>.py, kept outside the repo) into data/lunch.json."""
 import json, math, sys, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-CUR = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else pathlib.Path('/home/claude/cur')
+CUR = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / 'data/curation'
 HUBS = json.loads((ROOT / 'data/hubs.json').read_text(encoding='utf-8'))
 # Korean names we could not confirm: shown without the Korean label, Naver search uses the English name
 UNSURE_KO = {'비건인사', '마루자연식김밥', '정미소'}
