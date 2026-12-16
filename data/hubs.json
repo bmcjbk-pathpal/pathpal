@@ -1,5 +1,62 @@
 {
- "insadong": {"city": "Seoul", "ll": [37.5737, 126.9857], "r_km": 1.0, "from": "Insadong-gil",
-  "name": ["인사동", "Insadong", "仁寺洞", "仁寺洞", "Insadong"],
-  "pages": ["seoul-3-days-itinerary:1", "seoul-4-days-bukhansan-hiking:1"]}
+ "insadong": {
+  "city": "Seoul",
+  "ll": [
+   37.5737,
+   126.9857
+  ],
+  "r_km": 1.0,
+  "from": "Insadong-gil",
+  "name": [
+   "인사동",
+   "Insadong",
+   "仁寺洞",
+   "仁寺洞",
+   "Insadong"
+  ],
+  "pages": [
+   "seoul-3-days-itinerary:1",
+   "seoul-4-days-bukhansan-hiking:1"
+  ]
+ },
+ "mangwon": {
+  "city": "Seoul",
+  "ll": [
+   37.5559,
+   126.9063
+  ],
+  "r_km": 0.9,
+  "from": "Mangwon Market",
+  "name": [
+   "망원시장",
+   "Mangwon Market",
+   "望遠市場",
+   "望远市场",
+   "Chợ Mangwon"
+  ],
+  "pages": [
+   "seoul-3-days-itinerary:2",
+   "seoul-4-days-bukhansan-hiking:3"
+  ]
+ },
+ "seongsu": {
+  "city": "Seoul",
+  "ll": [
+   37.544,
+   127.052
+  ],
+  "r_km": 1.0,
+  "from": "Seongsu-dong cafe street",
+  "name": [
+   "성수동",
+   "Seongsu-dong",
+   "聖水洞",
+   "圣水洞",
+   "Seongsu-dong"
+  ],
+  "pages": [
+   "seoul-3-days-itinerary:3",
+   "seoul-4-days-bukhansan-hiking:4"
+  ]
+ }
 }
