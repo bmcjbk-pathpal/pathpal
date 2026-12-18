@@ -126,5 +126,22 @@
    "Itaewon · Hannam-dong"
   ],
   "pages": []
+ },
+ "myeongdong": {
+  "city": "Seoul",
+  "ll": [
+   37.564,
+   126.996
+  ],
+  "r_km": 0.9,
+  "from": "Euljiro 3-ga Station",
+  "name": [
+   "명동·을지로·동대문",
+   "Myeongdong · Euljiro · Dongdaemun",
+   "明洞・乙支路・東大門",
+   "明洞·乙支路·东大门",
+   "Myeongdong · Euljiro · Dongdaemun"
+  ],
+  "pages": []
  }
 }
