@@ -623,6 +623,27 @@ body.dirs #app{padding-bottom:96px}
  body.fsx .fsc{min-height:100vh}
  body.fsx .fsc .fw{max-width:720px}
 }
+/* AI photo directions */
+.vzfab{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:120;width:52px;height:52px;border-radius:50%;border:0;background:#15181e;color:#fff;font-size:22px;box-shadow:0 6px 18px rgba(0,0,0,.25);cursor:pointer}
+body.dirs .vzfab{display:none}
+body.fsx .vzfab{display:none}
+@media(min-width:1024px){.vzfab{display:none}}
+.vzc{display:block;width:100%;margin:10px 0 4px;padding:11px 12px;border-radius:12px;border:1.5px dashed #9aa3ad;background:#fff;font-weight:800;font-size:14.5px;cursor:pointer;text-align:center}
+.vzm{position:fixed;inset:0;z-index:220;background:rgba(10,12,16,.55);display:flex;align-items:flex-end;justify-content:center}
+.vzb{background:#fff;width:100%;max-width:520px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom))}
+@media(min-width:760px){.vzm{align-items:center}.vzb{border-radius:22px}}
+.vzh{display:flex;justify-content:space-between;gap:10px;margin-bottom:10px}.vzh b{font-size:19px;display:block}.vzh small{color:#5b6470;font-size:13.5px}
+.vzx{border:0;background:#eef0f2;width:34px;height:34px;border-radius:50%;flex:none;cursor:pointer}
+.vzdl{display:block;font-size:13px;font-weight:700;color:#5b6470;margin-bottom:10px}.vzi{display:block;width:100%;box-sizing:border-box;margin-top:5px;padding:11px 12px;border:1.5px solid #d9dde2;border-radius:12px;font-size:16px}
+.vzf{display:block;text-align:center;cursor:pointer;margin:0 0 10px}.vzf[disabled]{opacity:.45;pointer-events:none}
+.vzp img{display:block;width:100%;max-height:38vh;object-fit:contain;background:#111;border-radius:12px;margin-bottom:10px}
+.vza{display:block;width:100%}.vza:disabled{opacity:.45}
+.vzr{margin-top:12px;padding:12px 14px;border-radius:14px;background:#eef7ef;color:#123a1d;font-size:16px;line-height:1.5}.vzr p{margin:0 0 6px;font-weight:700}.vzr small{display:block;color:#4b6b55;font-size:12.5px;margin-bottom:8px}
+.vzr.w{background:#f3f4f6;color:#374151}.vzr.e{background:#fdecec;color:#8a1c1c}
+.vzd{margin:12px 0 0;padding:12px 14px;border-radius:14px;background:#fff3d6;color:#6b4a00;font-weight:800}
+.vzm2{margin-top:12px;display:flex;flex-direction:column;gap:4px}.vzl{font-weight:800;font-size:14px}.vzm2 small{color:#6b7078;font-size:12px}
+
+.vzm [hidden]{display:none!important}
 /* Brand mark: one logo everywhere */
 .tgk{border-radius:8px}
 .mk2{display:inline-block!important;width:22px;height:22px;background:url(/favicon.svg) center/contain no-repeat;border-radius:5px;vertical-align:middle}
@@ -1461,7 +1482,7 @@ function hubMini(r){const n=r.steps.length,i=Math.min(HBI,n-1),st=r.steps[i],tr=
 function hbxT(id){HBX=HBX===id?'':id;HBI=0;segPage()}
 function hbxG(d){const r=R.find(x=>x.id===HBX);if(!r)return;HBI=Math.max(0,Math.min(r.steps.length-1,HBI+d));segPage()}
 function hubEdit(rid,si){location.hash='#/'+rid;setTimeout(()=>{const r=R.find(x=>x.id===rid);if(r&&isCr()){editing=true;EDI=si;page(r)}},250)}
-const segBtns=(i,n,back)=>`<div class="nv"><button class="btn ghost nvp" ${i>0?'':'disabled'} onclick="go('seg',-1)" data-keep>${L5('← 이전','← Back','← 前へ','← 上一步','← Trước')}</button><button class="btn big nvn" onclick="${i===n-1?`${SEG&&SEG.last?'fdbAuto();':''}location.hash='${back||'#/trip'}'`:`go('seg',1)`}" data-keep>${i===n-1?L5('완료','Done','完了','完成','Xong'):L5('여기까지 왔어요 · 다음 →','I’m here · Next →','ここまで来た · 次へ →','我到了 · 下一步 →','Tôi đã đến · Tiếp →')}</button></div>`;
+const segBtns=(i,n,back)=>`${(()=>{const c=SEG&&SEG.cards&&SEG.cards[i];return window.visBtnH&&c?visBtnH(c.target||'','Walking step '+(i+1)+'/'+n+(c.target?' to '+c.target:'')):''})()}<div class="nv"><button class="btn ghost nvp" ${i>0?'':'disabled'} onclick="go('seg',-1)" data-keep>${L5('← 이전','← Back','← 前へ','← 上一步','← Trước')}</button><button class="btn big nvn" onclick="${i===n-1?`${SEG&&SEG.last?'fdbAuto();':''}location.hash='${back||'#/trip'}'`:`go('seg',1)`}" data-keep>${i===n-1?L5('완료','Done','完了','完成','Xong'):L5('여기까지 왔어요 · 다음 →','I’m here · Next →','ここまで来た · 次へ →','我到了 · 下一步 →','Tôi đã đến · Tiếp →')}</button></div>`;
 function segSync(){const cs=SEG&&SEG.cards;if(!cs)return;const n=cs.length,i=Math.min(pos.seg||0,n-1),sc=document.querySelector('#app .sc .scb');if(!sc||!document.querySelector('#app .mwf')||!cs[i].g){segPage();return}
   SEGNM=1;let h;try{h=segCard(cs[i],i,n)}finally{SEGNM=0}const t=document.createElement('div');t.innerHTML=h;const nb=t.querySelector('.scb');if(nb)sc.innerHTML=nb.innerHTML;
   document.querySelectorAll('#app .bar i').forEach((e,k)=>e.className=k<=i?'on':'');const cn=document.querySelector('#app div.cnt');if(cn)cn.textContent=(i+1)+' / '+n;const bt=document.getElementById('sgBtn');if(bt)bt.innerHTML=segBtns(i,n,SEG.back);try{trTree(document.getElementById('app'))}catch(e){}}
@@ -1487,7 +1508,7 @@ function stepper(r,src,L){
   if(i>=n){if(FDBA!==r.id){FDBA=r.id;setTimeout(()=>{if(FDBA===r.id&&!document.querySelector('.sheet.fdb'))fdbAuto()},700)}return `<div class="box" style="margin-top:0" data-keep><h3>${u.arr}</h3><p>🐾 ${L5('무사히 도착하셨나요?','Did you arrive safely?','無事に着きましたか？','顺利到达了吗？','Bạn đã đến nơi an toàn chưa?')}</p><button class="btn" onclick="fdbOpen(1)">💬 ${L5('후기 남기기','Leave feedback','感想を送る','留下评价','Gửi đánh giá')}</button><button class="btn ghost" onclick="go('${r.id}',-${n})">${u.again}</button></div>`}FDBA=null;
   const s=src.steps[i]||r.steps[i],st=r.steps[i],d=st.dir||'straight';
   return `<div class="bar">${r.steps.map((_,k)=>`<i class="${k<=i?'on':''}"></i>`).join('')}</div><div class="cnt">${i+1} / ${n}</div>
-  <div class="turn"><div class="ar" aria-hidden="true">${AR[d]}</div><b>${esc(r.kind==='howto'||(LANG!=='ko'&&st.tr)?stT(st,'t'):s.t)}</b></div>${mwOn(st)?mwFrame(st):stage(st,s,L,'ppph:r:'+r.id+':'+i)}<p class="desc">${esc(r.kind==='howto'||(LANG!=='ko'&&st.tr)?stT(st,'d'):(s.d||''))}</p>${hwBtn(r,st)}${tkB(st)}${crShort(r,i)}
+  <div class="turn"><div class="ar" aria-hidden="true">${AR[d]}</div><b>${esc(r.kind==='howto'||(LANG!=='ko'&&st.tr)?stT(st,'t'):s.t)}</b></div>${mwOn(st)?mwFrame(st):stage(st,s,L,'ppph:r:'+r.id+':'+i)}<p class="desc">${esc(r.kind==='howto'||(LANG!=='ko'&&st.tr)?stT(st,'d'):(s.d||''))}</p>${hwBtn(r,st)}${tkB(st)}${crShort(r,i)}${window.visBtnH?visBtnH(r.toEn||r.to,(r.from||'')+' → '+(r.toEn||r.to||'')+' · step '+(i+1)+'/'+n+': '+(stT(st,'t')||s.t||'')):''}
   <div class="nv"><button class="btn ghost nvp" ${i>0?'':'disabled'} onclick="go('${r.id}',-1)" data-keep>${L5('← 이전','← Back','← 前へ','← 上一步','← Trước')}</button><button class="btn big nvn" onclick="go('${r.id}',1)" data-keep>${i===n-1?u.done:L5('여기까지 왔어요 · 다음 →','I’m here · Next →','ここまで来た · 次へ →','我到了 · 下一步 →','Tôi đã đến · Tiếp →')}</button></div>`;
 }
 function go(id,dv){HELPO=false;const o0=pos[id]||0;pos[id]=Math.max(0,o0+dv);if(id==='seg'){const cs=SEG&&SEG.cards,a=cs&&cs[Math.min(o0,cs.length-1)],b=cs&&cs[Math.min(pos.seg,cs.length-1)];if(a&&b&&a.g&&a.g===b.g&&document.querySelector('.mwf')){segSync();mwSeek(b.s0);return}segPage();window.scrollTo(0,0);return}page(R.find(x=>x.id===id));window.scrollTo(0,0)}
@@ -2709,6 +2730,62 @@ window.lunchClose=function(){const d=document.getElementById('lsh');if(d)d.remov
 window.lunchShow=function(id,i){const p=LUNCH[id].picks[i];const z=document.createElement('div');z.id='lzm';z.className='lzm';z.onclick=()=>z.remove();
  z.innerHTML=`<div data-keep>${p.ko_ok?`<small>${esc(p.name_ko)}</small>`:''}<b>${esc(p.show_to_staff_ko)}</b></div><p>${L5('화면을 누르면 닫혀요','Tap to close','タップで閉じる','点击关闭','Chạm để đóng')}</p>`;document.body.appendChild(z)};
 addEventListener('hashchange',()=>lunchClose());
+})();
+
+/* ===== AI photo directions (Vision AI MVP) — free 10 tries per browser ===== */
+(function(){
+const FREE=10,KEY='pp:vis',CTX=[];
+const used=()=>{try{return Math.max(0,parseInt(localStorage.getItem(KEY)||'0',10)||0)}catch(e){return 0}};
+const setUsed=n=>{try{localStorage.setItem(KEY,String(n))}catch(e){}};
+const left=()=>Math.max(0,FREE-used());
+const T={
+ title:()=>L5('사진으로 길 묻기','Ask with a photo','写真で道をきく','拍照问路','Hỏi đường bằng ảnh'),
+ sub:()=>L5('표지판·안내판을 찍으면 AI가 어디로 가야 할지 알려드려요.','Snap a sign and AI tells you which way to go.','標識や案内板を撮ると、AIが進む方向を教えます。','拍下指示牌，AI告诉你往哪走。','Chụp biển chỉ dẫn, AI sẽ chỉ bạn nên đi hướng nào.'),
+ dest:()=>L5('목적지 (선택)','Destination (optional)','目的地（任意）','目的地（可选）','Điểm đến (không bắt buộc)'),
+ ph:()=>L5('예: 경복궁, 3번 출구, 공항철도','e.g. Gyeongbokgung, Exit 3, AREX','例：景福宮、3番出口、空港鉄道','例：景福宫、3号出口、机场快线','VD: Gyeongbokgung, Lối ra 3, AREX'),
+ shoot:()=>L5('📷 사진 찍기 / 고르기','📷 Take or choose a photo','📷 写真を撮る／選ぶ','📷 拍照或选择照片','📷 Chụp hoặc chọn ảnh'),
+ ask:()=>L5('AI에게 묻기','Ask AI','AIにきく','问AI','Hỏi AI'),
+ wait:()=>L5('표지판을 읽는 중…','Reading the signs…','標識を読んでいます…','正在读取指示牌…','Đang đọc biển…'),
+ left:n=>L5(`무료 ${n}/${FREE}회 남음`,`${n}/${FREE} left`,`無料 残り${n}/${FREE}回`,`免费剩余 ${n}/${FREE} 次`,`Còn ${n}/${FREE} lượt`),
+ done:()=>L5('10회 무료 체험을 모두 사용했습니다. 정식 패스가 곧 오픈됩니다!','You have used all 10 free tries. The full pass is coming soon!','10回の無料体験をすべて使いました。正式パスはまもなくオープンします！','10次免费体验已全部用完。正式通行证即将推出！','Bạn đã dùng hết 10 lượt miễn phí. Gói chính thức sắp ra mắt!'),
+ err:()=>L5('지금은 답을 받지 못했어요. 잠시 후 다시 시도해 주세요. (횟수는 차감되지 않았어요)','No answer right now. Please try again shortly. (This try was not counted.)','今は回答を取得できませんでした。少し後でもう一度お試しください。（回数は減っていません）','暂时无法获取回答，请稍后再试。（未扣次数）','Hiện chưa nhận được câu trả lời. Vui lòng thử lại sau. (Không bị trừ lượt)'),
+ day:()=>L5('오늘 이용 한도에 도달했어요. 내일 다시 이용해 주세요.','Daily limit reached. Please try again tomorrow.','本日の利用上限に達しました。明日またお試しください。','已达今日使用上限，请明天再试。','Đã đạt giới hạn hôm nay. Vui lòng thử lại vào ngày mai.'),
+ priv:()=>L5('사진은 답변을 만드는 데만 쓰고 저장하지 않아요. 사람 얼굴이 크게 나오지 않게 찍어 주세요.','Photos are used only to answer and are not stored. Please avoid close-ups of people.','写真は回答にのみ使い、保存しません。人の顔が大きく写らないようにしてください。','照片仅用于生成回答，不会保存。请避免拍到人脸特写。','Ảnh chỉ dùng để trả lời và không được lưu. Vui lòng tránh chụp cận mặt người.'),
+ again:()=>L5('다른 사진으로 다시','Try another photo','別の写真でもう一度','换张照片再试','Thử ảnh khác'),
+ note:()=>L5('AI 안내는 참고용이에요. 현장 표지판과 안내를 우선하세요.','AI help is a guide only. Trust the signs and staff on site first.','AIの案内は参考です。現地の標識や係員を優先してください。','AI指引仅供参考，请以现场指示牌和工作人员为准。','Hướng dẫn AI chỉ để tham khảo. Hãy ưu tiên biển báo và nhân viên tại chỗ.')
+};
+/* resize to ~1024px wide JPEG before upload */
+function shrink(file){return new Promise((res,rej)=>{const img=new Image(),u=URL.createObjectURL(file);img.onload=()=>{const W=Math.min(1024,img.naturalWidth),H=Math.round(img.naturalHeight*W/img.naturalWidth),c=document.createElement('canvas');c.width=W;c.height=H;c.getContext('2d').drawImage(img,0,0,W,H);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',0.72))};img.onerror=e=>{URL.revokeObjectURL(u);rej(e)};img.src=u})}
+let IMGD=null,BUSY=false;
+function paintLeft(){const m=document.getElementById('vzm');if(!m)return;const n=left(),b=m.querySelector('.vza'),f=m.querySelector('.vzf'),l=m.querySelector('.vzl'),d=m.querySelector('.vzd');
+ if(l)l.textContent=T.left(n);if(n<=0){if(b)b.disabled=true;if(f)f.disabled=true;if(d){d.hidden=false;d.textContent=T.done()}}else if(b)b.disabled=!IMGD||BUSY}
+window.visionOpen=function(k){const c=CTX[k]||{};visionClose();IMGD=null;BUSY=false;
+ const m=document.createElement('div');m.id='vzm';m.className='vzm';m.onclick=e=>{if(e.target===m)visionClose()};
+ m.innerHTML=`<div class="vzb" role="dialog" aria-modal="true"><div class="vzh"><div><b>${T.title()}</b><small>${T.sub()}</small></div><button class="vzx" onclick="visionClose()" aria-label="close">✕</button></div>
+ <label class="vzdl">${T.dest()}<input class="vzi" type="text" maxlength="120" placeholder="${esc(T.ph())}" value="${esc(c.dest||'')}"></label>
+ <label class="vzf btn big"><input type="file" accept="image/*" capture="environment" hidden onchange="visionPick(this)">${T.shoot()}</label>
+ <div class="vzp" hidden><img alt=""></div>
+ <button class="vza btn" disabled onclick="visionAsk(${k===undefined?-1:k})">${T.ask()}</button>
+ <div class="vzr" hidden aria-live="polite"></div><p class="vzd" hidden></p>
+ <div class="vzm2"><span class="vzl"></span><small>${T.priv()}</small></div></div>`;
+ document.body.appendChild(m);document.body.style.overflow='hidden';paintLeft()};
+window.visionClose=function(){const m=document.getElementById('vzm');if(m)m.remove();document.body.style.overflow=''};
+window.visionPick=async function(inp){const f=inp.files&&inp.files[0];if(!f)return;try{IMGD=await shrink(f)}catch(e){IMGD=null}
+ const m=document.getElementById('vzm');if(!m)return;const p=m.querySelector('.vzp');if(IMGD){p.hidden=false;p.querySelector('img').src=IMGD}m.querySelector('.vzr').hidden=true;paintLeft()};
+window.visionAsk=async function(k){if(BUSY||!IMGD||left()<=0)return;const m=document.getElementById('vzm');if(!m)return;const c=CTX[k]||{},r=m.querySelector('.vzr');
+ BUSY=true;paintLeft();r.hidden=false;r.className='vzr w';r.textContent=T.wait();
+ try{const res=await fetch('/api/vision',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({image:IMGD.split(',')[1],dest:m.querySelector('.vzi').value.trim(),lang:LANG,ctx:c.ctx||''})});
+  const j=await res.json().catch(()=>({}));
+  if(res.ok&&j.answer){setUsed(used()+1);r.className='vzr';r.innerHTML=`<p data-keep>${esc(j.answer)}</p><small>${T.note()}</small><button class="btn ghost" onclick="this.closest('.vzb').querySelector('.vzf input').click()">${T.again()}</button>`}
+  else{r.className='vzr e';r.textContent=res.status===429?T.day():T.err()}}
+ catch(e){r.className='vzr e';r.textContent=T.err()}
+ BUSY=false;paintLeft()};
+/* button inside a step card, with the step as context */
+window.visBtnH=function(dest,ctx){const k=CTX.push({dest:dest||'',ctx:ctx||''})-1;return `<button class="vzc" onclick="visionOpen(${k})" data-keep>📷 ${L5('여기서 헷갈리면? 사진으로 묻기','Lost here? Ask with a photo','迷ったら？写真できく','这里迷路了？拍照问路','Lạc ở đây? Hỏi bằng ảnh')}</button>`};
+/* floating camera button (phones) */
+function fab(){if(document.getElementById('vzfab'))return;const b=document.createElement('button');b.id='vzfab';b.className='vzfab';b.setAttribute('aria-label',T.title());b.innerHTML='📷';b.onclick=()=>visionOpen(CTX.push({})-1);document.body.appendChild(b)}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fab);else fab();
+addEventListener('hashchange',()=>visionClose());
 })();
 
 addEventListener('hashchange',render);render();i18nStart();sbLoad();
