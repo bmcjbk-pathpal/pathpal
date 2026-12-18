@@ -4171,6 +4171,148 @@
      "order_method": null
     }
    ]
+  },
+  "hwangnidan": {
+   "city": "Gyeongju",
+   "ll": [
+    35.837,
+    129.211
+   ],
+   "r_km": 0.9,
+   "from": "Hwangnidan-gil entrance",
+   "name": [
+    "황리단길·대릉원",
+    "Hwangnidan-gil · Daereungwon",
+    "皇理団通り・大陵苑",
+    "皇理团路·大陵苑",
+    "Hwangnidan-gil · Daereungwon"
+   ],
+   "pages": [],
+   "picks": [
+    {
+     "slot": "signature",
+     "pid": "ChIJcVxK5olPZjURef1XL8KTL5s",
+     "name_en": "Hyanghwajeong",
+     "name_ko": "",
+     "ko_ok": false,
+     "dish_en": "Korean restaurant (menu not verified)",
+     "show_to_staff_ko": "1명이에요. 추천 메뉴 주세요.",
+     "spice_level": "None",
+     "solo_friendly": null,
+     "price_range": null,
+     "tags": [],
+     "walk_from_route": "About 4 min walk from Hwangnidan-gil entrance",
+     "badge": null,
+     "note": "Wanderlog lists it only as a Korean restaurant; menu and dish not verified, check before using as signature. Address 17 Sajeong-ro 57beon-gil, Hwangnam-dong.",
+     "order_method": null
+    },
+    {
+     "slot": "non_spicy",
+     "pid": "ChIJ-cMlYgBPZjUR-2hQuuS-2p8",
+     "name_en": "Yella",
+     "name_ko": "",
+     "ko_ok": false,
+     "dish_en": "Vegan American-style meal",
+     "show_to_staff_ko": "1명이에요. 추천 메뉴 주세요.",
+     "spice_level": "None",
+     "solo_friendly": null,
+     "price_range": null,
+     "tags": [
+      "vegan"
+     ],
+     "walk_from_route": "About 12 min walk from Hwangnidan-gil entrance",
+     "badge": null,
+     "note": "100% vegan per reviews. Address 17 Taejong-ro 791beon-gil.",
+     "order_method": null
+    },
+    {
+     "slot": "market_casual",
+     "pid": "ChIJt_beGkNOZjURuYxSUlN0I0o",
+     "name_en": "Hwangnamppang Original Store",
+     "name_ko": "",
+     "ko_ok": false,
+     "dish_en": "Hwangnam bread (red bean pastry)",
+     "show_to_staff_ko": "1명이에요. 추천 메뉴 주세요.",
+     "spice_level": "None",
+     "solo_friendly": null,
+     "price_range": null,
+     "tags": [],
+     "walk_from_route": "About 9 min walk from Hwangnidan-gil entrance",
+     "badge": null,
+     "note": "Famous local bakery for Hwangnam bread; good for a quick takeaway snack. Address 783 Taejong-ro.",
+     "order_method": null
+    },
+    {
+     "slot": "market_casual",
+     "pid": "ChIJ6fISpUhPZjURht5fQNIF3hU",
+     "name_en": "Gyeongju 10 Won Bread",
+     "name_ko": "",
+     "ko_ok": false,
+     "dish_en": "Bread / bakery snacks",
+     "show_to_staff_ko": "1명이에요. 추천 메뉴 주세요.",
+     "spice_level": "None",
+     "solo_friendly": null,
+     "price_range": null,
+     "tags": [],
+     "walk_from_route": "About 9 min walk from Hwangnidan-gil entrance",
+     "badge": null,
+     "note": "Bakery on Cheomseong-ro with low-priced bread, good for a quick snack. Address Cheomseong-ro 70.",
+     "order_method": null
+    },
+    {
+     "slot": "market_casual",
+     "pid": "ChIJq6qqqltOZjUR_T77xGg1huA",
+     "name_en": "No Words",
+     "name_ko": "",
+     "ko_ok": false,
+     "dish_en": "Coffee (cafe, no food per reviews)",
+     "show_to_staff_ko": "1명이에요. 추천 메뉴 주세요.",
+     "spice_level": "None",
+     "solo_friendly": null,
+     "price_range": null,
+     "tags": [],
+     "walk_from_route": "About 6 min walk from Hwangnidan-gil entrance",
+     "badge": null,
+     "note": "Coffee shop; reviews say no food, so pair with a meal elsewhere. Address 744 Taejong-ro, near Tumuli.",
+     "order_method": null
+    }
+   ]
+  },
+  "bomun": {
+   "city": "Gyeongju",
+   "ll": [
+    35.84,
+    129.285
+   ],
+   "r_km": 0.9,
+   "from": "Bomun Lake Resort",
+   "name": [
+    "보문호수",
+    "Bomun Lake",
+    "普門湖",
+    "普门湖",
+    "Bomun Lake"
+   ],
+   "pages": [],
+   "picks": [
+    {
+     "slot": "market_casual",
+     "pid": "ChIJO5phXIFSZjURzRcaDmbxHLU",
+     "name_en": "Aden (Bomunho Lake branch)",
+     "name_ko": "아덴 보문호수점",
+     "ko_ok": true,
+     "dish_en": null,
+     "show_to_staff_ko": "1명이에요. 추천 메뉴 주세요.",
+     "spice_level": "None",
+     "solo_friendly": null,
+     "price_range": null,
+     "tags": [],
+     "walk_from_route": "About 7 min walk from Bomun Lake Resort",
+     "badge": null,
+     "note": "Lakeside cafe on Bomun-ro. Listed as a cafe on wanderlog. Dish-level detail not verified.",
+     "order_method": null
+    }
+   ]
   }
  }
 }

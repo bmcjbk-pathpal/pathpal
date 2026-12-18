@@ -228,5 +228,39 @@
    "Gwangalli"
   ],
   "pages": []
+ },
+ "hwangnidan": {
+  "city": "Gyeongju",
+  "ll": [
+   35.837,
+   129.211
+  ],
+  "r_km": 0.9,
+  "from": "Hwangnidan-gil entrance",
+  "name": [
+   "황리단길·대릉원",
+   "Hwangnidan-gil · Daereungwon",
+   "皇理団通り・大陵苑",
+   "皇理团路·大陵苑",
+   "Hwangnidan-gil · Daereungwon"
+  ],
+  "pages": []
+ },
+ "bomun": {
+  "city": "Gyeongju",
+  "ll": [
+   35.84,
+   129.285
+  ],
+  "r_km": 0.9,
+  "from": "Bomun Lake Resort",
+  "name": [
+   "보문호수",
+   "Bomun Lake",
+   "普門湖",
+   "普门湖",
+   "Bomun Lake"
+  ],
+  "pages": []
  }
 }
