@@ -160,5 +160,22 @@
    "Namsan · Haebangchon"
   ],
   "pages": []
+ },
+ "jamsil": {
+  "city": "Seoul",
+  "ll": [
+   37.51,
+   127.1
+  ],
+  "r_km": 0.9,
+  "from": "Jamsil Station (Lotte World)",
+  "name": [
+   "잠실·석촌호수",
+   "Jamsil · Seokchon Lake",
+   "蚕室・石村湖",
+   "蚕室·石村湖",
+   "Jamsil · Seokchon Lake"
+  ],
+  "pages": []
  }
 }

@@ -3556,6 +3556,114 @@
      "order_method": null
     }
    ]
+  },
+  "jamsil": {
+   "city": "Seoul",
+   "ll": [
+    37.51,
+    127.1
+   ],
+   "r_km": 0.9,
+   "from": "Jamsil Station (Lotte World)",
+   "name": [
+    "잠실·석촌호수",
+    "Jamsil · Seokchon Lake",
+    "蚕室・石村湖",
+    "蚕室·石村湖",
+    "Jamsil · Seokchon Lake"
+   ],
+   "pages": [],
+   "picks": [
+    {
+     "slot": "signature",
+     "pid": "ChIJIQaZkQqlfDUR5qNX-DM-Blw",
+     "name_en": "Bicena",
+     "name_ko": "",
+     "ko_ok": false,
+     "dish_en": "Modern Korean full-course meal",
+     "show_to_staff_ko": "1명이에요. 추천 메뉴 주세요.",
+     "spice_level": "Mild",
+     "solo_friendly": null,
+     "price_range": null,
+     "tags": [],
+     "walk_from_route": "About 7 min walk from Jamsil Station (Lotte World)",
+     "badge": "Michelin 1 Star (2026 MICHELIN Guide South Korea)",
+     "note": null,
+     "order_method": null
+    },
+    {
+     "slot": "signature",
+     "pid": "ChIJvw07OaelfDURf978wUKJ_YA",
+     "name_en": "Bongpiyang Lotte Department Store Jamsil",
+     "name_ko": "",
+     "ko_ok": false,
+     "dish_en": "Pyongyang-style cold buckwheat noodles (naengmyeon)",
+     "show_to_staff_ko": "1명이에요. 냉면 1개 주세요.",
+     "spice_level": "None",
+     "solo_friendly": null,
+     "price_range": null,
+     "tags": [],
+     "walk_from_route": "About 6 min walk from Jamsil Station (Lotte World)",
+     "badge": null,
+     "note": "Korean restaurant inside Lotte Department Store Jamsil, a short walk from Jamsil Station.",
+     "order_method": null
+    },
+    {
+     "slot": "non_spicy",
+     "pid": "ChIJIfE420ukfDURUJIQWe0sn2M",
+     "name_en": "Nolbu Sulfur Duck Mud Roast Jamsil",
+     "name_ko": "",
+     "ko_ok": false,
+     "dish_en": "Clay-pot roasted stuffed duck with ginseng, dates and grains",
+     "show_to_staff_ko": "1명이에요. 추천 메뉴 주세요.",
+     "spice_level": "None",
+     "solo_friendly": null,
+     "price_range": null,
+     "tags": [],
+     "walk_from_route": "About 16 min walk from Jamsil Station (Lotte World)",
+     "badge": null,
+     "note": null,
+     "order_method": null
+    },
+    {
+     "slot": "market_casual",
+     "pid": "ChIJYfIPnmqlfDURwvchO6xz1aY",
+     "name_en": "Aqua Garden Cafe Lotte World Tower",
+     "name_ko": "",
+     "ko_ok": false,
+     "dish_en": "Drinks and desserts in an aquarium-themed cafe",
+     "show_to_staff_ko": "1명이에요. 추천 메뉴 주세요.",
+     "spice_level": "None",
+     "solo_friendly": null,
+     "price_range": null,
+     "tags": [
+      "veg_option"
+     ],
+     "walk_from_route": "About 9 min walk from Jamsil Station (Lotte World)",
+     "badge": null,
+     "note": "Themed cafe surrounded by fish tanks inside the Lotte World Tower/Mall complex; drinks and desserts are on the pricey side.",
+     "order_method": null
+    },
+    {
+     "slot": "market_casual",
+     "pid": "ChIJOcMukp-lfDURIVZG-E8RPMw",
+     "name_en": "Starbucks Seokchon Lake",
+     "name_ko": "",
+     "ko_ok": false,
+     "dish_en": "Coffee, light bites and cakes",
+     "show_to_staff_ko": "1명이에요. 추천 메뉴 주세요.",
+     "spice_level": "None",
+     "solo_friendly": null,
+     "price_range": null,
+     "tags": [
+      "veg_option"
+     ],
+     "walk_from_route": "About 9 min walk from Jamsil Station (Lotte World)",
+     "badge": null,
+     "note": null,
+     "order_method": null
+    }
+   ]
   }
  }
 }
