@@ -92,5 +92,22 @@
    "Ikseon-dong · Chợ Gwangjang"
   ],
   "pages": []
+ },
+ "hongdae": {
+  "city": "Seoul",
+  "ll": [
+   37.556,
+   126.923
+  ],
+  "r_km": 0.9,
+  "from": "Hongik Univ. Station",
+  "name": [
+   "홍대·연남동",
+   "Hongdae · Yeonnam-dong",
+   "弘大・延南洞",
+   "弘大·延南洞",
+   "Hongdae · Yeonnam-dong"
+  ],
+  "pages": []
  }
 }
