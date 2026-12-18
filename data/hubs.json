@@ -143,5 +143,22 @@
    "Myeongdong · Euljiro · Dongdaemun"
   ],
   "pages": []
+ },
+ "namsan": {
+  "city": "Seoul",
+  "ll": [
+   37.546,
+   126.986
+  ],
+  "r_km": 0.9,
+  "from": "Noksapyeong Station",
+  "name": [
+   "남산·해방촌",
+   "Namsan · Haebangchon",
+   "南山・解放村",
+   "南山·解放村",
+   "Namsan · Haebangchon"
+  ],
+  "pages": []
  }
 }
