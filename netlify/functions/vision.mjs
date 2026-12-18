@@ -3,8 +3,8 @@
 // POST /api/vision/:country -> jp | tw | hk | eu (ready for later)
 // Body: { image: "<base64 jpeg, no data: prefix>", dest: "Gyeongbokgung" | "", lang: "en", ctx: "optional step context" }
 // Env (Netlify > Site configuration > Environment variables):
-//   GEMINI_API_KEY  (required, never put it in the site files)
-//   GEMINI_MODEL    (optional, default gemini-3.5-flash-lite)
+//   ANTHROPIC_API_KEY  (required, never put it in the site files)
+//   VISION_MODEL       (optional, default claude-haiku-5-5)
 import { getStore } from "@netlify/blobs";
 
 const DAILY_LIMIT_PER_IP = 15;
@@ -64,7 +64,7 @@ export default async (req, context) => {
   const cc = countryConfig[country];
   if (!cc) return json(404, { error: "country" });
 
-  const key = process.env.GEMINI_API_KEY;
+  const key = process.env.ANTHROPIC_API_KEY;
   if (!key) return json(503, { error: "not_configured" });
 
   let body;
@@ -84,7 +84,7 @@ export default async (req, context) => {
   if (used >= DAILY_LIMIT_PER_IP) return json(429, { error: "daily_limit" });
   try { if (store) await store.set(k, String(used + 1)); } catch { /* do not block the user if the counter store fails */ }
 
-  const model = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
+  const model = process.env.VISION_MODEL || "claude-haiku-5-5";
   const userText = [
     dest ? `Destination: ${dest}` : "Destination: (none given)",
     ctx ? `Current route step: ${ctx}` : "",
@@ -92,13 +92,20 @@ export default async (req, context) => {
 
   let r;
   try {
-    r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
+    r = await fetch("https://api.anthropic.com/v1/messages", {
       method: "POST",
-      headers: { "content-type": "application/json", "x-goog-api-key": key },
+      headers: { "content-type": "application/json", "x-api-key": key, "anthropic-version": "2023-06-01" },
       body: JSON.stringify({
-        systemInstruction: { parts: [{ text: systemPrompt(cc, lang, !!dest) }] },
-        contents: [{ role: "user", parts: [{ inline_data: { mime_type: "image/jpeg", data: image } }, { text: userText }] }],
-        generationConfig: { maxOutputTokens: 400 },
+        model,
+        max_tokens: 400,
+        system: systemPrompt(cc, lang, !!dest),
+        messages: [{
+          role: "user",
+          content: [
+            { type: "image", source: { type: "base64", media_type: "image/jpeg", data: image } },
+            { type: "text", text: userText },
+          ],
+        }],
       }),
     });
   } catch {
@@ -106,7 +113,7 @@ export default async (req, context) => {
   }
   if (!r.ok) return json(502, { error: "upstream", status: r.status });
   const data = await r.json();
-  const text = (data.candidates?.[0]?.content?.parts || []).map((p) => p.text || "").join("").trim();
+  const text = (data.content || []).filter((c) => c.type === "text").map((c) => c.text || "").join("").trim();
   if (!text) return json(502, { error: "empty" });
   return json(200, { answer: text, left_today: Math.max(0, DAILY_LIMIT_PER_IP - used - 1) });
 };
