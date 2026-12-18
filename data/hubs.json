@@ -109,5 +109,22 @@
    "Hongdae · Yeonnam-dong"
   ],
   "pages": []
+ },
+ "itaewon": {
+  "city": "Seoul",
+  "ll": [
+   37.5345,
+   126.9945
+  ],
+  "r_km": 0.9,
+  "from": "Itaewon Station",
+  "name": [
+   "이태원·한남동",
+   "Itaewon · Hannam-dong",
+   "梨泰院・漢南洞",
+   "梨泰院·汉南洞",
+   "Itaewon · Hannam-dong"
+  ],
+  "pages": []
  }
 }

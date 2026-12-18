@@ -2579,6 +2579,334 @@
      "order_method": null
     }
    ]
+  },
+  "itaewon": {
+   "city": "Seoul",
+   "ll": [
+    37.5345,
+    126.9945
+   ],
+   "r_km": 0.9,
+   "from": "Itaewon Station",
+   "name": [
+    "이태원·한남동",
+    "Itaewon · Hannam-dong",
+    "梨泰院・漢南洞",
+    "梨泰院·汉南洞",
+    "Itaewon · Hannam-dong"
+   ],
+   "pages": [],
+   "picks": [
+    {
+     "slot": "signature",
+     "pid": "ChIJP1IxUUqifDUR2NBF3aY0UUs",
+     "name_en": "Maple Tree House Itaewon",
+     "name_ko": "",
+     "ko_ok": false,
+     "dish_en": "Korean BBQ: Jeju black pork and aged beef",
+     "show_to_staff_ko": "2인분 주세요.",
+     "spice_level": "None",
+     "solo_friendly": false,
+     "price_range": null,
+     "tags": [
+      "bbq"
+     ],
+     "walk_from_route": "About 2 min walk from Itaewon Station",
+     "badge": null,
+     "note": "BBQ: usually for 2 or more. Pricier than typical BBQ.",
+     "order_method": null
+    },
+    {
+     "slot": "signature",
+     "pid": "ChIJA2Gm9UqifDURdyy310l3Fp0",
+     "name_en": "Tongue & Groove Joint",
+     "name_ko": "",
+     "ko_ok": false,
+     "dish_en": "Aged Korean beef and pork BBQ, grilled by staff",
+     "show_to_staff_ko": "1명이에요. 점심 메뉴 주세요.",
+     "spice_level": "None",
+     "solo_friendly": null,
+     "price_range": null,
+     "tags": [
+      "bbq"
+     ],
+     "walk_from_route": "About 1 min walk from Itaewon Station",
+     "badge": "Michelin Guide",
+     "note": "Staff grill the meat for you; lunch menu available.",
+     "order_method": null
+    },
+    {
+     "slot": "signature",
+     "pid": "ChIJm8-D4oSjfDURTDfp0yb4Dvg",
+     "name_en": "Myeongdong Kyoja Itaewon",
+     "name_ko": "",
+     "ko_ok": false,
+     "dish_en": "Knife-cut noodle soup (kalguksu) and dumplings",
+     "show_to_staff_ko": "칼국수 1개 주세요.",
+     "spice_level": "None",
+     "solo_friendly": true,
+     "price_range": "about 10,000–12,000 KRW",
+     "tags": [],
+     "walk_from_route": "About 9 min walk from Itaewon Station",
+     "badge": null,
+     "note": "Order at the kiosk (cards only). The kimchi is very garlicky.",
+     "order_method": null
+    },
+    {
+     "slot": "signature",
+     "pid": "ChIJ3Z9DalijfDURF9-yJz0H3xE",
+     "name_en": "Kyochon Pilbang",
+     "name_ko": "교촌필방",
+     "ko_ok": true,
+     "dish_en": "Korean fried chicken platter (soy garlic)",
+     "show_to_staff_ko": "1명이에요.",
+     "spice_level": "Mild",
+     "solo_friendly": null,
+     "price_range": null,
+     "tags": [],
+     "walk_from_route": "About 2 min walk from Itaewon Station",
+     "badge": null,
+     "note": "Platters are big; better for sharing.",
+     "order_method": null
+    },
+    {
+     "slot": "solo_quick",
+     "pid": "ChIJ5fdGqrOjfDURkKXkH1T8W8E",
+     "name_en": "Itaewon Uyukmien",
+     "name_ko": "",
+     "ko_ok": false,
+     "dish_en": "Beef noodle soup and black-bean noodles",
+     "show_to_staff_ko": "우육면 1개 주세요.",
+     "spice_level": "Mild",
+     "solo_friendly": true,
+     "price_range": null,
+     "tags": [],
+     "walk_from_route": "About 11 min walk from Itaewon Station",
+     "badge": null,
+     "note": "No reservations; arrive early.",
+     "order_method": null
+    },
+    {
+     "slot": "solo_quick",
+     "pid": "ChIJXXPixDeifDURoiGcugtv7ts",
+     "name_en": "Coreanos Kitchen Itaewon",
+     "name_ko": "코레아노스키친 이태원점",
+     "ko_ok": true,
+     "dish_en": "Korean-Mexican tacos and burritos",
+     "show_to_staff_ko": "1명이에요.",
+     "spice_level": "Mild",
+     "solo_friendly": true,
+     "price_range": null,
+     "tags": [],
+     "walk_from_route": "About 10 min walk from Itaewon Station",
+     "badge": null,
+     "note": null,
+     "order_method": null
+    },
+    {
+     "slot": "solo_quick",
+     "pid": "ChIJF7BNAEqifDURg5CA6BsUh-g",
+     "name_en": "Vatos Itaewon",
+     "name_ko": "",
+     "ko_ok": false,
+     "dish_en": "Galbi tacos and kimchi fries",
+     "show_to_staff_ko": "1명이에요.",
+     "spice_level": "Mild",
+     "solo_friendly": true,
+     "price_range": null,
+     "tags": [],
+     "walk_from_route": "About 7 min walk from Itaewon Station",
+     "badge": null,
+     "note": "Expect a queue at weekends.",
+     "order_method": null
+    },
+    {
+     "slot": "solo_quick",
+     "pid": "ChIJaUNnZEqifDURDHPzYZnM1fE",
+     "name_en": "Taco Amigo",
+     "name_ko": "",
+     "ko_ok": false,
+     "dish_en": "Tacos and burritos",
+     "show_to_staff_ko": "1명이에요.",
+     "spice_level": "Mild",
+     "solo_friendly": true,
+     "price_range": null,
+     "tags": [
+      "veg_option"
+     ],
+     "walk_from_route": "About 13 min walk from Itaewon Station",
+     "badge": null,
+     "note": "Many vegetarian and vegan options.",
+     "order_method": null
+    },
+    {
+     "slot": "non_spicy",
+     "pid": "ChIJa0VtDbWjfDURqx-5tftT9es",
+     "name_en": "EID Halal Korean Food",
+     "name_ko": "",
+     "ko_ok": false,
+     "dish_en": "Halal Korean food: bulgogi, bibimbap, samgyetang",
+     "show_to_staff_ko": "1명이에요. 불고기 주세요.",
+     "spice_level": "None",
+     "solo_friendly": true,
+     "price_range": null,
+     "tags": [
+      "halal"
+     ],
+     "walk_from_route": "About 4 min walk from Itaewon Station",
+     "badge": null,
+     "note": "Near Seoul Central Mosque.",
+     "order_method": null
+    },
+    {
+     "slot": "non_spicy",
+     "pid": "ChIJXyVRoLGjfDURkX-LA0EpcYg",
+     "name_en": "HAJJ Korea Halal Food",
+     "name_ko": "",
+     "ko_ok": false,
+     "dish_en": "Halal Korean food: bulgogi, bibimbap, samgyetang",
+     "show_to_staff_ko": "1명이에요. 불고기 주세요.",
+     "spice_level": "None",
+     "solo_friendly": true,
+     "price_range": null,
+     "tags": [
+      "halal"
+     ],
+     "walk_from_route": "About 6 min walk from Itaewon Station",
+     "badge": null,
+     "note": "Muslim-owned. Closed Tuesdays.",
+     "order_method": null
+    },
+    {
+     "slot": "non_spicy",
+     "pid": "ChIJYz8_5UqifDURoTNrx5awj3Y",
+     "name_en": "Kervan Turkish Restaurant Itaewon",
+     "name_ko": "",
+     "ko_ok": false,
+     "dish_en": "Turkish kebabs, pide and lavash",
+     "show_to_staff_ko": "1명이에요.",
+     "spice_level": "None",
+     "solo_friendly": true,
+     "price_range": null,
+     "tags": [
+      "halal"
+     ],
+     "walk_from_route": "About 2 min walk from Itaewon Station",
+     "badge": null,
+     "note": "On the main Itaewon-ro strip.",
+     "order_method": null
+    },
+    {
+     "slot": "non_spicy",
+     "pid": "ChIJ4x13yUqifDUR2CPsDQr8BUM",
+     "name_en": "Little India Seoul",
+     "name_ko": "",
+     "ko_ok": false,
+     "dish_en": "Indian curries, biryani and naan",
+     "show_to_staff_ko": "1명이에요. 안 맵게 해주세요.",
+     "spice_level": "Mild",
+     "solo_friendly": true,
+     "price_range": null,
+     "tags": [
+      "veg_option"
+     ],
+     "walk_from_route": "About 5 min walk from Itaewon Station",
+     "badge": null,
+     "note": "Vegetable and dal curries; vegan on request.",
+     "order_method": null
+    },
+    {
+     "slot": "non_spicy",
+     "pid": "ChIJc-OJfkqifDURdUR7a57047c",
+     "name_en": "Plant Cafe Seoul (Itaewon)",
+     "name_ko": "",
+     "ko_ok": false,
+     "dish_en": "Vegan bowls, burgers and cakes",
+     "show_to_staff_ko": "1명이에요.",
+     "spice_level": "None",
+     "solo_friendly": true,
+     "price_range": null,
+     "tags": [
+      "vegan"
+     ],
+     "walk_from_route": "About 3 min walk from Itaewon Station",
+     "badge": null,
+     "note": "Small cafe. Closed Mondays.",
+     "order_method": null
+    },
+    {
+     "slot": "non_spicy",
+     "pid": "ChIJXztLWCKjfDURgg9MnWZ6gTQ",
+     "name_en": "Monk's Butcher Itaewon",
+     "name_ko": "몽크스부처 이태원",
+     "ko_ok": true,
+     "dish_en": "Vegan burgers, pasta and curry",
+     "show_to_staff_ko": "1명이에요.",
+     "spice_level": "None",
+     "solo_friendly": true,
+     "price_range": null,
+     "tags": [
+      "vegan"
+     ],
+     "walk_from_route": "About 8 min walk from Itaewon Station",
+     "badge": null,
+     "note": "Pricier than average.",
+     "order_method": null
+    },
+    {
+     "slot": "non_spicy",
+     "pid": "ChIJm7aFMDaifDUROegSVSMu7YI",
+     "name_en": "Linus' BBQ",
+     "name_ko": "",
+     "ko_ok": false,
+     "dish_en": "American smoked BBQ: brisket and pulled pork",
+     "show_to_staff_ko": "1명이에요.",
+     "spice_level": "None",
+     "solo_friendly": true,
+     "price_range": null,
+     "tags": [
+      "nonspicy"
+     ],
+     "walk_from_route": "About 8 min walk from Itaewon Station",
+     "badge": null,
+     "note": null,
+     "order_method": null
+    },
+    {
+     "slot": "market_casual",
+     "pid": "ChIJMQs65UmifDURMb1UeBbXDYg",
+     "name_en": "The Original Pancake House Itaewon",
+     "name_ko": "오리지널팬케이크하우스 다이너 이태원",
+     "ko_ok": true,
+     "dish_en": "Pancakes, omelettes and waffles",
+     "show_to_staff_ko": "1명이에요.",
+     "spice_level": "None",
+     "solo_friendly": true,
+     "price_range": null,
+     "tags": [],
+     "walk_from_route": "About 2 min walk from Itaewon Station",
+     "badge": null,
+     "note": "Second floor of the Hamilton Hotel.",
+     "order_method": null
+    },
+    {
+     "slot": "market_casual",
+     "pid": "ChIJrVB4ELKjfDUREVBLci4IOAw",
+     "name_en": "Passion5",
+     "name_ko": "패션5",
+     "ko_ok": true,
+     "dish_en": "Bakery-patisserie: cakes and pastries",
+     "show_to_staff_ko": "1명이에요.",
+     "spice_level": "None",
+     "solo_friendly": true,
+     "price_range": null,
+     "tags": [],
+     "walk_from_route": "About 15 min walk from Itaewon Station",
+     "badge": null,
+     "note": "Pricey; at the Hannam end of Itaewon-ro.",
+     "order_method": null
+    }
+   ]
   }
  }
 }
