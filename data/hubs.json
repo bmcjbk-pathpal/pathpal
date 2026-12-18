@@ -75,5 +75,22 @@
    "Gyeongbokgung · Bukchon"
   ],
   "pages": []
+ },
+ "ikseon": {
+  "city": "Seoul",
+  "ll": [
+   37.5717,
+   126.994
+  ],
+  "r_km": 0.9,
+  "from": "Jongno 3-ga Station",
+  "name": [
+   "익선동·광장시장",
+   "Ikseon-dong · Gwangjang Market",
+   "益善洞・広蔵市場",
+   "益善洞·广藏市场",
+   "Ikseon-dong · Chợ Gwangjang"
+  ],
+  "pages": []
  }
 }
