@@ -211,5 +211,22 @@
    "Haeundae"
   ],
   "pages": []
+ },
+ "gwangalli": {
+  "city": "Busan",
+  "ll": [
+   35.154,
+   129.118
+  ],
+  "r_km": 0.9,
+  "from": "Gwangan Station",
+  "name": [
+   "광안리",
+   "Gwangalli",
+   "広安里",
+   "广安里",
+   "Gwangalli"
+  ],
+  "pages": []
  }
 }

@@ -4029,6 +4029,148 @@
      "order_method": null
     }
    ]
+  },
+  "gwangalli": {
+   "city": "Busan",
+   "ll": [
+    35.154,
+    129.118
+   ],
+   "r_km": 0.9,
+   "from": "Gwangan Station",
+   "name": [
+    "광안리",
+    "Gwangalli",
+    "広安里",
+    "广安里",
+    "Gwangalli"
+   ],
+   "pages": [],
+   "picks": [
+    {
+     "slot": "signature",
+     "pid": "ChIJoYzfnijtaDURJmQSGoUlHXo",
+     "name_en": "Halmae Jaecheopguk",
+     "name_ko": "할매재첩국",
+     "ko_ok": true,
+     "dish_en": "Jaecheopguk (clam broth soup)",
+     "show_to_staff_ko": "1명이에요. 찌개 1인분 주세요.",
+     "spice_level": "None",
+     "solo_friendly": null,
+     "price_range": null,
+     "tags": [],
+     "walk_from_route": "About 5 min walk from Gwangan Station",
+     "badge": null,
+     "note": "Clear, mild clam soup; also serves bibimbap and fish dishes.",
+     "order_method": null
+    },
+    {
+     "slot": "signature",
+     "pid": "ChIJvT6_VovtaDURH50DzP97NhI",
+     "name_en": "Eunhae Galchi",
+     "name_ko": "",
+     "ko_ok": false,
+     "dish_en": "Galchi-jorim (braised cutlassfish) and grilled cutlassfish",
+     "show_to_staff_ko": "1명이에요. 추천 메뉴 주세요.",
+     "spice_level": "Mild",
+     "solo_friendly": null,
+     "price_range": null,
+     "tags": [],
+     "walk_from_route": "About 14 min walk from Gwangan Station",
+     "badge": null,
+     "note": "Braised version comes with potatoes and radish; heat level not stated on the page.",
+     "order_method": null
+    },
+    {
+     "slot": "solo_quick",
+     "pid": "ChIJs1LIVmGTaDUR04qBDgC1G3E",
+     "name_en": "Pendejo",
+     "name_ko": "",
+     "ko_ok": false,
+     "dish_en": "Birria tacos and quesadillas",
+     "show_to_staff_ko": "1명이에요. 타코 1인분 주세요.",
+     "spice_level": "Spicy",
+     "solo_friendly": true,
+     "price_range": null,
+     "tags": [],
+     "walk_from_route": "About 9 min walk from Gwangan Station",
+     "badge": null,
+     "note": "Menu includes spicy chicken wings; heat level of tacos not confirmed.",
+     "order_method": null
+    },
+    {
+     "slot": "solo_quick",
+     "pid": "ChIJ9QFp8frsaDURoGfcnL8kaK4",
+     "name_en": "Slice of Life",
+     "name_ko": "",
+     "ko_ok": false,
+     "dish_en": "New York-style pizza",
+     "show_to_staff_ko": "1명이에요. 추천 메뉴 주세요.",
+     "spice_level": "None",
+     "solo_friendly": true,
+     "price_range": null,
+     "tags": [],
+     "walk_from_route": "About 12 min walk from Gwangan Station",
+     "badge": null,
+     "note": "Pizza and beer spot on Gwangan-haebyeon-ro; check whether it sells single slices.",
+     "order_method": null
+    },
+    {
+     "slot": "market_casual",
+     "pid": "ChIJ1wbBDhztaDURjatpyTazgyY",
+     "name_en": "Little Aus",
+     "name_ko": "",
+     "ko_ok": false,
+     "dish_en": "Brunch: hummus, falafel, French toast, nourish bowl",
+     "show_to_staff_ko": "1명이에요. 추천 메뉴 주세요.",
+     "spice_level": "None",
+     "solo_friendly": null,
+     "price_range": null,
+     "tags": [
+      "veg_option"
+     ],
+     "walk_from_route": "About 10 min walk from Gwangan Station",
+     "badge": null,
+     "note": null,
+     "order_method": null
+    },
+    {
+     "slot": "market_casual",
+     "pid": "ChIJB2tBXcPtaDURRRPMEOsx5so",
+     "name_en": "Ro:ong",
+     "name_ko": "",
+     "ko_ok": false,
+     "dish_en": "Brunch: eggs benedict, mushroom risotto, French toast",
+     "show_to_staff_ko": "1명이에요. 추천 메뉴 주세요.",
+     "spice_level": "None",
+     "solo_friendly": null,
+     "price_range": null,
+     "tags": [
+      "veg_option"
+     ],
+     "walk_from_route": "About 2 min walk from Gwangan Station",
+     "badge": null,
+     "note": null,
+     "order_method": null
+    },
+    {
+     "slot": "market_casual",
+     "pid": "ChIJix8ZnTPtaDURA4tBnQ6w9PM",
+     "name_en": "Millac The Market",
+     "name_ko": "",
+     "ko_ok": false,
+     "dish_en": "Mixed seafood-market restaurants (sashimi, burgers, fish and chips)",
+     "show_to_staff_ko": "1명이에요. 추천 메뉴 주세요.",
+     "spice_level": "None",
+     "solo_friendly": null,
+     "price_range": null,
+     "tags": [],
+     "walk_from_route": "About 15 min walk from Gwangan Station",
+     "badge": null,
+     "note": "Multi-vendor seafood market in Millak; fid taken from a review link, re-verify if used.",
+     "order_method": null
+    }
+   ]
   }
  }
 }
