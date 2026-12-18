@@ -58,5 +58,22 @@
    "seoul-3-days-itinerary:3",
    "seoul-4-days-bukhansan-hiking:4"
   ]
+ },
+ "gyeongbokgung": {
+  "city": "Seoul",
+  "ll": [
+   37.579,
+   126.98
+  ],
+  "r_km": 0.9,
+  "from": "MMCA Seoul (Samcheong-ro)",
+  "name": [
+   "경복궁·북촌",
+   "Gyeongbokgung · Bukchon",
+   "景福宮・北村",
+   "景福宫·北村",
+   "Gyeongbokgung · Bukchon"
+  ],
+  "pages": []
  }
 }
