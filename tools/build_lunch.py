@@ -17,11 +17,16 @@ SLOT_ICON = {'signature': '⭐', 'solo_quick': '⚡', 'non_spicy': '🌿', 'mark
 
 
 def gmaps(p):
+    # 'nv:<digits>' = Naver place id (Naver-based rule): Google link falls back to a name search
+    if p['pid'].startswith('nv:'):
+        return 'https://www.google.com/maps/search/?api=1&query=' + urllib.parse.quote(p['name_en'])
     return ('https://www.google.com/maps/search/?api=1&query=' + urllib.parse.quote(p['name_en'])
             + '&query_place_id=' + p['pid'])
 
 
 def nmaps(p, hub_ko=''):
+    if p['pid'].startswith('nv:'):
+        return 'https://map.naver.com/p/entry/place/' + p['pid'][3:]
     q = p['name_ko'] if p.get('ko_ok') else (p['name_en'] + ' ' + hub_ko)
     return 'https://map.naver.com/p/search/' + urllib.parse.quote(q.strip())
 
