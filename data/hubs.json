@@ -177,5 +177,22 @@
    "Jamsil · Seokchon Lake"
   ],
   "pages": []
+ },
+ "coex": {
+  "city": "Seoul",
+  "ll": [
+   37.5115,
+   127.0595
+  ],
+  "r_km": 0.9,
+  "from": "COEX Mall",
+  "name": [
+   "코엑스·삼성·강남",
+   "COEX · Samseong · Gangnam",
+   "COEX・三成・江南",
+   "COEX·三成·江南",
+   "COEX · Samseong · Gangnam"
+  ],
+  "pages": []
  }
 }
