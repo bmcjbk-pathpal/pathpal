@@ -3908,6 +3908,127 @@
      "order_method": null
     }
    ]
+  },
+  "haeundae": {
+   "city": "Busan",
+   "ll": [
+    35.161,
+    129.16
+   ],
+   "r_km": 0.9,
+   "from": "Haeundae Station (Line 2)",
+   "name": [
+    "해운대",
+    "Haeundae",
+    "海雲台",
+    "海云台",
+    "Haeundae"
+   ],
+   "pages": [],
+   "picks": [
+    {
+     "slot": "signature",
+     "pid": "ChIJ-ebR3l2NaDURmbr14mvrOMU",
+     "name_en": "Haemok Haeundae",
+     "name_ko": "",
+     "ko_ok": false,
+     "dish_en": "Grilled eel (unagi) set",
+     "show_to_staff_ko": "1명이에요. 추천 메뉴 주세요.",
+     "spice_level": "None",
+     "solo_friendly": null,
+     "price_range": null,
+     "tags": [],
+     "walk_from_route": "About 2 min walk from Haeundae Station (Line 2)",
+     "badge": "Michelin Bib Gourmand (Michelin Guide Korea 2026)",
+     "note": "Japanese eel restaurant, not a Korean dish. Michelin page confirms Bib Gourmand. Michelin price range shown as ₩₩ only; no numeric price taken.",
+     "order_method": null
+    },
+    {
+     "slot": "signature",
+     "pid": "ChIJsboD-12NaDURsWLGOaQ0hxI",
+     "name_en": "Haeundae Obok Dwaeji Gukbap",
+     "name_ko": "",
+     "ko_ok": false,
+     "dish_en": "Dwaeji gukbap (Busan pork rice soup)",
+     "show_to_staff_ko": "1명이에요. 국밥 1개 주세요.",
+     "spice_level": "None",
+     "solo_friendly": null,
+     "price_range": null,
+     "tags": [],
+     "walk_from_route": "About 4 min walk from Haeundae Station (Line 2)",
+     "badge": null,
+     "note": null,
+     "order_method": null
+    },
+    {
+     "slot": "signature",
+     "pid": "ChIJ6_vih16NaDURd47LIvAYobU",
+     "name_en": "Matchandeul Wang Sogeumgui Haeundae",
+     "name_ko": "맛찬들 왕소금구이",
+     "ko_ok": true,
+     "dish_en": "Salt-grilled pork (wang sogeum gui)",
+     "show_to_staff_ko": "삼겹살 2인분 주세요.",
+     "spice_level": "None",
+     "solo_friendly": null,
+     "price_range": null,
+     "tags": [],
+     "walk_from_route": "About 2 min walk from Haeundae Station (Line 2)",
+     "badge": null,
+     "note": null,
+     "order_method": null
+    },
+    {
+     "slot": "signature",
+     "pid": "ChIJ90WPaGeNaDUR0qwheqRFQz8",
+     "name_en": "Haeundae Wonjo Halmae Gukbap",
+     "name_ko": "해운대원조할매국밥",
+     "ko_ok": true,
+     "dish_en": "Gukbap (pork/beef rice soup)",
+     "show_to_staff_ko": "1명이에요. 국밥 1개 주세요.",
+     "spice_level": "None",
+     "solo_friendly": null,
+     "price_range": null,
+     "tags": [],
+     "walk_from_route": "About 6 min walk from Haeundae Station (Line 2)",
+     "badge": null,
+     "note": null,
+     "order_method": null
+    },
+    {
+     "slot": "non_spicy",
+     "pid": "ChIJKyqxv12NaDUR_fGRR_4wwBk",
+     "name_en": "Hi Asia Punjab (Halal Indian & Pakistani)",
+     "name_ko": "펀자브",
+     "ko_ok": true,
+     "dish_en": "Halal Indian/Pakistani curry and bread",
+     "show_to_staff_ko": "1명이에요. 카레 1인분 주세요.",
+     "spice_level": "None",
+     "solo_friendly": null,
+     "price_range": null,
+     "tags": [],
+     "walk_from_route": "About 2 min walk from Haeundae Station (Line 2)",
+     "badge": null,
+     "note": "Halal certified per listing categories. Heat level not verified; ask for mild.",
+     "order_method": null
+    },
+    {
+     "slot": "market_casual",
+     "pid": "ChIJCXner12NaDURvTHbPe3S9tU",
+     "name_en": "Haeundae Traditional Market",
+     "name_ko": "해운대 전통시장",
+     "ko_ok": true,
+     "dish_en": "Market street food (snacks, stall meals)",
+     "show_to_staff_ko": "1명이에요. 추천 메뉴 주세요.",
+     "spice_level": "None",
+     "solo_friendly": null,
+     "price_range": null,
+     "tags": [],
+     "walk_from_route": "About 4 min walk from Haeundae Station (Line 2)",
+     "badge": null,
+     "note": "Traditional market, stalls and snacks; grab-and-go options. Stall hours vary.",
+     "order_method": null
+    }
+   ]
   }
  }
 }

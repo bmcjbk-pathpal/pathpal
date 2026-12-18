@@ -194,5 +194,22 @@
    "COEX · Samseong · Gangnam"
   ],
   "pages": []
+ },
+ "haeundae": {
+  "city": "Busan",
+  "ll": [
+   35.161,
+   129.16
+  ],
+  "r_km": 0.9,
+  "from": "Haeundae Station (Line 2)",
+  "name": [
+   "해운대",
+   "Haeundae",
+   "海雲台",
+   "海云台",
+   "Haeundae"
+  ],
+  "pages": []
  }
 }
