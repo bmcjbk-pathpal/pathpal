@@ -4313,6 +4313,93 @@
      "order_method": null
     }
    ]
+  },
+  "nampo": {
+   "city": "Busan",
+   "ll": [
+    35.098,
+    129.03
+   ],
+   "r_km": 0.9,
+   "from": "Nampo-dong Station (Line 1)",
+   "name": [
+    "남포동·자갈치",
+    "Nampo-dong · Jagalchi",
+    "南浦洞・札嘎其",
+    "南浦洞·札嘎其",
+    "Nampo-dong · Jagalchi"
+   ],
+   "pages": [],
+   "picks": [
+    {
+     "slot": "signature",
+     "pid": "ChIJeePjOArpaDURyXXOhmYr19c",
+     "name_en": "Jacky's Seafood",
+     "name_ko": "",
+     "ko_ok": false,
+     "dish_en": "Fresh seafood and sushi (Jagalchi-style raw fish)",
+     "show_to_staff_ko": "1명이에요. 추천 메뉴 주세요.",
+     "spice_level": "None",
+     "solo_friendly": null,
+     "price_range": null,
+     "tags": [],
+     "walk_from_route": "About 3 min walk from Nampo-dong Station (Line 1)",
+     "badge": null,
+     "note": "Seafood and sushi restaurant in the Jagalchi area. Spice level and solo seating not verified on a source.",
+     "order_method": null
+    },
+    {
+     "slot": "market_casual",
+     "pid": "ChIJfYLMelSTaDURFlCRfk5W1PA",
+     "name_en": "Gukje Market",
+     "name_ko": "",
+     "ko_ok": false,
+     "dish_en": "Market street food and snacks",
+     "show_to_staff_ko": "1명이에요. 추천 메뉴 주세요.",
+     "spice_level": "None",
+     "solo_friendly": null,
+     "price_range": null,
+     "tags": [],
+     "walk_from_route": "About 8 min walk from Nampo-dong Station (Line 1)",
+     "badge": null,
+     "note": "Traditional covered market with many food stalls. Stall-by-stall choice; solo seating not verified.",
+     "order_method": null
+    },
+    {
+     "slot": "market_casual",
+     "pid": "ChIJ21pR1aHpaDUR_usy_ELBCvk",
+     "name_en": "Bupyeong Kkangtong Market",
+     "name_ko": "",
+     "ko_ok": false,
+     "dish_en": "Traditional market street food",
+     "show_to_staff_ko": "1명이에요. 추천 메뉴 주세요.",
+     "spice_level": "None",
+     "solo_friendly": null,
+     "price_range": null,
+     "tags": [],
+     "walk_from_route": "About 10 min walk from Nampo-dong Station (Line 1)",
+     "badge": null,
+     "note": "Traditional market with many food stalls, about 0.6 km from Nampo-dong centre. Stall-by-stall choice; solo seating not verified.",
+     "order_method": null
+    },
+    {
+     "slot": "market_casual",
+     "pid": "ChIJudkrFArpaDURbbCzajeQs0c",
+     "name_en": "Jagalchi Market",
+     "name_ko": "",
+     "ko_ok": false,
+     "dish_en": "Fresh seafood from market stalls, grilled or raw",
+     "show_to_staff_ko": "1명이에요. 추천 메뉴 주세요.",
+     "spice_level": "None",
+     "solo_friendly": null,
+     "price_range": null,
+     "tags": [],
+     "walk_from_route": "About 3 min walk from Nampo-dong Station (Line 1)",
+     "badge": null,
+     "note": "Market hall of many stalls. Pick one stall that offers to prepare your catch on the spot. Solo seating not verified.",
+     "order_method": null
+    }
+   ]
   }
  }
 }

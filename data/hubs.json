@@ -262,5 +262,22 @@
    "Bomun Lake"
   ],
   "pages": []
+ },
+ "nampo": {
+  "city": "Busan",
+  "ll": [
+   35.098,
+   129.03
+  ],
+  "r_km": 0.9,
+  "from": "Nampo-dong Station (Line 1)",
+  "name": [
+   "남포동·자갈치",
+   "Nampo-dong · Jagalchi",
+   "南浦洞・札嘎其",
+   "南浦洞·札嘎其",
+   "Nampo-dong · Jagalchi"
+  ],
+  "pages": []
  }
 }
