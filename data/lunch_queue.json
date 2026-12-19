@@ -30,7 +30,7 @@
     126.98
    ],
    "stage": 1,
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": "ikseon",
@@ -40,7 +40,7 @@
     126.994
    ],
    "stage": 1,
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": "hongdae",
@@ -50,7 +50,7 @@
     126.923
    ],
    "stage": 1,
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": "itaewon",
@@ -60,7 +60,7 @@
     126.9945
    ],
    "stage": 1,
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": "myeongdong",
@@ -70,7 +70,7 @@
     126.996
    ],
    "stage": 1,
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": "namsan",
@@ -80,7 +80,7 @@
     126.986
    ],
    "stage": 1,
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": "jamsil",
@@ -90,7 +90,7 @@
     127.1
    ],
    "stage": 1,
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": "coex",
@@ -100,14 +100,14 @@
     127.0595
    ],
    "stage": 1,
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": "eunpyeong",
    "name": "Eunpyeong Hanok Village · Ui-dong (Bukhansan)",
    "ll": [
-    37.637,
-    126.923
+    37.64,
+    126.936
    ],
    "stage": 1,
    "status": "todo"
@@ -120,7 +120,7 @@
     129.16
    ],
    "stage": 1,
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": "gwangalli",
@@ -130,7 +130,7 @@
     129.118
    ],
    "stage": 1,
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": "nampo",
@@ -140,7 +140,7 @@
     129.03
    ],
    "stage": 1,
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": "centum",
@@ -156,8 +156,8 @@
    "id": "sanseong",
    "name": "Geumjeong Sanseong Village",
    "ll": [
-    35.2488,
-    129.007
+    35.2513,
+    129.0538
    ],
    "stage": 1,
    "status": "todo"
@@ -170,7 +170,7 @@
     129.211
    ],
    "stage": 1,
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": "bulguksa",
@@ -180,7 +180,7 @@
     129.332
    ],
    "stage": 1,
-   "status": "todo"
+   "status": "pass"
   },
   {
    "id": "bomun",
@@ -190,7 +190,7 @@
     129.285
    ],
    "stage": 1,
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": "garosugil",
@@ -200,7 +200,7 @@
     127.023
    ],
    "stage": 2,
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": "yeouido",
@@ -210,7 +210,7 @@
     126.931
    ],
    "stage": 2,
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": "noryangjin",
@@ -250,7 +250,7 @@
     129.0106
    ],
    "stage": 2,
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": "yeongdo",
@@ -260,7 +260,7 @@
     129.045
    ],
    "stage": 2,
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": "songdo",
@@ -280,7 +280,7 @@
     129.038
    ],
    "stage": 2,
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": "gijang",
@@ -310,7 +310,7 @@
     129.06
    ],
    "stage": 2,
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": "gyochon",
@@ -320,7 +320,7 @@
     129.217
    ],
    "stage": 2,
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": "namsan_gj",

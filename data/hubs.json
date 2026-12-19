@@ -58,5 +58,345 @@
    "seoul-3-days-itinerary:3",
    "seoul-4-days-bukhansan-hiking:4"
   ]
+ },
+ "gyeongbokgung": {
+  "city": "Seoul",
+  "ll": [
+   37.579,
+   126.98
+  ],
+  "r_km": 0.9,
+  "from": "MMCA Seoul (Samcheong-ro)",
+  "name": [
+   "경복궁·북촌",
+   "Gyeongbokgung · Bukchon",
+   "景福宮・北村",
+   "景福宫·北村",
+   "Gyeongbokgung · Bukchon"
+  ],
+  "pages": []
+ },
+ "ikseon": {
+  "city": "Seoul",
+  "ll": [
+   37.5717,
+   126.994
+  ],
+  "r_km": 0.9,
+  "from": "Jongno 3-ga Station",
+  "name": [
+   "익선동·광장시장",
+   "Ikseon-dong · Gwangjang Market",
+   "益善洞・広蔵市場",
+   "益善洞·广藏市场",
+   "Ikseon-dong · Chợ Gwangjang"
+  ],
+  "pages": []
+ },
+ "hongdae": {
+  "city": "Seoul",
+  "ll": [
+   37.556,
+   126.923
+  ],
+  "r_km": 0.9,
+  "from": "Hongik Univ. Station",
+  "name": [
+   "홍대·연남동",
+   "Hongdae · Yeonnam-dong",
+   "弘大・延南洞",
+   "弘大·延南洞",
+   "Hongdae · Yeonnam-dong"
+  ],
+  "pages": []
+ },
+ "itaewon": {
+  "city": "Seoul",
+  "ll": [
+   37.5345,
+   126.9945
+  ],
+  "r_km": 0.9,
+  "from": "Itaewon Station",
+  "name": [
+   "이태원·한남동",
+   "Itaewon · Hannam-dong",
+   "梨泰院・漢南洞",
+   "梨泰院·汉南洞",
+   "Itaewon · Hannam-dong"
+  ],
+  "pages": []
+ },
+ "myeongdong": {
+  "city": "Seoul",
+  "ll": [
+   37.564,
+   126.996
+  ],
+  "r_km": 0.9,
+  "from": "Euljiro 3-ga Station",
+  "name": [
+   "명동·을지로·동대문",
+   "Myeongdong · Euljiro · Dongdaemun",
+   "明洞・乙支路・東大門",
+   "明洞·乙支路·东大门",
+   "Myeongdong · Euljiro · Dongdaemun"
+  ],
+  "pages": []
+ },
+ "namsan": {
+  "city": "Seoul",
+  "ll": [
+   37.546,
+   126.986
+  ],
+  "r_km": 0.9,
+  "from": "Noksapyeong Station",
+  "name": [
+   "남산·해방촌",
+   "Namsan · Haebangchon",
+   "南山・解放村",
+   "南山·解放村",
+   "Namsan · Haebangchon"
+  ],
+  "pages": []
+ },
+ "jamsil": {
+  "city": "Seoul",
+  "ll": [
+   37.51,
+   127.1
+  ],
+  "r_km": 0.9,
+  "from": "Jamsil Station (Lotte World)",
+  "name": [
+   "잠실·석촌호수",
+   "Jamsil · Seokchon Lake",
+   "蚕室・石村湖",
+   "蚕室·石村湖",
+   "Jamsil · Seokchon Lake"
+  ],
+  "pages": []
+ },
+ "coex": {
+  "city": "Seoul",
+  "ll": [
+   37.5115,
+   127.0595
+  ],
+  "r_km": 0.9,
+  "from": "COEX Mall",
+  "name": [
+   "코엑스·삼성·강남",
+   "COEX · Samseong · Gangnam",
+   "COEX・三成・江南",
+   "COEX·三成·江南",
+   "COEX · Samseong · Gangnam"
+  ],
+  "pages": []
+ },
+ "haeundae": {
+  "city": "Busan",
+  "ll": [
+   35.161,
+   129.16
+  ],
+  "r_km": 0.9,
+  "from": "Haeundae Station (Line 2)",
+  "name": [
+   "해운대",
+   "Haeundae",
+   "海雲台",
+   "海云台",
+   "Haeundae"
+  ],
+  "pages": []
+ },
+ "gwangalli": {
+  "city": "Busan",
+  "ll": [
+   35.154,
+   129.118
+  ],
+  "r_km": 0.9,
+  "from": "Gwangan Station",
+  "name": [
+   "광안리",
+   "Gwangalli",
+   "広安里",
+   "广安里",
+   "Gwangalli"
+  ],
+  "pages": []
+ },
+ "hwangnidan": {
+  "city": "Gyeongju",
+  "ll": [
+   35.837,
+   129.211
+  ],
+  "r_km": 0.9,
+  "from": "Hwangnidan-gil entrance",
+  "name": [
+   "황리단길·대릉원",
+   "Hwangnidan-gil · Daereungwon",
+   "皇理団通り・大陵苑",
+   "皇理团路·大陵苑",
+   "Hwangnidan-gil · Daereungwon"
+  ],
+  "pages": []
+ },
+ "bomun": {
+  "city": "Gyeongju",
+  "ll": [
+   35.84,
+   129.285
+  ],
+  "r_km": 0.9,
+  "from": "Bomun Lake Resort",
+  "name": [
+   "보문호수",
+   "Bomun Lake",
+   "普門湖",
+   "普门湖",
+   "Bomun Lake"
+  ],
+  "pages": []
+ },
+ "nampo": {
+  "city": "Busan",
+  "ll": [
+   35.098,
+   129.03
+  ],
+  "r_km": 0.9,
+  "from": "Nampo-dong Station (Line 1)",
+  "name": [
+   "남포동·자갈치",
+   "Nampo-dong · Jagalchi",
+   "南浦洞・札嘎其",
+   "南浦洞·札嘎其",
+   "Nampo-dong · Jagalchi"
+  ],
+  "pages": []
+ },
+ "gamcheon": {
+  "city": "Busan",
+  "ll": [
+   35.0975,
+   129.0106
+  ],
+  "r_km": 0.9,
+  "from": "Gamcheon Culture Village entrance",
+  "name": [
+   "감천문화마을",
+   "Gamcheon Culture Village",
+   "甘川文化村",
+   "甘川文化村",
+   "Gamcheon Culture Village"
+  ],
+  "pages": []
+ },
+ "yeongdo": {
+  "city": "Busan",
+  "ll": [
+   35.079,
+   129.045
+  ],
+  "r_km": 0.9,
+  "from": "Huinnyeoul Culture Village",
+  "name": [
+   "영도·흰여울",
+   "Yeongdo · Huinnyeoul",
+   "影島・白い波の村",
+   "影岛·白浪村",
+   "Yeongdo · Huinnyeoul"
+  ],
+  "pages": []
+ },
+ "choryang": {
+  "city": "Busan",
+  "ll": [
+   35.116,
+   129.038
+  ],
+  "r_km": 0.9,
+  "from": "Busan Station",
+  "name": [
+   "초량·부산역",
+   "Choryang · Busan Station",
+   "草梁・釜山駅",
+   "草梁·釜山站",
+   "Choryang · Busan Station"
+  ],
+  "pages": []
+ },
+ "seomyeon": {
+  "city": "Busan",
+  "ll": [
+   35.157,
+   129.06
+  ],
+  "r_km": 0.9,
+  "from": "Seomyeon Station",
+  "name": [
+   "서면·전포",
+   "Seomyeon · Jeonpo",
+   "西面・田浦",
+   "西面·田浦",
+   "Seomyeon · Jeonpo"
+  ],
+  "pages": []
+ },
+ "gyochon": {
+  "city": "Gyeongju",
+  "ll": [
+   35.83,
+   129.217
+  ],
+  "r_km": 0.9,
+  "from": "Gyochon Hanok Village",
+  "name": [
+   "교촌마을·월정교",
+   "Gyochon Village · Woljeonggyo",
+   "校村村・月精橋",
+   "校村·月精桥",
+   "Gyochon Village · Woljeonggyo"
+  ],
+  "pages": []
+ },
+ "garosugil": {
+  "city": "Seoul",
+  "ll": [
+   37.5205,
+   127.023
+  ],
+  "r_km": 0.9,
+  "from": "Garosu-gil, Sinsa-dong",
+  "name": [
+   "신사·가로수길",
+   "Sinsa · Garosu-gil",
+   "新沙・カロスキル",
+   "新沙·林荫道",
+   "Sinsa · Garosu-gil"
+  ],
+  "pages": []
+ },
+ "yeouido": {
+  "city": "Seoul",
+  "ll": [
+   37.527,
+   126.931
+  ],
+  "r_km": 0.9,
+  "from": "The Hyundai Seoul",
+  "name": [
+   "여의도",
+   "Yeouido",
+   "汝矣島",
+   "汝矣岛",
+   "Yeouido"
+  ],
+  "pages": []
  }
 }
