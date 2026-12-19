@@ -4400,6 +4400,148 @@
      "order_method": null
     }
    ]
+  },
+  "gamcheon": {
+   "city": "Busan",
+   "ll": [
+    35.0975,
+    129.0106
+   ],
+   "r_km": 0.9,
+   "from": "Gamcheon Culture Village entrance",
+   "name": [
+    "감천문화마을",
+    "Gamcheon Culture Village",
+    "甘川文化村",
+    "甘川文化村",
+    "Gamcheon Culture Village"
+   ],
+   "pages": [],
+   "picks": [
+    {
+     "slot": "solo_quick",
+     "pid": "ChIJX-a1S7bpaDURgtRzKwSP2r0",
+     "name_en": "Coffee It House",
+     "name_ko": "",
+     "ko_ok": false,
+     "dish_en": "Cafe mocha, matcha or choco latte, cheesecake, chocolate cake",
+     "show_to_staff_ko": "1명이에요. 추천 메뉴 주세요.",
+     "spice_level": "None",
+     "solo_friendly": true,
+     "price_range": null,
+     "tags": [],
+     "walk_from_route": "About 3 min walk from Gamcheon Culture Village entrance",
+     "badge": null,
+     "note": "Cafe in Gamcheon-dong, Saha-gu. Reviewers say prices are higher than average because of its tourist location. Complimentary apple slices are mentioned. Tripadvisor rating 4.7 (22 reviews) is separate from Google.",
+     "order_method": null
+    }
+   ]
+  },
+  "yeongdo": {
+   "city": "Busan",
+   "ll": [
+    35.079,
+    129.045
+   ],
+   "r_km": 0.9,
+   "from": "Huinnyeoul Culture Village",
+   "name": [
+    "영도·흰여울",
+    "Yeongdo · Huinnyeoul",
+    "影島・白い波の村",
+    "影岛·白浪村",
+    "Yeongdo · Huinnyeoul"
+   ],
+   "pages": [],
+   "picks": [
+    {
+     "slot": "solo_quick",
+     "pid": "ChIJ55WrjvnpaDURC5yHDkuHzcQ",
+     "name_en": "Having moment",
+     "name_ko": "",
+     "ko_ok": false,
+     "dish_en": "Black Sesame Cream Latte",
+     "show_to_staff_ko": "1명이에요. 추천 메뉴 주세요.",
+     "spice_level": "None",
+     "solo_friendly": true,
+     "price_range": null,
+     "tags": [],
+     "walk_from_route": "About 3 min walk from Huinnyeoul Culture Village",
+     "badge": null,
+     "note": null,
+     "order_method": null
+    }
+   ]
+  },
+  "choryang": {
+   "city": "Busan",
+   "ll": [
+    35.116,
+    129.038
+   ],
+   "r_km": 0.9,
+   "from": "Busan Station",
+   "name": [
+    "초량·부산역",
+    "Choryang · Busan Station",
+    "草梁・釜山駅",
+    "草梁·釜山站",
+    "Choryang · Busan Station"
+   ],
+   "pages": [],
+   "picks": [
+    {
+     "slot": "signature",
+     "pid": "ChIJTaSoRtjraDURuvdjtR9v3qs",
+     "name_en": "Bonjeon Dwaeji Gukbap",
+     "name_ko": "",
+     "ko_ok": false,
+     "dish_en": "Pork rice soup (dwaeji gukbap)",
+     "show_to_staff_ko": "1명이에요. 국밥 1개 주세요.",
+     "spice_level": "Mild",
+     "solo_friendly": null,
+     "price_range": null,
+     "tags": [],
+     "walk_from_route": "About 6 min walk from Busan Station",
+     "badge": null,
+     "note": "Classic Busan pork rice soup near Busan Station. Wanderlog notes the side dishes are not overly spicy. No vegetarian options listed.",
+     "order_method": null
+    },
+    {
+     "slot": "solo_quick",
+     "pid": "ChIJdwhpb4LpaDURkBs0cmUFPP4",
+     "name_en": "BHC Chicken, Busan Station Branch",
+     "name_ko": "",
+     "ko_ok": false,
+     "dish_en": "Fried chicken",
+     "show_to_staff_ko": "1명이에요. 치킨 1마리 주세요.",
+     "spice_level": "Mild",
+     "solo_friendly": true,
+     "price_range": null,
+     "tags": [],
+     "walk_from_route": "About 3 min walk from Busan Station",
+     "badge": null,
+     "note": "Chicken chain branch steps from Busan Station, quick casual counter-style meal. Heat level not verified; check the menu for non-spicy flavours.",
+     "order_method": null
+    },
+    {
+     "slot": "solo_quick",
+     "pid": "ChIJXYniPn3paDURJqjdCZneaAo",
+     "name_en": "Sinbalwon",
+     "name_ko": "",
+     "ko_ok": false,
+     "dish_en": "Dumplings (Chinese-style)",
+     "show_to_staff_ko": "1명이에요. 만두 1인분 주세요.",
+     "spice_level": "None",
+     "solo_friendly": true,
+     "price_range": null,
+     "tags": [],
+     "walk_from_route": "About 3 min walk from Busan Station",
+     "badge": null,
+     "note": "Dumpling and Chinese restaurant at the Chinatown entrance near Busan Station, a quick single-diner stop. Spice level not verified on the source page.",
+     "order_method": null
+    }
+   ]
   }
  }
 }

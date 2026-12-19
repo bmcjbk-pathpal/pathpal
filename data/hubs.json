@@ -279,5 +279,56 @@
    "Nampo-dong · Jagalchi"
   ],
   "pages": []
+ },
+ "gamcheon": {
+  "city": "Busan",
+  "ll": [
+   35.0975,
+   129.0106
+  ],
+  "r_km": 0.9,
+  "from": "Gamcheon Culture Village entrance",
+  "name": [
+   "감천문화마을",
+   "Gamcheon Culture Village",
+   "甘川文化村",
+   "甘川文化村",
+   "Gamcheon Culture Village"
+  ],
+  "pages": []
+ },
+ "yeongdo": {
+  "city": "Busan",
+  "ll": [
+   35.079,
+   129.045
+  ],
+  "r_km": 0.9,
+  "from": "Huinnyeoul Culture Village",
+  "name": [
+   "영도·흰여울",
+   "Yeongdo · Huinnyeoul",
+   "影島・白い波の村",
+   "影岛·白浪村",
+   "Yeongdo · Huinnyeoul"
+  ],
+  "pages": []
+ },
+ "choryang": {
+  "city": "Busan",
+  "ll": [
+   35.116,
+   129.038
+  ],
+  "r_km": 0.9,
+  "from": "Busan Station",
+  "name": [
+   "초량·부산역",
+   "Choryang · Busan Station",
+   "草梁・釜山駅",
+   "草梁·釜山站",
+   "Choryang · Busan Station"
+  ],
+  "pages": []
  }
 }
