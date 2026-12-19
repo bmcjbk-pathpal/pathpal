@@ -364,5 +364,22 @@
    "Gyochon Village · Woljeonggyo"
   ],
   "pages": []
+ },
+ "garosugil": {
+  "city": "Seoul",
+  "ll": [
+   37.5205,
+   127.023
+  ],
+  "r_km": 0.9,
+  "from": "Garosu-gil, Sinsa-dong",
+  "name": [
+   "신사·가로수길",
+   "Sinsa · Garosu-gil",
+   "新沙・カロスキル",
+   "新沙·林荫道",
+   "Sinsa · Garosu-gil"
+  ],
+  "pages": []
  }
 }
