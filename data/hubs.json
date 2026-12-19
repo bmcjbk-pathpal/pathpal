@@ -347,5 +347,22 @@
    "Seomyeon · Jeonpo"
   ],
   "pages": []
+ },
+ "gyochon": {
+  "city": "Gyeongju",
+  "ll": [
+   35.83,
+   129.217
+  ],
+  "r_km": 0.9,
+  "from": "Gyochon Hanok Village",
+  "name": [
+   "교촌마을·월정교",
+   "Gyochon Village · Woljeonggyo",
+   "校村村・月精橋",
+   "校村·月精桥",
+   "Gyochon Village · Woljeonggyo"
+  ],
+  "pages": []
  }
 }
