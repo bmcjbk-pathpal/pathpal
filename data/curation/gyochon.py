@@ -10,7 +10,7 @@ P=[
 ('solo_quick', 'ChIJe6hf1BhPZjURtGVnwW93000', 'Sol Cafe', None, 'Specialty lattes (nutty, pandan) and egg tarts', '1명이에요. 추천 메뉴 주세요.', 'None', True, None, [], 0.64, None, 'Cafe snack stop near Daereungwon/Cheomseongdae; drinks and pastries, not a full meal.'),
 ('solo_quick', 'ChIJR7Aydl5OZjUR11vGgLQtlQ0', 'Starbucks Gyeongju Daereungwon', None, 'Coffee and light bites in a hanok-style store', '1명이에요. 추천 메뉴 주세요.', 'None', True, None, [], 0.48, None, 'Hanok exterior with ondol floor seating, WiFi and restrooms; familiar safe stop but often crowded.'),
 # --- non_spicy ---
-('non_spicy', 'ChIJEaao-JdPZjUROeJPWtXXV24', 'Ryoko', None, 'Omurice and pork katsu', '삼겹살 2인분 주세요.', 'None', None, None, [], 0.7, None, 'Japanese-style omurice/katsu in east Hwangnam-dong, easy non-spicy option; can queue at peak lunch.'),
+('non_spicy', 'ChIJEaao-JdPZjUROeJPWtXXV24', 'Ryoko', None, 'Omurice and pork katsu', '1명이에요. 오므라이스 1개 주세요.', 'None', None, None, [], 0.7, None, 'Japanese-style omurice/katsu in east Hwangnam-dong, easy non-spicy option; can queue at peak lunch.'),
 ('non_spicy', 'ChIJ5Q1JGlxOZjURm2SIZwzInkY', 'Seasoning', None, 'Ragu/cream pasta and risotto (Italian fusion in a hanok)', '1명이에요. 추천 메뉴 주세요.', 'None', None, None, [], 0.73, None, 'Italian-Korean fusion in a hanok building; good fallback for visitors avoiding spice.'),
 # --- market_casual ---
 ('market_casual', 'ChIJ6fISpUhPZjURht5fQNIF3hU', 'Gyeongju 10 Won Bread', None, '10-won coin-shaped bread with stretchy mozzarella filling', '1명이에요. 추천 메뉴 주세요.', 'None', None, None, [], 0.56, None, 'Takeaway street snack on Cheomseong-ro near Cheomseongdae; eat while walking, not a sit-down lunch.'),
