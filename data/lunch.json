@@ -5081,6 +5081,163 @@
      "order_method": null
     }
    ]
+  },
+  "yeouido": {
+   "city": "Seoul",
+   "ll": [
+    37.527,
+    126.931
+   ],
+   "r_km": 0.9,
+   "from": "The Hyundai Seoul",
+   "name": [
+    "여의도",
+    "Yeouido",
+    "汝矣島",
+    "汝矣岛",
+    "Yeouido"
+   ],
+   "pages": [],
+   "picks": [
+    {
+     "slot": "signature",
+     "pid": "ChIJg3mO-z2ffDURxBvzNdq99p4",
+     "name_en": "Jinju House (Jinjujip)",
+     "name_ko": "진주집",
+     "ko_ok": true,
+     "dish_en": "Kongguksu (cold soybean-milk noodles), chicken kalguksu, mandu",
+     "show_to_staff_ko": "1명이에요. 콩국수 1개 주세요.",
+     "spice_level": "None",
+     "solo_friendly": null,
+     "price_range": "15,000 KRW kongguksu (2025, blog)",
+     "tags": [],
+     "walk_from_route": "About 14 min walk from The Hyundai Seoul",
+     "badge": null,
+     "note": "Yeouido office-lunch classic in the Yeouido Shopping Center basement; expect a short queue at noon.",
+     "order_method": null
+    },
+    {
+     "slot": "signature",
+     "pid": "ChIJ3YVgTCWffDURFxXN4L28kyU",
+     "name_en": "Jungin Myeonok",
+     "name_ko": "정인면옥 본점",
+     "ko_ok": true,
+     "dish_en": "Pyongyang-style naengmyeon (cold buckwheat noodles), boiled pork, mandu",
+     "show_to_staff_ko": "1명이에요. 물냉면 1개 주세요.",
+     "spice_level": "None",
+     "solo_friendly": null,
+     "price_range": "14,000 KRW naengmyeon (2024, Elle Korea)",
+     "tags": [],
+     "walk_from_route": "About 16 min walk from The Hyundai Seoul",
+     "badge": null,
+     "note": null,
+     "order_method": null
+    },
+    {
+     "slot": "signature",
+     "pid": "ChIJ4RT_F8yffDURNJ5WxgdTyJA",
+     "name_en": "Hanamdong Yeouido",
+     "name_ko": "",
+     "ko_ok": false,
+     "dish_en": "Hanwoo beef gomtang (clear beef soup) and pot rice",
+     "show_to_staff_ko": "1명이에요. 곰탕 1개 주세요.",
+     "spice_level": "None",
+     "solo_friendly": null,
+     "price_range": null,
+     "tags": [],
+     "walk_from_route": "About 13 min walk from The Hyundai Seoul",
+     "badge": null,
+     "note": "Gomtang is a single bowl; the BBQ menu is for groups. Higher-priced.",
+     "order_method": null
+    },
+    {
+     "slot": "solo_quick",
+     "pid": "ChIJLRyxwj2ffDURuqjCsbag6CA",
+     "name_en": "Ssangdaepo",
+     "name_ko": "맷돌순두부 쌍대포",
+     "ko_ok": true,
+     "dish_en": "Sundubu (soft tofu stew)",
+     "show_to_staff_ko": "1명이에요. 맷돌순두부 1개 주세요.",
+     "spice_level": "Mild",
+     "solo_friendly": true,
+     "price_range": "About 10,000–11,000 KRW",
+     "tags": [],
+     "walk_from_route": "About 13 min walk from The Hyundai Seoul",
+     "badge": null,
+     "note": "Single-bowl stews; office-worker lunch spot with a short wait.",
+     "order_method": null
+    },
+    {
+     "slot": "solo_quick",
+     "pid": "ChIJvf6s5D-ffDURJ3TYLHGLkmU",
+     "name_en": "Mihui",
+     "name_ko": "",
+     "ko_ok": false,
+     "dish_en": "Japanese daily lunch set",
+     "show_to_staff_ko": "1명이에요. 점심 정식 1개 주세요.",
+     "spice_level": "None",
+     "solo_friendly": null,
+     "price_range": null,
+     "tags": [],
+     "walk_from_route": "About 16 min walk from The Hyundai Seoul",
+     "badge": null,
+     "note": "Small izakaya; the lunch set changes daily.",
+     "order_method": null
+    },
+    {
+     "slot": "non_spicy",
+     "pid": "ChIJtRPe_xWffDURFh7ZnGiH4aw",
+     "name_en": "Jinjin Manduguk",
+     "name_ko": "",
+     "ko_ok": false,
+     "dish_en": "Manduguk (dumpling soup) and handmade dumplings",
+     "show_to_staff_ko": "1명이에요. 만둣국 1개 주세요.",
+     "spice_level": "None",
+     "solo_friendly": null,
+     "price_range": null,
+     "tags": [],
+     "walk_from_route": "About 15 min walk from The Hyundai Seoul",
+     "badge": null,
+     "note": null,
+     "order_method": null
+    },
+    {
+     "slot": "non_spicy",
+     "pid": "ChIJyfozVSmffDUR_sZDHsaw3Gc",
+     "name_en": "SPECTRUM (Parc.1 buffet)",
+     "name_ko": "",
+     "ko_ok": false,
+     "dish_en": "International and Korean buffet",
+     "show_to_staff_ko": "1명이에요. 점심 뷔페 주세요.",
+     "spice_level": "None",
+     "solo_friendly": null,
+     "price_range": null,
+     "tags": [
+      "veg_option"
+     ],
+     "walk_from_route": "About 5 min walk from The Hyundai Seoul",
+     "badge": null,
+     "note": "All-day buffet next to The Hyundai Seoul; easy to pick non-spicy dishes.",
+     "order_method": null
+    },
+    {
+     "slot": "non_spicy",
+     "pid": "ChIJVzYq386ffDURhH93uncEVZs",
+     "name_en": "JUMBO Seafood (IFC Mall)",
+     "name_ko": "",
+     "ko_ok": false,
+     "dish_en": "Singaporean seafood: cereal prawns, crab dishes",
+     "show_to_staff_ko": "추천 메뉴 주세요. 맵지 않게 해주세요.",
+     "spice_level": "Mild",
+     "solo_friendly": null,
+     "price_range": null,
+     "tags": [],
+     "walk_from_route": "About 9 min walk from The Hyundai Seoul",
+     "badge": null,
+     "note": "Chilli crab is spicy; cereal prawns and fried rice are not. Dishes are sharing-size.",
+     "order_method": null
+    }
+   ]
   }
  }
 }

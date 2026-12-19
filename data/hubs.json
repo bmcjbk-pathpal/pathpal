@@ -381,5 +381,22 @@
    "Sinsa · Garosu-gil"
   ],
   "pages": []
+ },
+ "yeouido": {
+  "city": "Seoul",
+  "ll": [
+   37.527,
+   126.931
+  ],
+  "r_km": 0.9,
+  "from": "The Hyundai Seoul",
+  "name": [
+   "여의도",
+   "Yeouido",
+   "汝矣島",
+   "汝矣岛",
+   "Yeouido"
+  ],
+  "pages": []
  }
 }
