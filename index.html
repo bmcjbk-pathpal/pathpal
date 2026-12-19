@@ -2288,7 +2288,7 @@ function composer(){
   <div class="who"><span>분위기</span><div class="wb">${[['auto','자동'],['classic','클래식 명소'],['deep','딥 로컬'],['local','로컬 문화'],['trendy','트렌디'],['chill','힐링'],['play','K-놀이'],['night','나이트라이프']].map(([k,t])=>`<button aria-pressed="${(P.vibe||'auto')===k}" onclick="fvibe('${k}')">${t}</button>`).join('')}</div></div>
   <div class="who"><span>${L2('저녁 분위기','Evening vibe')}</span><div class="wb">${[['auto',vbT('auto')],['night',vbT('enight')],['views',vbT('views')],['dine',vbT('dine')]].map(([k,t])=>`<button aria-pressed="${(P.ev||'auto')===k}" onclick="fev('${k}')">${t}</button>`).join('')}</div></div>
   <button class="go" onclick="fgo()">내 여행 만들기</button></div></div></div>`}
-function feed(keep){if(!keep)EDT.clear();const y=window.scrollY;document.title='Nawagaja — First Trip to Korea: Incheon Airport & Seoul Guide';PST={};applyTh();
+function feed(keep){if(!keep){EDT.clear();OPN.clear()}const y=window.scrollY;document.title='Nawagaja — First Trip to Korea: Incheon Airport & Seoul Guide';PST={};applyTh();
   const gen=FV.gen&&trip;let posts,id=0;
   if(gen){posts=genPosts();if(VSC>=0)posts=posts.filter(p=>p.gi===VSC)}else if(FV.zone)posts=zonePosts(FV.zone);else{posts=defPosts();if(FV.city)posts=posts.filter(p=>p.city===FV.city)}
   const cz=FV.city?ZONES.filter(z=>z.c===FV.city):[];
