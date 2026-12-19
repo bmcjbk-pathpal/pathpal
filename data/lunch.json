@@ -4542,6 +4542,93 @@
      "order_method": null
     }
    ]
+  },
+  "seomyeon": {
+   "city": "Busan",
+   "ll": [
+    35.157,
+    129.06
+   ],
+   "r_km": 0.9,
+   "from": "Seomyeon Station",
+   "name": [
+    "서면·전포",
+    "Seomyeon · Jeonpo",
+    "西面・田浦",
+    "西面·田浦",
+    "Seomyeon · Jeonpo"
+   ],
+   "pages": [],
+   "picks": [
+    {
+     "slot": "signature",
+     "pid": "ChIJJ5O8SBbraDURhA5Zf7cSm8g",
+     "name_en": "Seomyeon Gop",
+     "name_ko": "",
+     "ko_ok": false,
+     "dish_en": "Gopchang (grilled beef or pork intestine)",
+     "show_to_staff_ko": "삼겹살 2인분 주세요.",
+     "spice_level": "Mild",
+     "solo_friendly": null,
+     "price_range": null,
+     "tags": [],
+     "walk_from_route": "About 5 min walk from Seomyeon Station",
+     "badge": null,
+     "note": null,
+     "order_method": null
+    },
+    {
+     "slot": "signature",
+     "pid": "ChIJ2cgg9HHraDUR_k9Ndt5zjow",
+     "name_en": "Matchandeul Wang Sogeum Gui Seomyeon",
+     "name_ko": "",
+     "ko_ok": false,
+     "dish_en": "Grilled beef (sogeumgui)",
+     "show_to_staff_ko": "1명이에요. 소고기 1인분 주세요.",
+     "spice_level": "None",
+     "solo_friendly": null,
+     "price_range": null,
+     "tags": [],
+     "walk_from_route": "About 8 min walk from Seomyeon Station",
+     "badge": null,
+     "note": "Korean beef barbecue in Seomyeon. Hangul name not shown on the Wanderlog page. Good for a sit-down Korean meal.",
+     "order_method": null
+    },
+    {
+     "slot": "signature",
+     "pid": "ChIJg_f70G_raDURpQVzaHgmouc",
+     "name_en": "Songjeong 3dae Gukbap",
+     "name_ko": "",
+     "ko_ok": false,
+     "dish_en": "Dwaeji gukbap (pork rice soup)",
+     "show_to_staff_ko": "1명이에요. 국밥 1개 주세요.",
+     "spice_level": "None",
+     "solo_friendly": null,
+     "price_range": null,
+     "tags": [],
+     "walk_from_route": "About 4 min walk from Seomyeon Station",
+     "badge": null,
+     "note": "Classic Busan pork rice soup. Chili and salt are on the table, so the soup can be made as spicy as the visitor wants. Hangul name not shown on the Wanderlog page.",
+     "order_method": null
+    },
+    {
+     "slot": "solo_quick",
+     "pid": "ChIJ3Q32SWnraDUR5AzlYCrtE80",
+     "name_en": "Burger Shop Jeonpo",
+     "name_ko": "",
+     "ko_ok": false,
+     "dish_en": "Hamburger",
+     "show_to_staff_ko": "1명이에요. 추천 메뉴 주세요.",
+     "spice_level": "None",
+     "solo_friendly": true,
+     "price_range": null,
+     "tags": [],
+     "walk_from_route": "About 6 min walk from Seomyeon Station",
+     "badge": null,
+     "note": "Quick single-person western meal near Jeonpo Cafe Street. Hangul name not shown.",
+     "order_method": null
+    }
+   ]
   }
  }
 }

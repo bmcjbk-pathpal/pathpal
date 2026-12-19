@@ -330,5 +330,22 @@
    "Choryang · Busan Station"
   ],
   "pages": []
+ },
+ "seomyeon": {
+  "city": "Busan",
+  "ll": [
+   35.157,
+   129.06
+  ],
+  "r_km": 0.9,
+  "from": "Seomyeon Station",
+  "name": [
+   "서면·전포",
+   "Seomyeon · Jeonpo",
+   "西面・田浦",
+   "西面·田浦",
+   "Seomyeon · Jeonpo"
+  ],
+  "pages": []
  }
 }
