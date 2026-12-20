@@ -687,6 +687,19 @@ body.tbon #app>.bkb,body.tbon #app>.back,body.tbon .ktbk,.tbh{display:none!impor
 .vzfab{width:46px!important;height:46px!important;font-size:20px!important;right:12px!important}
 @media(max-width:1023px){body:not(.dirs):not(.fsx) #app{padding-bottom:84px}}
 body.vzoff .vzfab,body.vzoff .vzq{display:none!important}
+/* Today: day pills + one fold for settings; My trip: day overview */
+.tdy{margin-bottom:8px}
+.tadj{background:#fff;border:1px solid #e4e2dc;border-radius:14px;margin:0 0 12px;padding:0 12px}
+.tadj>summary{list-style:none;cursor:pointer;padding:12px 0;font-weight:800;font-size:14.5px}
+.tadj>summary::-webkit-details-marker{display:none}
+.tadj>summary:after{content:'▾';float:right;color:#6b7078}.tadj[open]>summary:after{content:'▴'}
+.tadj[open]{padding-bottom:10px}
+.tdl{padding:14px 16px 6px}.tdl h3{margin:0 0 6px}
+.tdr{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;border-top:1px solid #eeece6;background:none;padding:12px 2px;font:inherit;cursor:pointer;color:inherit}
+.tdr:first-of-type{border-top:0}
+.tdn{flex:none;width:64px;font-weight:800}.tdn small{display:block;font-weight:500;color:#6b7078;font-size:12px}
+.tds{flex:1;min-width:0;color:#3b4048;font-size:14px;line-height:1.35}.tdr i{font-style:normal;color:#9aa0a8;font-size:20px}
+.etb{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 /* Brand mark: one logo everywhere */
 .tgk{border-radius:8px}
 .mk2{display:inline-block!important;width:22px;height:22px;background:url(/favicon.svg) center/contain no-repeat;border-radius:5px;vertical-align:middle}
@@ -2177,10 +2190,12 @@ let VSC=-1;
 const vbOpts={get d(){return [['classic',vbT('classic')],['deep',vbT('deep')],['trendy',vbT('trendy')]]},get e(){return [['night',vbT('enight')],['views',vbT('views')],['dine',vbT('dine')]]}};
 const mvT=k=>({hot:L5('빠른 핵심 명소','Fast Hotspots','主要スポットを効率よく','快速游览热门景点','Điểm nổi bật, di chuyển nhanh'),walk:L5('여유로운 도보','Easy Walking','のんびり徒歩','轻松步行','Đi bộ thong thả'),mix:L5('균형 코스','Balanced Mix','バランス重視','均衡搭配','Kết hợp cân bằng')})[k];
 const styH=()=>`<div class="vst">${[['mix','⚖️ '+mvT('mix')],['hot','🚇 '+mvT('hot')],['walk','🚶 '+mvT('walk')]].map(([k,t])=>`<button aria-pressed="${P.style===k}" onclick="fsty('${k}')">${t}</button>`).join('')}</div>`;
-function vbarH(){if(!trip)return '';const nd=trip.days.length;if(VSC>=nd)VSC=-1;const hotAny=trip.days.some((d,i)=>moveOf(d,i)==='hot');
+function vbarH(part){if(!trip)return '';const nd=trip.days.length;if(VSC>=nd)VSC=-1;if(part&&nd>1&&VSC<0){VSC=0;try{localStorage.setItem('pp:vsc',0)}catch(e){}}const hotAny=trip.days.some((d,i)=>moveOf(d,i)==='hot');
   const mx=a=>VSC<0&&a&&a.length>1,cd=mx(P.dvs)?'mix':VSC<0?(P.dvs&&P.dvs[0])||profOf():dayProf(VSC),ce=mx(P.evs)?'mix':VSC<0?(P.evs&&P.evs[0])||P.ev:dayEv(VSC);
   const sel=(t,cur)=>{const L=vbOpts[t].slice();if(!L.some(o=>o[0]===cur))L.unshift([cur,cur==='mix'?L5((t==='d'?P.dvs:P.evs).length+'개 혼합','Mix of '+(t==='d'?P.dvs:P.evs).length,(t==='d'?P.dvs:P.evs).length+'種類の組み合わせ',(t==='d'?P.dvs:P.evs).length+'种混合','Kết hợp '+(t==='d'?P.dvs:P.evs).length):t==='d'?(DVL[cur]||cur):(EVL[cur]||'Auto')]);return `<label class="vsl"><span>${t==='d'?'☀️ '+L5('낮','Day','昼','白天','Ngày'):'🌙 '+L5('밤','Night','夜','夜晚','Đêm')}</span><select onchange="vbSet('${t}',this.value)">${L.map(o=>`<option value="${o[0]}"${o[0]===cur?' selected':''}>${o[1]}</option>`).join('')}</select></label>`};
   const tabs=nd>1?`<div class="cbar vtb">${[['-1',L2('전체','All days')]].concat(trip.days.map((d,i)=>[String(i),L5((i+1)+'일차','Day '+(i+1),(i+1)+'日目','第'+(i+1)+'天','Ngày '+(i+1))])).map(([v,t])=>`<button class="chip" aria-pressed="${String(VSC)===v}" onclick="vbScope(${v})">${t}</button>`).join('')}</div>`:'';
+  if(part==='tabs')return nd>1?`<div class="cbar vtb tdy">${trip.days.map((d,i)=>`<button class="chip" aria-pressed="${VSC===i}" onclick="vbScope(${i})">${L5((i+1)+'일차','Day '+(i+1),(i+1)+'日目','第'+(i+1)+'天','Ngày '+(i+1))}</button>`).join('')}</div>`:'';
+  if(part==='adj')return `<div class="vbar">${styH()}${zoneH()}</div>`;
   return `<div class="vbar">${styH()}${tabs}${zoneH()}</div>`}
 const zn5=z=>z.n;
 function zoneH(){if(!trip)return '';const tc=[...new Set(trip.days.map(d=>d.c||P.c))],zs=ZONES.filter(z=>tc.includes(z.c));if(!zs.length)return '';
@@ -2321,13 +2336,14 @@ function feed(keep){if(!keep)EDT.clear();const y=window.scrollY;document.title='
   const left=`<nav class="card flx"><h3>둘러보기</h3><button class="mi" aria-pressed="${!FV.city}" onclick="setFC('')">전체</button>${Object.keys(CN).map(c=>`<button class="mi" aria-pressed="${FV.city===c}" onclick="setFC('${c}')">${CN[c]}</button>${FV.city===c?ZONES.filter(z=>z.c===c).map(z=>`<button class="mi sub" aria-pressed="${FV.zone===z.id}" onclick="setFZ('${z.id}')">${z.n}</button>`).join(''):''}`).join('')}<hr><button class="mi" onclick="location.hash='#/trip'">내 일정</button><button class="mi" onclick="location.hash='#/tours'">데이 프로그램</button><button class="mi" onclick="location.hash='#/guides'">공항·역 길안내</button><button class="mi" onclick="location.hash='#/ask'" data-keep>${L5('가기 전에 물어보세요','Ask before you go','出発前に質問','出发前提问','Hỏi trước khi đi')}</button></nav>`;
   const right=`<aside class="fr"><div class="card wd"><h3>내 저장 일정</h3>${SP.length?`<ul class="spu">${spList(5)}</ul>${SP.length>5?`<p class="wn"><span data-keep>${L5('외 '+(SP.length-5)+'개','+'+(SP.length-5)+' more','他'+(SP.length-5)+'件','另有'+(SP.length-5)+'个','+'+(SP.length-5)+' mục khác')}</span></p>`:''}<button class="sx all" onclick="svClear()">${L2('저장한 일정 모두 지우기','Clear all saved plans')}</button>`:`<p class="wn"><span>${L2('저장한 일정이 아직 없어요. 게시물의 저장을 눌러 보세요.','No saved plans yet. Tap Save on a post.')}</span></p>`}<button class="chip" onclick="location.hash='#/trip'">내 일정 열기</button></div>
   <div class="card wd"><h3>현지 이동 팁</h3><ul class="tp"><li>교통카드(T-money)는 편의점에서 살 수 있고 지하철·버스에서 써요.</li><li>택시를 탈 때는 한글명 복사 버튼으로 복사한 장소명을 기사님께 보여주세요.</li><li>네이버 지도는 한국에서 길찾기가 가장 정확하고, 영어로도 열려요.</li><li>출퇴근 시간(오전 7~9시, 오후 6~8시)에는 지하철이 매우 붐벼요.</li></ul></div></aside>`;
-  const head=gen?`<div class="card gh" id="gh"><div><b>내 일차별 피드</b><small>${esc(legsLabel())}</small></div><div class="gb"><button class="chip" onclick="location.hash='#/trip'">내 일정 열기</button><button class="chip" onclick="FV.gen=0;feed()">추천 코스로 돌아가기</button></div></div>`:`<h3 class="shx">추천 코스</h3>`;
-  $('app').innerHTML=`<div class="fd">${left}<div class="fc">${bar}<div class="rbar"><button class="rb1" onclick="location.hash='#/build/1'" data-keep>${wt('redo')}</button><button class="rb2" onclick="fcmp()" data-keep>${wt('set')}</button><button class="rb2" onclick="essOpen()">${L2('🎫 유심·기차표','🎫 eSIM & KTX')}</button></div>${FV.cmp?composer():''}${FV.city&&!gen?cityBn(FV.city):''}${ktxBn(FV.city)}${gen?vbarH():''}${head}${posts.map(p=>post(p,'p'+(id++))).join('')}${essBox()}</div>${right}</div>`;
+  const head=gen?'':`<h3 class="shx">추천 코스</h3>`;
+  $('app').innerHTML=`<div class="fd">${left}<div class="fc">${bar}${(()=>{const rb=`<div class="rbar"><button class="rb1" onclick="location.hash='#/build/1'" data-keep>${wt('redo')}</button><button class="rb2" onclick="fcmp()" data-keep>${wt('set')}</button><button class="rb2" onclick="essOpen()">${L2('🎫 유심·기차표','🎫 eSIM & KTX')}</button></div>${FV.cmp?composer():''}`;
+   return gen?`${vbarH('tabs')}<details class="tadj"${FV.adj||FV.cmp||FV.zo?' open':''} ontoggle="FV.adj=this.open"><summary data-keep>⚙️ ${L5('일정 조정 · 스타일 · 권역','Adjust plan · style · areas','旅程の調整・スタイル・エリア','调整行程·风格·区域','Điều chỉnh lịch · phong cách · khu vực')}</summary>${rb}${ktxBn(FV.city)}${vbarH('adj')}</details>`:`${rb}${FV.city?cityBn(FV.city):''}${ktxBn(FV.city)}`})()}${head}${posts.map(p=>post(p,'p'+(id++))).join('')}${essBox()}</div>${right}</div>`;
   if(keep)window.scrollTo(0,y)}
 
 function shell(center,right){return `<div class="fd"><nav class="card flx"><h3>둘러보기</h3><button class="mi" onclick="location.hash=''">피드</button><button class="mi" onclick="location.hash='#/trip'">내 일정</button><button class="mi" onclick="location.hash='#/tours'">데이 프로그램</button><button class="mi" onclick="location.hash='#/guides'">공항·역 길안내</button></nav><div class="fc">${center}</div><aside class="fr2">${right||''}</aside></div>`}
 const tipsW=()=>essBox()+`<div class="card wd"><h3>현지 이동 팁</h3><ul class="tp"><li>교통카드(T-money)는 편의점에서 살 수 있고 지하철·버스에서 써요.</li><li>택시를 탈 때는 한글명 복사 버튼으로 복사한 장소명을 기사님께 보여주세요.</li></ul></div>`;
-function emptyTrip(){document.title='내 일정 · Nawagaja';$('app').innerHTML=`<div class="card" style="padding:22px;max-width:640px;margin:0 auto"><h2 style="margin:0 0 8px">아직 만든 일정이 없어요</h2>${SP.length?`<p><span>${L2('저장한 일정','Saved plans')} ${SP.length}</span></p><ul class="spu">${spList()}</ul><button class="sx all" onclick="svClear()">${L2('저장한 일정 모두 지우기','Clear all saved plans')}</button>`:''}<button class="go" style="margin-top:14px" onclick="location.hash=''">일정 만들러 가기</button></div>`}
+function emptyTrip(){document.title='내 일정 · Nawagaja';$('app').innerHTML=`<div class="card" style="padding:22px;max-width:640px;margin:0 auto"><h2 style="margin:0 0 8px">아직 만든 일정이 없어요</h2>${SP.length?`<p><span>${L2('저장한 일정','Saved plans')} ${SP.length}</span></p><ul class="spu">${spList()}</ul><button class="sx all" onclick="svClear()">${L2('저장한 일정 모두 지우기','Clear all saved plans')}</button>`:''}<button class="go" style="margin-top:14px" onclick="location.hash='#/build/1'">일정 만들러 가기</button><div class="etb" data-keep><button class="chip" onclick="location.hash='#/picks'">${L5('추천 코스 보기','Browse picks','おすすめを見る','浏览精选','Xem gợi ý')}</button><button class="chip" onclick="location.hash='#/guides'">✈️ ${L5('공항 사진 길안내','Airport photo guide','空港の写真ガイド','机场照片导览','Ảnh chỉ đường sân bay')}</button></div></div>`}
 const dw=(di,h)=>`<section class="dayc"${di===(P.vd||0)?'':' hidden'}>${h}</section>`;
 const dpills=()=>trip.days.length<2?'':`<div class="dp" role="group">${trip.days.map((d,i)=>`<button aria-pressed="${i===(P.vd||0)}" onclick="setVD(${i})">${i+1}일차</button>`).join('')}</div>`;
 function setVD(i){P.vd=i;tripView();window.scrollTo(0,0)}
@@ -2336,10 +2352,11 @@ function tripView(){
   if(needHot())buildHot();
   document.title='나의 여행 일정 · Nawagaja';PST={};
   const posts=genPosts();let id=0;
-  const head=`${curCourse?courseBanner():''}<div class="card gh"><div><b>${esc(trip.profile.name)}</b><small>${esc(legsLabel())}</small><small data-keep>${L2('내가 만든 일정과 저장한 코스가 모이는 곳이에요.','Your plan and the routes you save live here.')}</small>${SP.length?`<div class="spw"><small data-keep>♥ ${L2('저장한 일정','Saved plans')} ${SP.length}</small><ul class="spu">${spList(4)}</ul></div>`:''}</div><div class="gb"><button class="chip" onclick="location.hash='#/build/1'">+ 새 일정 만들기</button></div></div>`;
+  const head=`${curCourse?courseBanner():''}<div class="card gh"><div><b>${esc(legsLabel())}</b><small><span data-keep>${L5('여행 스타일','Travel style','旅のスタイル','旅行风格','Phong cách')}: </span>${esc(trip.profile.name)}</small><small data-keep>${L2('내가 만든 일정과 저장한 코스가 모이는 곳이에요.','Your plan and the routes you save live here.')}</small>${SP.length?`<div class="spw"><small data-keep>♥ ${L2('저장한 일정','Saved plans')} ${SP.length}</small><ul class="spu">${spList(4)}</ul></div>`:''}</div><div class="gb"><button class="chip" onclick="location.hash='#/build/1'">+ 새 일정 만들기</button></div></div>`;
   const right=`<div class="card wd"><h3>${CN[P.c]} 데이 프로그램</h3><p class="wn" style="margin:0 0 8px">하루짜리 투어와 체험도 둘러보세요.</p><button class="chip" onclick="tcity=P.legs[0].c;tzone='';location.hash='#/tours'">데이 프로그램 보기</button></div><button class="go" onclick="copyTrip()">일정 복사하기</button>
   <p class="note" style="margin-top:12px">장소는 직접 고른 목록이고, 영업시간과 가격은 확인하지 않았어요. 노포·식당은 영업 여부를 가기 전에 꼭 확인하세요. 이동 시간과 택시 요금은 거리로 계산한 추정치예요.</p>`;
-  $('app').innerHTML=shell(head+posts.map(p=>post(p,'p'+(id++),1)).join(''),right);
+  const days=`<div class="card tdl"><h3 data-keep>${L5('일차별 일정','Your days','日ごとの旅程','每日行程','Lịch từng ngày')}</h3>${posts.map(p=>{const st=(p.items||[]).filter(i=>i.k==='stop'&&i.x).map(i=>stopName(i.x));return `<button class="tdr" onclick="VSC=${p.gi};try{localStorage.setItem('pp:vsc',${p.gi})}catch(e){}location.hash='#/today'" data-keep><span class="tdn">${L5((p.gi+1)+'일차','Day '+(p.gi+1),(p.gi+1)+'日目','第'+(p.gi+1)+'天','Ngày '+(p.gi+1))}<small>${esc(cityL(p.city))}</small></span><span class="tds">${esc(st.slice(0,3).join(' · '))}${st.length>3?' +'+(st.length-3):''}</span><i aria-hidden="true">›</i></button>`}).join('')}</div>`;
+  $('app').innerHTML=shell(head+days,right);
 }
 
 /* ===== Map mode (3D minimap + guide character) ===== */
