@@ -398,5 +398,22 @@
    "Yeouido"
   ],
   "pages": []
+ },
+ "centum": {
+  "city": "Busan",
+  "ll": [
+   35.17,
+   129.131
+  ],
+  "r_km": 0.9,
+  "from": "Centum City Station (Shinsegae side)",
+  "name": [
+   "센텀시티",
+   "Centum City",
+   "センタムシティ",
+   "Centum City",
+   "Centum City"
+  ],
+  "pages": []
  }
 }

@@ -5238,6 +5238,78 @@
      "order_method": null
     }
    ]
+  },
+  "centum": {
+   "city": "Busan",
+   "ll": [
+    35.17,
+    129.131
+   ],
+   "r_km": 0.9,
+   "from": "Centum City Station (Shinsegae side)",
+   "name": [
+    "센텀시티",
+    "Centum City",
+    "センタムシティ",
+    "Centum City",
+    "Centum City"
+   ],
+   "pages": [],
+   "picks": [
+    {
+     "slot": "signature",
+     "pid": "ChIJb_yIfWaTaDURZHdwmrHy9Xo",
+     "name_en": "Subyeon Choego Dwaeji-gukbap (Centum)",
+     "name_ko": "수변최고돼지국밥 센텀점",
+     "ko_ok": true,
+     "dish_en": "Dwaeji-gukbap (Busan pork and rice soup)",
+     "show_to_staff_ko": "1명이에요. 돼지국밥 1개 주세요.",
+     "spice_level": "None",
+     "solo_friendly": null,
+     "price_range": "about 10,000–13,000 KRW (typical for this dish)",
+     "tags": [],
+     "walk_from_route": "About 7 min walk from Centum City Station (Shinsegae side)",
+     "badge": null,
+     "note": "Classic Busan pork rice soup. Chili paste and chives are added at the table, so you control the heat.",
+     "order_method": null
+    },
+    {
+     "slot": "solo_quick",
+     "pid": "ChIJf0YXGseSaDURFFVXqpr7ND0",
+     "name_en": "Geumlu (Chinese-Korean)",
+     "name_ko": "",
+     "ko_ok": false,
+     "dish_en": "Jajangmyeon (black-bean noodles), jjamppong, fried dumplings",
+     "show_to_staff_ko": "1명이에요. 짜장면 1개 주세요.",
+     "spice_level": "None",
+     "solo_friendly": null,
+     "price_range": "about 8,000–12,000 KRW for noodles (typical for this dish)",
+     "tags": [],
+     "walk_from_route": "About 5 min walk from Centum City Station (Shinsegae side)",
+     "badge": null,
+     "note": "3rd floor of the Centum Medical Center building. Jajangmyeon is not spicy; jjamppong is spicy.",
+     "order_method": null
+    },
+    {
+     "slot": "non_spicy",
+     "pid": "ChIJCWKqlcCSaDURuHk7lsRu-QA",
+     "name_en": "Woojung Dolsot Bibimbap (Centum)",
+     "name_ko": "",
+     "ko_ok": false,
+     "dish_en": "Hot stone-pot bibimbap with vegetables",
+     "show_to_staff_ko": "1명이에요. 돌솥비빔밥 1개 주세요.",
+     "spice_level": "Mild",
+     "solo_friendly": null,
+     "price_range": "about 10,000–13,000 KRW (typical for this dish)",
+     "tags": [
+      "veg_option"
+     ],
+     "walk_from_route": "About 3 min walk from Centum City Station (Shinsegae side)",
+     "badge": null,
+     "note": "Vegetarians: add \"고기는 빼 주세요\" (no meat, please). Chili paste is added by you, so it can be fully non-spicy.",
+     "order_method": null
+    }
+   ]
   }
  }
 }
