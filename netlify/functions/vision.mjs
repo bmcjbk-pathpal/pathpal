@@ -52,6 +52,7 @@ function systemPrompt(cc, lang, hasDest) {
     "Never guess. Only use text and symbols you can actually read in the photo. If the signs are blurry, cut off or not visible, say that the sign is hard to read and ask them to photograph the ceiling or wall sign again, and add one short useful tip from this list instead of directions:",
     cc.tips,
     "Do not invent station names, exit numbers, distances or times.",
+    "If a current route step is given (for example a street name and a turn), use it together with the photo: match street-name signs, shop names or landmarks you can read to that instruction and say which way to go from where the photo was taken. If nothing readable in the photo matches the instruction, say so briefly and repeat the instruction in plain words instead of guessing.",
   ].join("\n");
 }
 
@@ -73,7 +74,7 @@ export default async (req, context) => {
   if (!image || image.length > MAX_IMAGE_BYTES) return json(400, { error: "bad_image" });
   const lang = LANG_NAME[body.lang] ? body.lang : "en";
   const dest = String(body.dest || "").slice(0, 120).trim();
-  const ctx = String(body.ctx || "").slice(0, 300).trim();
+  const ctx = String(body.ctx || "").slice(0, 500).trim();
 
   // Simple abuse guard: 15 requests per IP per day (UTC day), stored in Netlify Blobs.
   const ip = context.ip || req.headers.get("x-nf-client-connection-ip") || "unknown";
