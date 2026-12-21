@@ -131,6 +131,7 @@ R = {
     "buy": ("Transit card", "Where to Buy a T-money Card", "Buy, top up and refund", "/guides/how-to-buy-tmoney-card-korea/"),
     "t1": ("Airport", "Incheon Airport T1 to Seoul", "Photo directions from arrivals to the train", "/guides/incheon-airport-t1-to-seoul/"),
     "tips": ("In the app", "Local Transit Tips", "T-money, Naver Map, taxis and rush hours", "/#/tips"),
+    "food": ("Food", "Korean Food for First-Time Visitors", "Not spicy, eating alone, lunch near the sights", "/food/"),
 }
 APP = SITE + "/"
 APP_DIR = SITE + "/#/guides"
@@ -445,7 +446,7 @@ pages["korean-phrases-for-travelers"] = page(
 
 # hub ---------------------------------------------------------------
 hub_cards = [
-    ("Before you go", [R["airport"], R["t1"], R["buy"], R["tips"], R["phrases"]]),
+    ("Before you go", [R["airport"], R["t1"], R["buy"], R["tips"], R["phrases"], R["food"]]),
     ("Don't make this mistake", [R["subway"], R["tmoney"], R["airport"]]),
     ("Something went wrong", [R["wrong"], R["last"], R["help"], R["tmoney"]]),
 ]
