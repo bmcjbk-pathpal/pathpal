@@ -715,6 +715,8 @@ body:has(.hm) .vzfab{display:none!important}
 .lnf>.lnfb{display:none}.lnf.on>.lnfb{display:block;margin-top:10px}
 .lnfa{font-size:11px;margin-left:2px;opacity:.7}
 .lnfm{display:block;margin:10px 0 2px;padding:6px 2px;background:none;border:0;color:var(--acc,#0b57d0);font-size:14px;font-weight:600;cursor:pointer;text-align:left}
+.lin-t{cursor:pointer}.lin-t:active{background:#faf7ef}
+.lin-go{font-weight:700;opacity:.55;margin-left:2px}
 /* Brand mark: one logo everywhere */
 .tgk{border-radius:8px}
 .mk2{display:inline-block!important;width:22px;height:22px;background:url(/favicon.svg) center/contain no-repeat;border-radius:5px;vertical-align:middle}
@@ -2817,7 +2819,7 @@ window.lunchAltIdx=function(id,sl,key){const L=lunchSlotList(id,sl);if(!L.length
  const sc=i=>{const x=h.picks[i];return -i*0.15+(veg&&x.tags&&x.tags.some(t=>/vegan|veg_option/.test(t))?3:0)+(mild?(x.spice_level==='Spicy'?-3:1):0)+(who==='혼자'?(x.solo_friendly===false?-6:x.solo_friendly?1:0):0)};
  const ord=L.slice().sort((a,b)=>sc(b)-sc(a));const start=SEED%Math.min(3,ord.length);return ord[(start+(LIN_SW[key]||0))%ord.length]};
 window.lunchInlineCard=function(id,sl,row){const key=id+'|'+sl+'|'+row,i=lunchAltIdx(id,sl,key);if(i==null)return '';const h=LUNCH[id],p=h.picks[i],s=SL[sl]||['🍽️',''],n=lunchSlotList(id,sl).length;
- return `<div class="lin-c" id="lic-${row}-${sl}"><div class="lin-h"><span>${s[0]} ${s[1]}</span>${n>1?`<button class="lin-r" onclick="event.stopPropagation();lunchSwap('${id}','${sl}',${row})" aria-label="${L5('다른 식당','Another place','別の店','换一家','Quán khác')}">🔄</button>`:''}</div><b>${esc(p.name_en)}${p.ko_ok?` <span lang="ko" data-keep>${esc(p.name_ko)}</span>`:''}</b><div class="ldi">${esc(p.dish_en)}</div><div class="lin-f"><button class="lst" onclick="event.stopPropagation();lunchShow('${id}',${i})"><small>${L5('직원에게 보여주기','Show to staff','店員に見せる','给店员看','Đưa cho nhân viên')}</small><b data-keep>${esc(p.show_to_staff_ko)}</b></button><a href="${p.g}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Google Maps ↗</a></div></div>`};
+ return `<div class="lin-c lin-t" id="lic-${row}-${sl}" role="button" tabindex="0" onclick="event.stopPropagation();lunchPlace('${id}',${i})"><div class="lin-h"><span>${s[0]} ${s[1]}</span>${n>1?`<button class="lin-r" onclick="event.stopPropagation();lunchSwap('${id}','${sl}',${row})" aria-label="${L5('다른 식당','Another place','別の店','换一家','Quán khác')}">🔄</button>`:''}</div><b>${esc(p.name_en)}${p.ko_ok?` <span lang="ko" data-keep>${esc(p.name_ko)}</span>`:''} <span class="lin-go" aria-hidden="true">›</span></b><div class="ldi">${esc(p.dish_en)}</div><div class="lin-f"><button class="lst" onclick="event.stopPropagation();lunchShow('${id}',${i})"><small>${L5('직원에게 보여주기','Show to staff','店員に見せる','给店员看','Đưa cho nhân viên')}</small><b data-keep>${esc(p.show_to_staff_ko)}</b></button><a href="${p.g}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Google Maps ↗</a></div></div>`};
 window.lunchInline=function(id,row){const sls=SLOTS.filter(sl=>lunchSlotList(id,sl).length);return `<div class="lin" data-keep>${sls.map(sl=>lunchInlineCard(id,sl,row)).join('')}</div>`};
 window.lunchSwap=function(id,sl,row){const key=id+'|'+sl+'|'+row;LIN_SW[key]=(LIN_SW[key]||0)+1;const el=document.getElementById('lic-'+row+'-'+sl);if(el)el.outerHTML=lunchInlineCard(id,sl,row)};
 const row=(p,i,id)=>`<li><button onclick="lunchOne('${id}',${i})"><span>${(SL[p.slot]||['🍽️'])[0]}</span><b>${esc(p.name_en)}</b><small>${esc(p.dish_en)}</small></button></li>`;
@@ -2829,6 +2831,8 @@ window.lunchOpen=function(id){const h=LUNCH[id];if(!h)return;lunchClose();const 
  ${rest.length?`<details class="lmr"><summary>${L5('다른 후보 '+rest.length+'곳 더 보기','See '+rest.length+' more options','ほかの候補'+rest.length+'件','查看另外'+rest.length+'家','Xem thêm '+rest.length+' lựa chọn')}</summary><ul>${rest.map(i=>row(h.picks[i],i,id)).join('')}</ul></details>`:''}
  <p class="lft">${L5('영업시간·가격은 바뀔 수 있어요. 가기 전에 지도에서 확인하세요.','Hours and prices change. Check the map before you go.','営業時間・価格は変わることがあります。行く前に地図で確認してください。','营业时间和价格可能变化，出发前请在地图上确认。','Giờ mở cửa và giá có thể thay đổi. Hãy kiểm tra bản đồ trước khi đi.')}</p></div>`;
  document.body.appendChild(d);document.body.style.overflow='hidden'};
+/* tap a lunch card in the route → open the detail sheet on that place */
+window.lunchPlace=function(id,i){lunchOpen(id);const p=LUNCH[id]&&LUNCH[id].picks[i];if(!p)return;const c=document.getElementById('lcs');if(!c)return;[...c.querySelectorAll('.lnc')].forEach(e=>{const n=e.querySelector('.lnm');if(n&&n.textContent.trim().startsWith(p.name_en))e.remove()});lunchOne(id,i)};
 window.lunchOne=function(id,i){const c=document.getElementById('lcs');if(!c)return;c.insertAdjacentHTML('afterbegin',card(LUNCH[id].picks[i],i,id));document.querySelector('.lsb').scrollTop=0};
 window.lunchClose=function(){const d=document.getElementById('lsh');if(d)d.remove();const z=document.getElementById('lzm');if(z)z.remove();document.body.style.overflow=''};
 window.lunchShow=function(id,i){const p=LUNCH[id].picks[i];const z=document.createElement('div');z.id='lzm';z.className='lzm';z.onclick=()=>z.remove();
