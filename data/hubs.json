@@ -398,5 +398,39 @@
    "Yeouido"
   ],
   "pages": []
+ },
+ "centum": {
+  "city": "Busan",
+  "ll": [
+   35.17,
+   129.131
+  ],
+  "r_km": 0.9,
+  "from": "Centum City Station (Shinsegae side)",
+  "name": [
+   "센텀시티",
+   "Centum City",
+   "センタムシティ",
+   "Centum City",
+   "Centum City"
+  ],
+  "pages": []
+ },
+ "seochon": {
+  "city": "Seoul",
+  "ll": [
+   37.58,
+   126.97
+  ],
+  "r_km": 0.9,
+  "from": "Gyeongbokgung Station Exit 2",
+  "name": [
+   "서촌",
+   "Seochon",
+   "ソチョン(西村)",
+   "西村",
+   "Seochon"
+  ],
+  "pages": []
  }
 }
