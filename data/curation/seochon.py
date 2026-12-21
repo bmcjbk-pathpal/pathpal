@@ -1,0 +1,24 @@
+# seochon lunch candidates. Selected 2026-12-21: Google Maps rating >= 4.0 with 100+ reviews, within ~0.9 km of the hub centre, not closed.
+# place_id taken from each place's public Wanderlog page and checked against the Google feature id (0x..:0x..). Ratings/hours/coords NOT stored, only place_id + our own fields.
+# Prices are typical ranges for the dish (no menu source checked). Tosokchon and Maji are also in the gyeongbokgung hub (they sit between both).
+# (slot, place_id, name_en, name_ko, dish_en, show_ko, spice, solo, price, tags, dist_km, badge, note)
+P=[
+# --- signature ---
+('signature', 'ChIJb5OOGL6ifDURU29ID3t8aOA', 'Tosokchon Samgyetang', '토속촌 삼계탕', 'Samgyetang (ginseng chicken soup)', '삼계탕 1개 주세요.', 'None', None, 'about 18,000–22,000 KRW (typical for this dish)', [], 0.28, None, 'Famous hanok restaurant near Gyeongbokgung Station Exit 2. One whole young chicken per person. Expect a queue at noon.'),
+('signature', 'ChIJIf38cb6ifDURf7nV1pl5O1U', 'Yonggeumok', None, 'Chueotang (Seoul-style loach soup)', '추어탕 1개 주세요.', 'Spicy', None, 'about 12,000–15,000 KRW (typical for this dish)', [], 0.08, None, 'Traditional loach-soup restaurant on Jahamun-ro. The Seoul-style soup is red and peppery.'),
+('signature', 'ChIJOR_CoAGjfDUR2V_mqY0oxF8', 'Jihwaja Seoul', None, 'Joseon royal-court cuisine, set lunch', '1명이에요. 점심 코스 주세요.', 'Mild', None, None, [], 0.79, None, 'Higher-priced, sit-down meal at the north end of Jahamun-ro. Good for a special lunch, not a quick bite.'),
+('signature', 'ChIJby-1ZJaifDURWlNNATQsgUo', 'Gimjinmoksam (pork BBQ)', None, 'Grilled pork neck (moksal) BBQ', '목살 2인분 주세요.', 'None', False, 'about 16,000–20,000 KRW per serving (typical for this dish)', ['bbq'], 0.32, None, 'Table-grilled pork. BBQ: usually minimum 2 servings.'),
+# --- solo_quick ---
+('solo_quick', 'ChIJ9bbNeJaifDURW4vn-lzAq64', 'Ramen Jeom-pang', None, 'Korean ramyeon cooked in a pot, with gimbap', '1명이에요. 라면 1개 주세요.', 'Spicy', None, 'about 5,000–9,000 KRW (typical for this dish)', [], 0.38, None, 'Small shop with 30+ kinds of Korean ramyeon. Most are spicy; ask for a mild one: "안 맵게 해 주세요".'),
+('solo_quick', 'ChIJeVcYSl-jfDUR4peYLNNEAck', 'Kandasoba Gyeongbokgung', None, 'Mazesoba (brothless Japanese-style mixed noodles)', '1명이에요. 마제소바 1개 주세요.', 'Mild', None, 'about 10,000–14,000 KRW (typical for this dish)', [], 0.23, None, 'Japanese-style noodle shop near the station. Not Korean food, but a fast noodle meal.'),
+('solo_quick', 'ChIJt9AnwL2ifDURQ41Tp87I6tg', 'YeongHwaRu (Chinese-Korean)', None, 'Jajangmyeon (black-bean noodles), chili jajang', '1명이에요. 짜장면 1개 주세요.', 'Mild', None, 'about 8,000–11,000 KRW (typical for this dish)', [], 0.09, None, 'Known for very spicy chili jajang (고추짜장). Regular jajangmyeon is the mild choice.'),
+# --- non_spicy ---
+('non_spicy', 'ChIJxaWg5ZWifDURSP-qZzxsj30', 'Maji (vegan temple food)', None, 'Vegan temple food: lotus-leaf rice, pumpkin porridge', '1명이에요. 연잎밥 1개 주세요.', 'None', None, None, ['vegan'], 0.27, None, 'Fully vegan Korean Buddhist temple cuisine, a short walk from Tosokchon.'),
+('non_spicy', 'ChIJu164-UCjfDURKtCyyMwVomk', 'Solsot (pot rice)', None, 'Pot rice (sotbap) with steak, sea bream or eel', '1명이에요. 스테이크 솥밥 1개 주세요.', 'None', None, 'about 15,000–25,000 KRW (typical for this dish)', [], 0.25, None, 'Rice cooked to order in a small iron pot. One pot per person. Lunch is roughly 11:30–15:00 (check on site).'),
+('non_spicy', 'ChIJBeFc_5aifDURNjrV-1i3qDI', 'Rogpa Tea Stall', None, 'Tofu curry (vegetarian) with chai', '1명이에요. 두부 커리 1개 주세요.', 'Mild', None, 'about 9,000–13,000 KRW (typical for this dish)', ['veg_option'], 0.38, None, 'Small fair-trade Tibetan cafe with a few curries, including a vegetarian tofu curry.'),
+# --- market_casual ---
+('market_casual', 'ChIJrSGcHAajfDURiIUgvy4SI20', 'TonginSweet (tarts)', '통인스윗', 'Egg tarts and fruit/nut tarts', '에그타르트 1개 주세요.', 'None', True, 'about 3,000–5,000 KRW per tart (typical)', [], 0.06, None, 'Small tart cafe right by Tongin Market. A light stop, not a full meal.'),
+('market_casual', 'ChIJG_kFt72ifDURBbw5dG9tHiU', 'Hyoja Bakery', None, 'Neighbourhood bakery: sweet buns and loaves', '이거 하나 주세요.', 'None', True, 'about 3,000–7,000 KRW per item (typical)', [], 0.16, None, 'Long-running bakery near Tongin Market. Point at the bread and show the line.'),
+('market_casual', 'ChIJWfwSdr2ifDURut-OLK9rT7s', 'SCOFF Bakehouse', None, 'British bakes: scones, Victoria sponge', '스콘 1개 주세요.', 'None', True, 'about 4,000–7,000 KRW per item (typical)', [], 0.23, None, 'British-style bakery on a Pirundae-ro side street. A light stop, not a full meal.'),
+('market_casual', 'ChIJ69DJ7r2ifDUR6KOZSBr9Iq4', 'Daeo Bookstore (cafe)', None, 'Tea in an old hanok bookstore (yuja tea)', '유자차 1잔 주세요.', 'None', True, None, [], 0.07, None, 'Drinks only, no meals. One drink per person.'),
+]
