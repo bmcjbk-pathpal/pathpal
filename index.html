@@ -671,11 +671,11 @@ body.dirs .nv .btn.nvp,body.dirs .nv .btn.nvn{display:flex;align-items:center;ju
 .hnl{text-decoration:none;text-align:center;box-sizing:border-box}
 .hns{display:block;width:100%;border:1px solid #3a4048;border-radius:12px;background:transparent;color:#F2F3F4;font:inherit;font-weight:700;font-size:14.5px;padding:11px;margin-top:8px;cursor:pointer}
 /* Unified top bar (inner pages): ‹ + title, one level up */
-.tb{position:sticky;top:0;z-index:60;display:flex!important;flex-direction:row!important;align-items:center;gap:4px;height:52px;margin:-6px 0 10px;padding:0 2px;box-sizing:border-box;max-width:100%;background:#f3f2ee;border-bottom:1px solid #e4e2dc}
-.tb>.tbk{flex:none!important;display:inline-flex!important;align-items:center;justify-content:center;width:44px!important;height:44px;min-width:0!important;padding:0 0 3px!important;margin:0!important;border:0;background:transparent;color:#15181e;font-size:30px;line-height:1;border-radius:50%;cursor:pointer}
-.tb>b{display:block;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:17.5px;font-weight:800}
-body.tbon #app>.bkb,body.tbon #app>.back,body.tbon .ktbk,.tbh{display:none!important}
-@media(max-width:1023px){body.tbon header.nav{display:none!important}}
+.ntb{position:sticky;top:0;z-index:60;display:flex!important;flex-direction:row!important;align-items:center;gap:4px;height:52px;margin:-6px 0 10px;padding:0 2px;box-sizing:border-box;max-width:100%;background:#f3f2ee;border-bottom:1px solid #e4e2dc}
+.ntb>.ntbk{flex:none!important;display:inline-flex!important;align-items:center;justify-content:center;width:44px!important;height:44px;min-width:0!important;padding:0 0 3px!important;margin:0!important;border:0;background:transparent;color:#15181e;font-size:30px;line-height:1;border-radius:50%;cursor:pointer}
+.ntb>b{display:block;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:17.5px;font-weight:800}
+body.ntbon #app>.bkb,body.ntbon #app>.back,body.ntbon .ktbk,.ntbh{display:none!important}
+@media(max-width:1023px){body.ntbon header.nav{display:none!important}}
 /* photo labels: two lines, never cut */
 .cl .cb{white-space:normal!important;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;line-height:1.25}
 /* bigger tap targets */
@@ -707,8 +707,8 @@ body:has(.hm) .vzfab{display:none!important}
 .hnk{display:block;width:100%;border:0;background:none;color:#cfd3d8;font:inherit;font-size:14px;font-weight:600;padding:12px 0 2px;cursor:pointer;text-align:center}
 .hbk{margin:4px 0 16px}.hbk h3{font-size:13px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:#9aa0a8;margin:0 0 8px}
 .hbg{display:grid;grid-template-columns:1fr 1fr;gap:8px}@media(min-width:1024px){.hbg{grid-template-columns:repeat(4,1fr)}}
-.hbc{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;background:#1d2127;border:1px solid #2c3138;border-radius:16px;padding:12px;color:#F2F3F4;font:inherit;cursor:pointer;min-width:0}
-.hbc i{font-style:normal;font-size:22px;line-height:1;margin-bottom:4px}.hbc b{font-size:15px}.hbc small{font-size:12.5px;color:#9aa0a8;line-height:1.3}
+.hbkc{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;background:#1d2127;border:1px solid #2c3138;border-radius:16px;padding:12px;color:#F2F3F4;font:inherit;cursor:pointer;min-width:0}
+.hbkc i{font-style:normal;font-size:22px;line-height:1;margin-bottom:4px}.hbkc b{font-size:15px}.hbkc small{font-size:12.5px;color:#9aa0a8;line-height:1.3}
 .hbk p{font-size:11.5px;color:#7d838b;margin:8px 2px 0}
 /* PC 1024–1279: three columns fit the screen */
 @media(min-width:1024px) and (max-width:1279px){.fd{grid-template-columns:200px minmax(0,1fr) 250px!important}}
@@ -818,7 +818,7 @@ const ancPut=a=>{const j=JSON.stringify(a);try{sessionStorage.setItem(ANK,j)}cat
 const gps=()=>new Promise(ok=>{if(!navigator.geolocation)return ok(null);let d=0;const f=v=>{if(!d){d=1;ok(v)}};setTimeout(()=>f(null),9000);try{navigator.geolocation.getCurrentPosition(p=>f({lat:p.coords.latitude,lng:p.coords.longitude,acc:p.coords.accuracy}),()=>f(null),{enableHighAccuracy:true,timeout:8000,maximumAge:0})}catch(e){f(null)}});
 const hav=(a,b)=>{const r=Math.PI/180,x=(b.lat-a.lat)*r,y=(b.lng-a.lng)*r,h=Math.sin(x/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(y/2)**2;return 12742000*Math.asin(Math.sqrt(h))};
 
-function render(){const h=location.hash.slice(2),r=R.find(x=>x.id===h);if(location.hash!==CURH){EDT.clear();PREVH=CURH;CURH=location.hash;if(r){if(PREVH===null)RBACK=null;else if(!R.some(x=>'#/'+x.id===PREVH)&&PREVH!=='#/seg')RBACK=PREVH}}if(!r||EDL!==r.id){editing=false;EDI=-1;HELPO=false;hwClose()}EDL=r?r.id:null;stayClose();const pc=isPC(),fst=(h===''&&!hasPlan()&&!fsSeen())||h==='start',bld=h.startsWith('build/'),hm=h===''&&!fst;WZ.tok++;FV.started=1;if(h==='picks')FV.gen=0;else if(h==='today'||(h===''&&!fst))FV.gen=trip?1:0;r?page(r):fst?firstScreens():hm?homePage():bld?wizard(+h.slice(6)||1,0):h==='today'&&!trip?tripView():h==='style'?stylePage():h==='tips'?tipsPage():h==='stay'?stayPage():h.startsWith('zc/')?zcPage(h.slice(3)):h.startsWith('sp/')?spPage(h.slice(3)):h==='guides'?guides():h==='seg'?segPage():h==='trip'?tripView():h==='tours'?tours():h==='kuniq'?(typeof ktPage==='function'?ktPage():feed()):h==='ask'?(typeof askPage==='function'?askPage():feed()):feed();document.body.classList.remove('tbon');TBA=null;if(!fst&&!hm&&!bld&&!(h===''&&pc))addBack(h,r);document.body.classList.toggle('feed',!r&&h!=='seg'&&h!=='kuniq'&&h!=='ask'&&!fst&&!hm);document.body.classList.toggle('home',false);document.body.classList.toggle('fsx',fst);document.body.classList.toggle('hmpg',hm);document.body.classList.toggle('wz',bld);document.body.classList.toggle('dirs',!!r||h==='seg');document.body.classList.toggle('trip',false);document.body.classList.toggle('wide',false);renderTabs();window.scrollTo(0,0)}
+function render(){const h=location.hash.slice(2),r=R.find(x=>x.id===h);if(location.hash!==CURH){EDT.clear();PREVH=CURH;CURH=location.hash;if(r){if(PREVH===null)RBACK=null;else if(!R.some(x=>'#/'+x.id===PREVH)&&PREVH!=='#/seg')RBACK=PREVH}}if(!r||EDL!==r.id){editing=false;EDI=-1;HELPO=false;hwClose()}EDL=r?r.id:null;stayClose();const pc=isPC(),fst=(h===''&&!hasPlan()&&!fsSeen())||h==='start',bld=h.startsWith('build/'),hm=h===''&&!fst;WZ.tok++;FV.started=1;if(h==='picks')FV.gen=0;else if(h==='today'||(h===''&&!fst))FV.gen=trip?1:0;r?page(r):fst?firstScreens():hm?homePage():bld?wizard(+h.slice(6)||1,0):h==='today'&&!trip?tripView():h==='style'?stylePage():h==='tips'?tipsPage():h==='stay'?stayPage():h.startsWith('zc/')?zcPage(h.slice(3)):h.startsWith('sp/')?spPage(h.slice(3)):h==='guides'?guides():h==='seg'?segPage():h==='trip'?tripView():h==='tours'?tours():h==='kuniq'?(typeof ktPage==='function'?ktPage():feed()):h==='ask'?(typeof askPage==='function'?askPage():feed()):feed();document.body.classList.remove('ntbon');TBA=null;if(!fst&&!hm&&!bld&&!(h===''&&pc))addBack(h,r);document.body.classList.toggle('feed',!r&&h!=='seg'&&h!=='kuniq'&&h!=='ask'&&!fst&&!hm);document.body.classList.toggle('home',false);document.body.classList.toggle('fsx',fst);document.body.classList.toggle('hmpg',hm);document.body.classList.toggle('wz',bld);document.body.classList.toggle('dirs',!!r||h==='seg');document.body.classList.toggle('trip',false);document.body.classList.toggle('wide',false);renderTabs();window.scrollTo(0,0)}
 function renderTabs(){const h=location.hash.slice(2),r=R.find(x=>x.id===h),tabs=[['피드',''],['내 일정','#/trip'],['데이 프로그램','#/tours'],['길찾기','#/guides']];const cur=(h==='tours'||h==='kuniq')?2:(r||h==='guides'||h==='seg')?3:h==='trip'?1:0;
 $('tb').innerHTML=tabs.map((t,i)=>`<button aria-pressed="${i===cur}" onclick="location.hash='${t[1]}'"><span>${t[0]}</span>${i===1&&SP.length?`<em class="cnt">${SP.length}</em>`:''}${i===3&&recRoutes().length?`<em class="cnt">${recRoutes().length}</em>`:''}</button>`).join('');fitTabs()}
 function fitTabs(){const bs=[...document.querySelectorAll('#tb button')];if(!bs.length)return;const sps=bs.map(b=>b.querySelector('span')).filter(Boolean);sps.forEach(sp=>sp.style.fontSize='');if(!document.getElementById('tb').clientWidth)return;let f=parseFloat(getComputedStyle(sps[0]).fontSize)||13.5;const over=()=>bs.some(b=>b.scrollWidth>b.clientWidth+0.5);while(f>8.5&&over()){f-=0.5;sps.forEach(sp=>sp.style.fontSize=f+'px')}}
@@ -2106,7 +2106,7 @@ const minTx=(mo,by,n)=>mo==='walk'?L5('도보 '+n+'분',n+' min walk','徒歩'+n
 const OVR=[[/N서울타워/,'명동역 3번 출구 → 남산케이블카 또는 순환버스 01','Myeongdong Stn. Exit 3 → Namsan Cable Car or Shuttle Bus 01'],[/감천문화마을/,'토성역 6번 출구 → 마을버스 (사하 1-1 / 서구 2)','Toseong Stn. Exit 6 → Local Bus (Saha 1-1 / Seogu 2)']];
 function nearStn(x,city){if(!x||!x.ll||!(city==='Seoul'||city==='Busan'))return null;const rg=city==='Seoul'?'S':'B';let b=null,bd=1e9;for(const t of STN){if(t[0]!==rg)continue;const d=zgeo(x.ll,[t[4],t[5]]);if(d<bd){bd=d;b=t}}return bd>1500?null:{t:b,w:Math.max(1,Math.round(bd*1.3/72))}}
 const sNm=t=>LANG==='ko'?(t[2].replace(/\(.*$/,'')+(/역$/.test(t[2].replace(/\(.*$/,''))?'':'역')):t[1].replace(/(\d)\((?:il|i|sam|sa|o|yuk|chil|pal|gu)\)ga/,'$1-ga').replace(/\s+\(.*$/,'');
-const lnH=l=>{const SC={L1:'#0052A4',L2:'#00A84D',L3:'#EF7C1C',L4:'#00A5DE',L5:'#996CAC',L6:'#CD7C2F',L7:'#747F00',L8:'#E6186C',L9:'#BDB092',B1:'#F06A00',B2:'#81BF48',B3:'#BB8C00',B4:'#217DCB'},c=SC[l],m=/^[LB](\d)$/.exec(l);return `<span class="ln${/^B\d$/.test(l)?' b':/^L\d$/.test(l)?'':' o'}"${c?` style="background:${c}"`:''}>${m?L5(m[1]+'호선','Line '+m[1],m[1]+'号線','地铁'+m[1]+'号线','Tuyến '+m[1]):l}</span>`};
+const lnH=l=>{const SC={L1:'#0052A4',L2:'#00A84D',L3:'#EF7C1C',L4:'#00A5DE',L5:'#996CAC',L6:'#CD7C2F',L7:'#747F00',L8:'#E6186C',L9:'#BDB092',B1:'#F06A00',B2:'#81BF48',B3:'#BB8C00',B4:'#217DCB'},c=SC[l],m=/^[LB](\d)$/.exec(l);return `<span class="ln${/^B\d$/.test(l)?' b':/^L\d$/.test(l)?'':' o'}"${c?` style="background:${c};color:#fff;border-color:${c}"`:''}>${m?L5(m[1]+'호선','Line '+m[1],m[1]+'号線','地铁'+m[1]+'号线','Tuyến '+m[1]):l}</span>`};
 function pickExit(tip,en){if(!tip)return '';const parts=tip.split(' / ');if(parts.length<2)return tip;const w=String(en).toLowerCase().split(/[^a-z]+/).filter(x=>x.length>3&&!['hanok','village','market','palace'].includes(x));return parts.find(p=>w.some(x=>p.toLowerCase().includes(x)))||tip}
 function stnBadge(it,i,city){const e=it[i];let pl=null,nl=null;for(let j=i-1;j>=0;j--)if(it[j].k==='leg'){pl=it[j].g;break}for(let j=i+1;j<it.length;j++)if(it[j].k==='leg'){nl=it[j].g;break}
   if(!(city==='Seoul'||city==='Busan'))return '';const go=(pl&&pl.k==='t')||(nl&&nl.k==='t');
@@ -2341,7 +2341,7 @@ function composer(){
   <button class="go" onclick="fgo()">내 여행 만들기</button></div></div></div>`}
 function feed(keep){if(!keep)EDT.clear();const y=window.scrollY;document.title='Nawagaja — Your First Trip to Korea, Without the Stress';PST={};applyTh();
   const gen=FV.gen&&trip;let posts,id=0;
-  if(gen){posts=genPosts();if(VSC>=0)posts=posts.filter(p=>p.gi===VSC)}else if(FV.zone)posts=zonePosts(FV.zone);else{posts=defPosts();if(FV.city)posts=posts.filter(p=>p.city===FV.city)}
+  if(gen){if(VSC<0&&trip.days.length>1){VSC=0;try{localStorage.setItem('pp:vsc',0)}catch(e){}}posts=genPosts();if(VSC>=0)posts=posts.filter(p=>p.gi===VSC)}else if(FV.zone)posts=zonePosts(FV.zone);else{posts=defPosts();if(FV.city)posts=posts.filter(p=>p.city===FV.city)}
   const cz=FV.city?ZONES.filter(z=>z.c===FV.city):[];
   const cbtn=(lab,on,fn)=>`<button class="chip" aria-pressed="${on}" onclick="${fn}">${lab}</button>`;
   const bar=gen?'':`<div class="cbar">${cbtn('전체',!FV.city,"setFC('')")}${Object.keys(CN).map(c=>cbtn(CN[c],FV.city===c,`setFC('${c}')`)).join('')}</div>${cz.length?`<div class="zbar zb2">${cz.map(z=>cbtn(z.n,FV.zone===z.id,`setFZ('${z.id}')`)).join('')}</div>`:''}`;
@@ -2668,7 +2668,7 @@ function homePage(){document.title='Nawagaja — Your First Trip to Korea, Witho
   ['📶',L5('eSIM · 유심','eSIM · SIM','eSIM・SIM','eSIM·SIM卡','eSIM · SIM'),L5('도착하자마자 데이터','Data the moment you land','到着してすぐデータ','落地即可上网','Có mạng ngay khi đến'),"essOpen()"],
   ['🚄',L5('KTX · KR Pass','KTX · KR Pass','KTX・KR Pass','KTX·KR Pass','KTX · KR Pass'),L5('서울 ↔ 부산·경주','Seoul ↔ Busan, Gyeongju','ソウル ↔ 釜山・慶州','首尔 ↔ 釜山·庆州','Seoul ↔ Busan, Gyeongju'),"essOpen()"],
   ['🏨',L5('숙소','Where to stay','宿泊','住宿','Nơi lưu trú'),stay||L5('동선에 맞는 동네','Areas that fit your route','ルートに合うエリア','适合路线的区域','Khu vực hợp lộ trình'),"location.hash='#/stay'"]
- ].map(([e,t,sub,fn])=>`<button class="hbc" onclick="${fn}" data-keep><i>${e}</i><b>${t}</b><small>${esc(sub)}</small></button>`).join('')}</div><p data-keep>${L5('일부 링크는 제휴 링크로, 예약 시 Nawagaja가 수수료를 받을 수 있어요.','Some links are affiliate links. Nawagaja may earn a commission when you book.','一部は提携リンクで、予約時にNawagajaが手数料を受け取ることがあります。','部分为合作链接，预订时Nawagaja可能获得佣金。','Một số liên kết là liên kết tiếp thị; Nawagaja có thể nhận hoa hồng khi bạn đặt.')}</p></div>
+ ].map(([e,t,sub,fn])=>`<button class="hbkc" onclick="${fn}" data-keep><i>${e}</i><b>${t}</b><small>${esc(sub)}</small></button>`).join('')}</div><p data-keep>${L5('일부 링크는 제휴 링크로, 예약 시 Nawagaja가 수수료를 받을 수 있어요.','Some links are affiliate links. Nawagaja may earn a commission when you book.','一部は提携リンクで、予約時にNawagajaが手数料を受け取ることがあります。','部分为合作链接，预订时Nawagaja可能获得佣金。','Một số liên kết là liên kết tiếp thị; Nawagaja có thể nhận hoa hồng khi bạn đặt.')}</p></div>
  <div class="hls">${rows}</div></div>${menu}`}
 
 /* ---------- Inner pages ---------- */
@@ -2697,13 +2697,13 @@ function backInfo(h,r){const HOME=['',L5('홈','Home','ホーム','首页','Tran
  return HOME}
 const TBT={guides:['길찾기','Directions','道案内','路线指引','Chỉ đường'],today:['오늘의 일정','Today\'s plan','今日のプラン','今日行程','Lịch hôm nay'],trip:['내 일정','My trip','マイトリップ','我的行程','Chuyến đi của tôi'],picks:['추천 코스','Picks','おすすめ','精选路线','Gợi ý'],tours:['데이 프로그램','Day programs','デイプログラム','一日游','Tour trong ngày']};
 let TBA=null,TBO=null;
-function addBack(h,r){const app=$('app');TBA=[h,r];if(app&&!TBO&&window.MutationObserver){TBO=new MutationObserver(()=>{if(document.body.classList.contains('tbon')&&TBA&&!app.querySelector(':scope>.tb'))addBack(TBA[0],TBA[1])});TBO.observe(app,{childList:true})}if(!app||app.querySelector(':scope>.tb'))return;let [to,lab]=backInfo(h,r);
+function addBack(h,r){const app=$('app');TBA=[h,r];if(app&&!TBO&&window.MutationObserver){TBO=new MutationObserver(()=>{if(document.body.classList.contains('ntbon')&&TBA&&!app.querySelector(':scope>.ntb'))addBack(TBA[0],TBA[1])});TBO.observe(app,{childList:true})}if(!app||app.querySelector(':scope>.ntb'))return;let [to,lab]=backInfo(h,r);
  if(r)to=RBACK==null?'#/guides':(RBACK||'#/');if(h==='seg'&&window.SEG)to=SEG.back||'#/trip';
  const hd=TBT[h]?null:app.querySelector('h1,h2');
- let t=TBT[h]?L5(...TBT[h]):'';if(!t&&hd){t=hd.innerText.trim();hd.classList.add('tbh')}
- if(t)[...app.querySelectorAll('h1,h2')].filter(e=>e.innerText.trim()===t).slice(0,1).forEach(e=>e.classList.add('tbh'));
+ let t=TBT[h]?L5(...TBT[h]):'';if(!t&&hd){t=hd.innerText.trim();hd.classList.add('ntbh')}
+ if(t)[...app.querySelectorAll('h1,h2')].filter(e=>e.innerText.trim()===t).slice(0,1).forEach(e=>e.classList.add('ntbh'));
  if(!t)t=document.title.replace(/ · Nawagaja$/,'').replace(/^Nawagaja — .*/,'');
- app.insertAdjacentHTML('afterbegin',`<div class="tb"><button class="tbk" data-keep onclick="location.hash='${to}'" aria-label="${esc(lab)}">‹</button><b>${esc(t)}</b></div>`);document.body.classList.add('tbon');requestAnimationFrame(()=>{const b=app.querySelector(':scope>.tb');if(b&&app.firstElementChild!==b)app.prepend(b)})}
+ app.insertAdjacentHTML('afterbegin',`<div class="ntb"><button class="ntbk" data-keep onclick="location.hash='${to}'" aria-label="${esc(lab)}">‹</button><b>${esc(t)}</b></div>`);document.body.classList.add('ntbon');requestAnimationFrame(()=>{const b=app.querySelector(':scope>.ntb');if(b&&app.firstElementChild!==b)app.prepend(b)})}
 
 /* ===== Hiking day posts (Picks) ===== */
 (function(){
