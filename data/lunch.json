@@ -5573,6 +5573,42 @@
      "order_method": null
     }
    ]
+  },
+  "eunpyeong": {
+   "city": "Seoul",
+   "ll": [
+    37.64,
+    126.936
+   ],
+   "r_km": 0.9,
+   "from": "Eunpyeong Hanok Village (Yeonseo-ro)",
+   "name": [
+    "은평한옥마을",
+    "Eunpyeong Hanok Village",
+    "恩平韓屋村",
+    "恩平韩屋村",
+    "Làng Hanok Eunpyeong"
+   ],
+   "pages": [],
+   "picks": [
+    {
+     "slot": "market_casual",
+     "pid": "ChIJD6qP_8uXfDURmcN6GJVDRMc",
+     "name_en": "1in1jan Cafe",
+     "name_ko": "1인1잔",
+     "ko_ok": true,
+     "dish_en": "Coffee, traditional tea and Korean rice-cake desserts",
+     "show_to_staff_ko": "1명이에요. 음료 1잔 주세요.",
+     "spice_level": "None",
+     "solo_friendly": true,
+     "price_range": "about 5,000–8,500 KRW per drink (Creatrip guide, c. 2023)",
+     "tags": [],
+     "walk_from_route": "About 4 min walk from Eunpyeong Hanok Village (Yeonseo-ro)",
+     "badge": null,
+     "note": "Hanok cafe with a rooftop view of Bukhansan. Drinks and desserts only, no full meals. One drink per person.",
+     "order_method": null
+    }
+   ]
   }
  }
 }
