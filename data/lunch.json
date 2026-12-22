@@ -5609,6 +5609,44 @@
      "order_method": null
     }
    ]
+  },
+  "songdo": {
+   "city": "Busan",
+   "ll": [
+    35.076,
+    129.017
+   ],
+   "r_km": 0.9,
+   "from": "Songdo Beach (Songdo Cable Car)",
+   "name": [
+    "송도해수욕장",
+    "Songdo Beach",
+    "松島海水浴場",
+    "松岛海水浴场",
+    "Bãi biển Songdo"
+   ],
+   "pages": [],
+   "picks": [
+    {
+     "slot": "non_spicy",
+     "pid": "ChIJU3q3bcfpaDURkNhU2FN2FjU",
+     "name_en": "Korean Casual Dining DongNyeok",
+     "name_ko": "",
+     "ko_ok": false,
+     "dish_en": "Fried rice and noodle dishes, with a separate vegan menu",
+     "show_to_staff_ko": "1명이에요. 볶음밥 1개 주세요.",
+     "spice_level": "Mild",
+     "solo_friendly": null,
+     "price_range": null,
+     "tags": [
+      "veg_option"
+     ],
+     "walk_from_route": "About 10 min walk from Songdo Beach (Songdo Cable Car)",
+     "badge": null,
+     "note": "Casual Korean restaurant a short walk inland from Songdo Beach. Separate vegan menu (vegan fried rice, vegan spicy noodles). The kimchi contains anchovy, so it is not vegan.",
+     "order_method": null
+    }
+   ]
   }
  }
 }

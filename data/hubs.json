@@ -449,5 +449,22 @@
    "Làng Hanok Eunpyeong"
   ],
   "pages": []
+ },
+ "songdo": {
+  "city": "Busan",
+  "ll": [
+   35.076,
+   129.017
+  ],
+  "r_km": 0.9,
+  "from": "Songdo Beach (Songdo Cable Car)",
+  "name": [
+   "송도해수욕장",
+   "Songdo Beach",
+   "松島海水浴場",
+   "松岛海水浴场",
+   "Bãi biển Songdo"
+  ],
+  "pages": []
  }
 }
