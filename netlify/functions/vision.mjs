@@ -91,9 +91,7 @@ export default async (req, context) => {
     ctx ? `Current route step: ${ctx}` : "",
   ].filter(Boolean).join("\n");
 
-  let r;
-  try {
-    r = await fetch("https://api.anthropic.com/v1/messages", {
+  const call = () => fetch("https://api.anthropic.com/v1/messages", {
       method: "POST",
       headers: { "content-type": "application/json", "x-api-key": key, "anthropic-version": "2023-06-01" },
       body: JSON.stringify({
@@ -109,13 +107,20 @@ export default async (req, context) => {
         }],
       }),
     });
-  } catch {
-    return json(502, { error: "upstream" });
+  // one retry when the answer is empty or the API is briefly busy (5xx / 429 / network)
+  let r, text = "", lastStatus = 0;
+  for (let attempt = 0; attempt < 2 && !text; attempt++) {
+    try { r = await call(); } catch { r = null; }
+    if (!r) { lastStatus = 0; continue; }
+    if (!r.ok) {
+      lastStatus = r.status;
+      if (r.status >= 500 || r.status === 429) continue;
+      return json(502, { error: "upstream", status: r.status });
+    }
+    const data = await r.json().catch(() => ({}));
+    text = (data.content || []).filter((c) => c.type === "text").map((c) => c.text || "").join("").trim();
   }
-  if (!r.ok) return json(502, { error: "upstream", status: r.status });
-  const data = await r.json();
-  const text = (data.content || []).filter((c) => c.type === "text").map((c) => c.text || "").join("").trim();
-  if (!text) return json(502, { error: "empty" });
+  if (!text) return json(502, lastStatus ? { error: "upstream", status: lastStatus } : { error: "empty" });
   return json(200, { answer: text, left_today: Math.max(0, DAILY_LIMIT_PER_IP - used - 1) });
 };
 
