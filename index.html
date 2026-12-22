@@ -717,6 +717,8 @@ body:has(.hm) .vzfab{display:none!important}
 .lnfm{display:block;margin:10px 0 2px;padding:6px 2px;background:none;border:0;color:var(--acc,#0b57d0);font-size:14px;font-weight:600;cursor:pointer;text-align:left}
 .lin-t{cursor:pointer}.lin-t:active{background:#faf7ef}
 .lin-go{font-weight:700;opacity:.55;margin-left:2px}
+.tdx{margin-top:10px}.tdxb{background:none;border:0;padding:6px 0;color:#c0392b;font-size:14px;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.tdx>span{display:block;font-size:14px;color:var(--fg,#15181e);margin-bottom:8px}.tdxc{display:flex!important;gap:8px}.tdxy{background:#c0392b;color:#fff;border:0;border-radius:999px;padding:8px 18px;font-weight:700;cursor:pointer}
 /* Brand mark: one logo everywhere */
 .tgk{border-radius:8px}
 .mk2{display:inline-block!important;width:22px;height:22px;background:url(/favicon.svg) center/contain no-repeat;border-radius:5px;vertical-align:middle}
@@ -2374,7 +2376,7 @@ function tripView(){
   if(needHot())buildHot();
   document.title='나의 여행 일정 · Nawagaja';PST={};
   const posts=genPosts();let id=0;
-  const head=`${curCourse?courseBanner():''}<div class="card gh"><div><b>${esc(legsLabel())}</b><small><span data-keep>${L5('여행 스타일','Travel style','旅のスタイル','旅行风格','Phong cách')}: </span>${esc(trip.profile.name)}</small><small data-keep>${L2('내가 만든 일정과 저장한 코스가 모이는 곳이에요.','Your plan and the routes you save live here.')}</small>${SP.length?`<div class="spw"><small data-keep>♥ ${L2('저장한 일정','Saved plans')} ${SP.length}</small><ul class="spu">${spList(4)}</ul></div>`:''}</div><div class="gb"><button class="chip" onclick="location.hash='#/build/1'">+ 새 일정 만들기</button></div></div>`;
+  const head=`${curCourse?courseBanner():''}<div class="card gh"><div><b>${esc(legsLabel())}</b><small><span data-keep>${L5('여행 스타일','Travel style','旅のスタイル','旅行风格','Phong cách')}: </span>${esc(trip.profile.name)}</small><small data-keep>${L2('내가 만든 일정과 저장한 코스가 모이는 곳이에요.','Your plan and the routes you save live here.')}</small>${SP.length?`<div class="spw"><small data-keep>♥ ${L2('저장한 일정','Saved plans')} ${SP.length}</small><ul class="spu">${spList(4)}</ul></div>`:''}</div><div class="gb"><button class="chip" onclick="location.hash='#/build/1'">+ 새 일정 만들기</button></div><div class="tdx" id="tdx"><button class="tdxb" onclick="tripDelAsk()" data-keep>${L5('이 일정 삭제','Delete this plan','この旅程を削除','删除此行程','Xóa lịch trình này')}</button></div></div>`;
   const right=`<div class="card wd"><h3>${CN[P.c]} 데이 프로그램</h3><p class="wn" style="margin:0 0 8px">하루짜리 투어와 체험도 둘러보세요.</p><button class="chip" onclick="tcity=P.legs[0].c;tzone='';location.hash='#/tours'">데이 프로그램 보기</button></div><button class="go" onclick="copyTrip()">일정 복사하기</button>
   <p class="note" style="margin-top:12px">장소는 직접 고른 목록이고, 영업시간과 가격은 확인하지 않았어요. 노포·식당은 영업 여부를 가기 전에 꼭 확인하세요. 이동 시간과 택시 요금은 거리로 계산한 추정치예요.</p>`;
   const days=`<div class="card tdl"><h3 data-keep>${L5('일차별 일정','Your days','日ごとの旅程','每日行程','Lịch từng ngày')}</h3>${posts.map(p=>{const st=(p.items||[]).filter(i=>i.k==='stop'&&i.x).map(i=>stopName(i.x));return `<button class="tdr" onclick="VSC=${p.gi};try{localStorage.setItem('pp:vsc',${p.gi})}catch(e){}location.hash='#/today'" data-keep><span class="tdn">${L5((p.gi+1)+'일차','Day '+(p.gi+1),(p.gi+1)+'日目','第'+(p.gi+1)+'天','Ngày '+(p.gi+1))}<small>${esc(cityL(p.city))}</small></span><span class="tds">${esc(st.slice(0,3).join(' · '))}${st.length>3?' +'+(st.length-3):''}</span><i aria-hidden="true">›</i></button>`}).join('')}</div>`;
@@ -2919,6 +2921,9 @@ function autoTr(v){v=v||'';if(LANG==='ko'||!/[가-힣]/.test(v)||!window.mm)retu
  return v}
 /* route destination for the photo AI in the site language */
 function rtNameL(v){try{if(!v||LANG==='ko')return v;return pack(LANG).m.get(v)||v}catch(e){return v}}
+/* My itinerary: delete the current plan (asks once, inline) */
+window.tripDelAsk=function(){const w=document.getElementById('tdx');if(!w)return;w.innerHTML=`<span data-keep>${L5('이 일정을 삭제할까요? 저장한 일정은 그대로 남아요.','Delete this plan? Your saved plans stay.','この旅程を削除しますか？保存した旅程は残ります。','删除此行程吗？已收藏的行程会保留。','Xóa lịch trình này? Lịch trình đã lưu vẫn còn.')}</span><span class="tdxc"><button class="tdxy" onclick="tripDel()" data-keep>${L5('삭제','Delete','削除','删除','Xóa')}</button><button class="chip" onclick="tripView()" data-keep>${L5('취소','Cancel','キャンセル','取消','Hủy')}</button></span>`};
+window.tripDel=function(){trip=null;try{curCourse=null}catch(e){}VSC=0;try{FV.gen=0}catch(e){}try{localStorage.removeItem('pp:cur');localStorage.removeItem('pp:vsc')}catch(e){}try{flash(L5('일정을 삭제했어요.','Plan deleted.','旅程を削除しました。','已删除行程。','Đã xóa lịch trình.'))}catch(e){}tripView()};
 addEventListener('hashchange',render);render();i18nStart();sbLoad();
 </script>
 <script>(function(){var mq=window.matchMedia('(max-width:760px)');function place(){var t=document.querySelector('.top');if(!t)return;if(mq.matches)document.body.appendChild(t);else if(document.body.firstChild!==t)document.body.insertBefore(t,document.body.firstChild)}place();(mq.addEventListener?mq.addEventListener('change',place):mq.addListener(place))})();</script>
