@@ -466,5 +466,22 @@
    "Bãi biển Songdo"
   ],
   "pages": []
+ },
+ "noryangjin": {
+  "city": "Seoul",
+  "ll": [
+   37.5135,
+   126.94
+  ],
+  "r_km": 0.9,
+  "from": "Noryangjin Station (Line 1/9)",
+  "name": [
+   "노량진",
+   "Noryangjin",
+   "鷺梁津",
+   "鹭梁津",
+   "Noryangjin"
+  ],
+  "pages": []
  }
 }
