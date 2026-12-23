@@ -483,5 +483,22 @@
    "Noryangjin"
   ],
   "pages": []
+ },
+ "cheongsapo": {
+  "city": "Busan",
+  "ll": [
+   35.16,
+   129.19
+  ],
+  "r_km": 0.9,
+  "from": "Cheongsapo Station (Haeundae Blueline Park)",
+  "name": [
+   "달맞이길 · 청사포",
+   "Dalmaji · Cheongsapo",
+   "タルマジキル · 青沙浦",
+   "迎月路 · 青沙浦",
+   "Dalmaji · Cheongsapo"
+  ],
+  "pages": []
  }
 }

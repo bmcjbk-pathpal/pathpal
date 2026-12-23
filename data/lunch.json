@@ -5683,6 +5683,59 @@
      "order_method": null
     }
    ]
+  },
+  "cheongsapo": {
+   "city": "Busan",
+   "ll": [
+    35.16,
+    129.19
+   ],
+   "r_km": 0.9,
+   "from": "Cheongsapo Station (Haeundae Blueline Park)",
+   "name": [
+    "달맞이길 · 청사포",
+    "Dalmaji · Cheongsapo",
+    "タルマジキル · 青沙浦",
+    "迎月路 · 青沙浦",
+    "Dalmaji · Cheongsapo"
+   ],
+   "pages": [],
+   "picks": [
+    {
+     "slot": "signature",
+     "pid": "ChIJpz2jRgKNaDUReaWQsDhI4jc",
+     "name_en": "Doheenae",
+     "name_ko": "도희네",
+     "ko_ok": true,
+     "dish_en": "Grilled shellfish platter (clams with cheese and butter), seafood kalguksu, abalone porridge",
+     "show_to_staff_ko": "모둠조개구이 주세요.",
+     "spice_level": "None",
+     "solo_friendly": null,
+     "price_range": null,
+     "tags": [],
+     "walk_from_route": "About 9 min walk from Cheongsapo Station (Haeundae Blueline Park)",
+     "badge": null,
+     "note": "Seaside grilled-shellfish restaurant on Cheongsapo-ro. Shellfish platters are made for sharing; abalone porridge and seafood noodles are smaller single dishes. English menu available.",
+     "order_method": null
+    },
+    {
+     "slot": "market_casual",
+     "pid": "ChIJB5EOPwqNaDURd2B6rvs9qN0",
+     "name_en": "Cheongsapo Hanok Lounge",
+     "name_ko": "",
+     "ko_ok": false,
+     "dish_en": "Coffee, sweet potato latte, black sesame latte, waffles, bingsu",
+     "show_to_staff_ko": "1명이에요. 음료 1잔 주세요.",
+     "spice_level": "None",
+     "solo_friendly": null,
+     "price_range": null,
+     "tags": [],
+     "walk_from_route": "About 3 min walk from Cheongsapo Station (Haeundae Blueline Park)",
+     "badge": null,
+     "note": "Hanok-style cafe right by Cheongsapo station of the Blueline Park sky capsule. Drinks and desserts, no full meals.",
+     "order_method": null
+    }
+   ]
   }
  }
 }
