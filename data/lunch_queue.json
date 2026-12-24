@@ -1,5 +1,5 @@
 {
- "_how": "Hubs to curate, in order. stage 1 = first 20 (precise, uploaded together after approval). Stage 2+ is filled by the daily 10am collection. status: todo | done.",
+ "_how": "Hubs to curate, in order. stage 1 = first 20 (precise, uploaded together after approval). Stage 2+ is filled by the daily 10am collection. status: todo | refill | done. mode \"route\" = route-corridor rule (see data/curation/README.md, owner decision 2026-12-24): todo hubs first, then refill hubs.",
  "hubs": [
   {
    "id": "insadong",
@@ -110,7 +110,8 @@
     126.936
    ],
    "stage": 1,
-   "status": "todo"
+   "status": "refill",
+   "mode": "route"
   },
   {
    "id": "haeundae",
@@ -160,7 +161,8 @@
     129.0538
    ],
    "stage": 1,
-   "status": "todo"
+   "status": "todo",
+   "mode": "route"
   },
   {
    "id": "hwangnidan",
@@ -180,7 +182,8 @@
     129.332
    ],
    "stage": 1,
-   "status": "pass"
+   "status": "refill",
+   "mode": "route"
   },
   {
    "id": "bomun",
@@ -190,7 +193,8 @@
     129.285
    ],
    "stage": 1,
-   "status": "done"
+   "status": "refill",
+   "mode": "route"
   },
   {
    "id": "garosugil",
@@ -220,7 +224,8 @@
     126.94
    ],
    "stage": 2,
-   "status": "todo"
+   "status": "refill",
+   "mode": "route"
   },
   {
    "id": "yongsan",
@@ -230,7 +235,8 @@
     126.98
    ],
    "stage": 2,
-   "status": "todo"
+   "status": "done",
+   "mode": "route"
   },
   {
    "id": "seochon",
@@ -250,7 +256,8 @@
     129.0106
    ],
    "stage": 2,
-   "status": "done"
+   "status": "refill",
+   "mode": "route"
   },
   {
    "id": "yeongdo",
@@ -260,7 +267,8 @@
     129.045
    ],
    "stage": 2,
-   "status": "done"
+   "status": "refill",
+   "mode": "route"
   },
   {
    "id": "songdo",
@@ -270,7 +278,8 @@
     129.017
    ],
    "stage": 2,
-   "status": "todo"
+   "status": "refill",
+   "mode": "route"
   },
   {
    "id": "choryang",
@@ -290,7 +299,8 @@
     129.223
    ],
    "stage": 2,
-   "status": "todo"
+   "status": "refill",
+   "mode": "route"
   },
   {
    "id": "cheongsapo",
@@ -300,7 +310,8 @@
     129.19
    ],
    "stage": 2,
-   "status": "todo"
+   "status": "refill",
+   "mode": "route"
   },
   {
    "id": "seomyeon",
@@ -330,7 +341,8 @@
     129.209
    ],
    "stage": 2,
-   "status": "todo"
+   "status": "todo",
+   "mode": "route"
   },
   {
    "id": "yangdong",
@@ -340,7 +352,8 @@
     129.255
    ],
    "stage": 2,
-   "status": "todo"
+   "status": "todo",
+   "mode": "route"
   }
  ]
 }

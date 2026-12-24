@@ -5573,6 +5573,311 @@
      "order_method": null
     }
    ]
+  },
+  "eunpyeong": {
+   "city": "Seoul",
+   "ll": [
+    37.64,
+    126.936
+   ],
+   "r_km": 0.9,
+   "from": "Eunpyeong Hanok Village (Yeonseo-ro)",
+   "name": [
+    "은평한옥마을",
+    "Eunpyeong Hanok Village",
+    "恩平韓屋村",
+    "恩平韩屋村",
+    "Làng Hanok Eunpyeong"
+   ],
+   "pages": [],
+   "picks": [
+    {
+     "slot": "market_casual",
+     "pid": "ChIJD6qP_8uXfDURmcN6GJVDRMc",
+     "name_en": "1in1jan Cafe",
+     "name_ko": "1인1잔",
+     "ko_ok": true,
+     "dish_en": "Coffee, traditional tea and Korean rice-cake desserts",
+     "show_to_staff_ko": "1명이에요. 음료 1잔 주세요.",
+     "spice_level": "None",
+     "solo_friendly": true,
+     "price_range": "about 5,000–8,500 KRW per drink (Creatrip guide, c. 2023)",
+     "tags": [],
+     "walk_from_route": "About 4 min walk from Eunpyeong Hanok Village (Yeonseo-ro)",
+     "badge": null,
+     "note": "Hanok cafe with a rooftop view of Bukhansan. Drinks and desserts only, no full meals. One drink per person.",
+     "order_method": null
+    }
+   ]
+  },
+  "songdo": {
+   "city": "Busan",
+   "ll": [
+    35.076,
+    129.017
+   ],
+   "r_km": 0.9,
+   "from": "Songdo Beach (Songdo Cable Car)",
+   "name": [
+    "송도해수욕장",
+    "Songdo Beach",
+    "松島海水浴場",
+    "松岛海水浴场",
+    "Bãi biển Songdo"
+   ],
+   "pages": [],
+   "picks": [
+    {
+     "slot": "non_spicy",
+     "pid": "ChIJU3q3bcfpaDURkNhU2FN2FjU",
+     "name_en": "Korean Casual Dining DongNyeok",
+     "name_ko": "",
+     "ko_ok": false,
+     "dish_en": "Fried rice and noodle dishes, with a separate vegan menu",
+     "show_to_staff_ko": "1명이에요. 볶음밥 1개 주세요.",
+     "spice_level": "Mild",
+     "solo_friendly": null,
+     "price_range": null,
+     "tags": [
+      "veg_option"
+     ],
+     "walk_from_route": "About 10 min walk from Songdo Beach (Songdo Cable Car)",
+     "badge": null,
+     "note": "Casual Korean restaurant a short walk inland from Songdo Beach. Separate vegan menu (vegan fried rice, vegan spicy noodles). The kimchi contains anchovy, so it is not vegan.",
+     "order_method": null
+    }
+   ]
+  },
+  "noryangjin": {
+   "city": "Seoul",
+   "ll": [
+    37.5135,
+    126.94
+   ],
+   "r_km": 0.9,
+   "from": "Noryangjin Station (Line 1/9)",
+   "name": [
+    "노량진",
+    "Noryangjin",
+    "鷺梁津",
+    "鹭梁津",
+    "Noryangjin"
+   ],
+   "pages": [],
+   "picks": [
+    {
+     "slot": "signature",
+     "pid": "ChIJNcKuecOffDURQRb9vS-7W5U",
+     "name_en": "Son Seonjang (Noryangjin sashimi restaurant)",
+     "name_ko": "손선장",
+     "ko_ok": true,
+     "dish_en": "Assorted fresh sashimi (modeum-hoe), grilled clams, seafood stew",
+     "show_to_staff_ko": "모둠회 작은 사이즈 주세요.",
+     "spice_level": "None",
+     "solo_friendly": null,
+     "price_range": null,
+     "tags": [],
+     "walk_from_route": "About 5 min walk from Noryangjin Station (Line 1/9)",
+     "badge": null,
+     "note": "Sashimi restaurant inside Noryangjin Fisheries Market (1F, near South Gate 3). Raw fish; platters are usually shared, so ask for the smallest size if you are alone.",
+     "order_method": null
+    }
+   ]
+  },
+  "cheongsapo": {
+   "city": "Busan",
+   "ll": [
+    35.16,
+    129.19
+   ],
+   "r_km": 0.9,
+   "from": "Cheongsapo Station (Haeundae Blueline Park)",
+   "name": [
+    "달맞이길 · 청사포",
+    "Dalmaji · Cheongsapo",
+    "タルマジキル · 青沙浦",
+    "迎月路 · 青沙浦",
+    "Dalmaji · Cheongsapo"
+   ],
+   "pages": [],
+   "picks": [
+    {
+     "slot": "signature",
+     "pid": "ChIJpz2jRgKNaDUReaWQsDhI4jc",
+     "name_en": "Doheenae",
+     "name_ko": "도희네",
+     "ko_ok": true,
+     "dish_en": "Grilled shellfish platter (clams with cheese and butter), seafood kalguksu, abalone porridge",
+     "show_to_staff_ko": "모둠조개구이 주세요.",
+     "spice_level": "None",
+     "solo_friendly": null,
+     "price_range": null,
+     "tags": [],
+     "walk_from_route": "About 9 min walk from Cheongsapo Station (Haeundae Blueline Park)",
+     "badge": null,
+     "note": "Seaside grilled-shellfish restaurant on Cheongsapo-ro. Shellfish platters are made for sharing; abalone porridge and seafood noodles are smaller single dishes. English menu available.",
+     "order_method": null
+    },
+    {
+     "slot": "market_casual",
+     "pid": "ChIJB5EOPwqNaDURd2B6rvs9qN0",
+     "name_en": "Cheongsapo Hanok Lounge",
+     "name_ko": "",
+     "ko_ok": false,
+     "dish_en": "Coffee, sweet potato latte, black sesame latte, waffles, bingsu",
+     "show_to_staff_ko": "1명이에요. 음료 1잔 주세요.",
+     "spice_level": "None",
+     "solo_friendly": null,
+     "price_range": null,
+     "tags": [],
+     "walk_from_route": "About 3 min walk from Cheongsapo Station (Haeundae Blueline Park)",
+     "badge": null,
+     "note": "Hanok-style cafe right by Cheongsapo station of the Blueline Park sky capsule. Drinks and desserts, no full meals.",
+     "order_method": null
+    }
+   ]
+  },
+  "yongsan": {
+   "city": "Seoul",
+   "ll": [
+    37.524,
+    126.98
+   ],
+   "r_km": 0.9,
+   "from": "Ichon Station Exit 2 (National Museum of Korea)",
+   "name": [
+    "용산·국립중앙박물관",
+    "Yongsan · National Museum of Korea",
+    "龍山・国立中央博物館",
+    "龙山·国立中央博物馆",
+    "Yongsan · Bảo tàng Quốc gia Hàn Quốc"
+   ],
+   "pages": [],
+   "picks": [
+    {
+     "slot": "solo_quick",
+     "pid": "ChIJwW4p8-ShfDURTBBtC-0hyEg",
+     "name_en": "Momoya Ichon (tonkatsu & udon)",
+     "name_ko": "",
+     "ko_ok": false,
+     "dish_en": "Japanese-style pork cutlet (katsu) sets, katsudon, udon, curry",
+     "show_to_staff_ko": "돈까스 정식 1개 주세요.",
+     "spice_level": "None",
+     "solo_friendly": null,
+     "price_range": null,
+     "tags": [],
+     "walk_from_route": "About 20 min walk from Ichon Station Exit 2 (National Museum of Korea)",
+     "badge": null,
+     "note": "In Dongbu Ichon-dong, about 10 min walk from the museum. Set meals come as one-person trays. A few nabe dishes are spicy.",
+     "order_method": null
+    },
+    {
+     "slot": "market_casual",
+     "pid": "ChIJ53iHCR6ifDUR2HAAbFmU8c4",
+     "name_en": "Starbucks Yongsan Park Tower",
+     "name_ko": "",
+     "ko_ok": false,
+     "dish_en": "Coffee, pastries and sandwiches",
+     "show_to_staff_ko": "아메리카노 1잔 주세요.",
+     "spice_level": "None",
+     "solo_friendly": true,
+     "price_range": null,
+     "tags": [],
+     "walk_from_route": "About 11 min walk from Ichon Station Exit 2 (National Museum of Korea)",
+     "badge": null,
+     "note": "On the walk between Ichon Station and the museum (Seobinggo-ro). Light food only.",
+     "order_method": null
+    },
+    {
+     "slot": "market_casual",
+     "pid": "ChIJ3w02n_ahfDUR-4w6dicNuFw",
+     "name_en": "Gontran Cherrier Ichon (French bakery)",
+     "name_ko": "",
+     "ko_ok": false,
+     "dish_en": "Croissants, breads and sandwiches",
+     "show_to_staff_ko": "크루아상 1개 주세요.",
+     "spice_level": "None",
+     "solo_friendly": null,
+     "price_range": null,
+     "tags": [],
+     "walk_from_route": "About 19 min walk from Ichon Station Exit 2 (National Museum of Korea)",
+     "badge": null,
+     "note": "French bakery in Dongbu Ichon-dong (Ichon-ro 64-gil). Good for a quick bakery lunch or takeaway.",
+     "order_method": null
+    }
+   ]
+  },
+  "bulguksa": {
+   "city": "Gyeongju",
+   "ll": [
+    35.79,
+    129.332
+   ],
+   "r_km": 0.9,
+   "from": "Bulguksa parking lot",
+   "name": [
+    "불국사",
+    "Bulguksa",
+    "仏国寺",
+    "佛国寺",
+    "Chùa Bulguksa"
+   ],
+   "pages": [],
+   "picks": [
+    {
+     "slot": "market_casual",
+     "pid": "ChIJOX1GJyizZzURieJP8-yo9eY",
+     "name_en": "Cafe Maple",
+     "name_ko": "",
+     "ko_ok": false,
+     "dish_en": "Coffee, lattes and cakes",
+     "show_to_staff_ko": "1명이에요. 음료 1잔 주세요.",
+     "spice_level": "None",
+     "solo_friendly": null,
+     "price_range": null,
+     "tags": [],
+     "walk_from_route": "About 11 min walk from Bulguksa parking lot",
+     "badge": null,
+     "note": "Cafe on Bulguk-ro below the temple. Drinks and desserts, no full meals.",
+     "order_method": null
+    }
+   ]
+  },
+  "gijang": {
+   "city": "Busan",
+   "ll": [
+    35.188,
+    129.223
+   ],
+   "r_km": 0.9,
+   "from": "Haedong Yonggungsa Temple entrance",
+   "name": [
+    "해동용궁사·기장",
+    "Haedong Yonggungsa · Gijang",
+    "海東龍宮寺・機張",
+    "海东龙宫寺·机张",
+    "Chùa Haedong Yonggungsa · Gijang"
+   ],
+   "pages": [],
+   "picks": [
+    {
+     "slot": "market_casual",
+     "pid": "ChIJQxoYtDiMaDURdLdtW1L3y4M",
+     "name_en": "Cafe Yoon",
+     "name_ko": "카페 윤",
+     "ko_ok": true,
+     "dish_en": "Coffee, lemonade, scones and pastries",
+     "show_to_staff_ko": "1명이에요. 음료 1잔 주세요.",
+     "spice_level": "None",
+     "solo_friendly": null,
+     "price_range": null,
+     "tags": [],
+     "walk_from_route": "About 23 min walk from Haedong Yonggungsa Temple entrance",
+     "badge": null,
+     "note": "Bakery cafe on the coastal road between Songjeong Beach and Osiria, on the way to the temple. Light food, no full meals.",
+     "order_method": null
+    }
+   ]
   }
  }
 }

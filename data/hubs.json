@@ -432,5 +432,124 @@
    "Seochon"
   ],
   "pages": []
+ },
+ "eunpyeong": {
+  "city": "Seoul",
+  "ll": [
+   37.64,
+   126.936
+  ],
+  "r_km": 0.9,
+  "from": "Eunpyeong Hanok Village (Yeonseo-ro)",
+  "name": [
+   "은평한옥마을",
+   "Eunpyeong Hanok Village",
+   "恩平韓屋村",
+   "恩平韩屋村",
+   "Làng Hanok Eunpyeong"
+  ],
+  "pages": []
+ },
+ "songdo": {
+  "city": "Busan",
+  "ll": [
+   35.076,
+   129.017
+  ],
+  "r_km": 0.9,
+  "from": "Songdo Beach (Songdo Cable Car)",
+  "name": [
+   "송도해수욕장",
+   "Songdo Beach",
+   "松島海水浴場",
+   "松岛海水浴场",
+   "Bãi biển Songdo"
+  ],
+  "pages": []
+ },
+ "noryangjin": {
+  "city": "Seoul",
+  "ll": [
+   37.5135,
+   126.94
+  ],
+  "r_km": 0.9,
+  "from": "Noryangjin Station (Line 1/9)",
+  "name": [
+   "노량진",
+   "Noryangjin",
+   "鷺梁津",
+   "鹭梁津",
+   "Noryangjin"
+  ],
+  "pages": []
+ },
+ "cheongsapo": {
+  "city": "Busan",
+  "ll": [
+   35.16,
+   129.19
+  ],
+  "r_km": 0.9,
+  "from": "Cheongsapo Station (Haeundae Blueline Park)",
+  "name": [
+   "달맞이길 · 청사포",
+   "Dalmaji · Cheongsapo",
+   "タルマジキル · 青沙浦",
+   "迎月路 · 青沙浦",
+   "Dalmaji · Cheongsapo"
+  ],
+  "pages": []
+ },
+ "yongsan": {
+  "city": "Seoul",
+  "ll": [
+   37.524,
+   126.98
+  ],
+  "r_km": 0.9,
+  "from": "Ichon Station Exit 2 (National Museum of Korea)",
+  "name": [
+   "용산·국립중앙박물관",
+   "Yongsan · National Museum of Korea",
+   "龍山・国立中央博物館",
+   "龙山·国立中央博物馆",
+   "Yongsan · Bảo tàng Quốc gia Hàn Quốc"
+  ],
+  "pages": []
+ },
+ "bulguksa": {
+  "city": "Gyeongju",
+  "ll": [
+   35.79,
+   129.332
+  ],
+  "r_km": 0.9,
+  "from": "Bulguksa parking lot",
+  "name": [
+   "불국사",
+   "Bulguksa",
+   "仏国寺",
+   "佛国寺",
+   "Chùa Bulguksa"
+  ],
+  "pages": []
+ },
+ "gijang": {
+  "city": "Busan",
+  "ll": [
+   35.188,
+   129.223
+  ],
+  "r_km": 0.9,
+  "from": "Haedong Yonggungsa Temple entrance",
+  "name": [
+   "해동용궁사·기장",
+   "Haedong Yonggungsa · Gijang",
+   "海東龍宮寺・機張",
+   "海东龙宫寺·机张",
+   "Chùa Haedong Yonggungsa · Gijang"
+  ],
+  "pages": []
  }
 }
