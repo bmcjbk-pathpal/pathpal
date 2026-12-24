@@ -40,6 +40,8 @@ SLUG = {
     "haeundae": "haeundae", "gwangalli": "gwangalli", "nampo": "nampo-jagalchi",
     "choryang": "busan-station-choryang", "seomyeon": "seomyeon", "centum": "centum-city",
     "hwangnidan": "hwangnidan-gil-gyeongju", "gyochon": "gyochon-gyeongju",
+    "yongsan": "yongsan-national-museum", "eunpyeong": "eunpyeong-hanok-village", "noryangjin": "noryangjin",
+    "songdo": "songdo-beach", "cheongsapo": "dalmaji-cheongsapo", "bulguksa": "bulguksa", "gijang": "haedong-yonggungsa-gijang",
     "bomun": "bomun-lake", "gamcheon": "gamcheon-culture-village", "yeongdo": "yeongdo",
 }
 CITY_ORDER = ["Seoul", "Busan", "Gyeongju"]
