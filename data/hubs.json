@@ -500,5 +500,56 @@
    "Dalmaji · Cheongsapo"
   ],
   "pages": []
+ },
+ "yongsan": {
+  "city": "Seoul",
+  "ll": [
+   37.524,
+   126.98
+  ],
+  "r_km": 0.9,
+  "from": "Ichon Station Exit 2 (National Museum of Korea)",
+  "name": [
+   "용산·국립중앙박물관",
+   "Yongsan · National Museum of Korea",
+   "龍山・国立中央博物館",
+   "龙山·国立中央博物馆",
+   "Yongsan · Bảo tàng Quốc gia Hàn Quốc"
+  ],
+  "pages": []
+ },
+ "bulguksa": {
+  "city": "Gyeongju",
+  "ll": [
+   35.79,
+   129.332
+  ],
+  "r_km": 0.9,
+  "from": "Bulguksa parking lot",
+  "name": [
+   "불국사",
+   "Bulguksa",
+   "仏国寺",
+   "佛国寺",
+   "Chùa Bulguksa"
+  ],
+  "pages": []
+ },
+ "gijang": {
+  "city": "Busan",
+  "ll": [
+   35.188,
+   129.223
+  ],
+  "r_km": 0.9,
+  "from": "Haedong Yonggungsa Temple entrance",
+  "name": [
+   "해동용궁사·기장",
+   "Haedong Yonggungsa · Gijang",
+   "海東龍宮寺・機張",
+   "海东龙宫寺·机张",
+   "Chùa Haedong Yonggungsa · Gijang"
+  ],
+  "pages": []
  }
 }

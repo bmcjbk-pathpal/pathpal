@@ -182,7 +182,7 @@
     129.332
    ],
    "stage": 1,
-   "status": "todo",
+   "status": "refill",
    "mode": "route"
   },
   {
@@ -235,7 +235,7 @@
     126.98
    ],
    "stage": 2,
-   "status": "todo",
+   "status": "done",
    "mode": "route"
   },
   {
@@ -299,7 +299,7 @@
     129.223
    ],
    "stage": 2,
-   "status": "todo",
+   "status": "refill",
    "mode": "route"
   },
   {

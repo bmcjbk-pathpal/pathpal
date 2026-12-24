@@ -5736,6 +5736,148 @@
      "order_method": null
     }
    ]
+  },
+  "yongsan": {
+   "city": "Seoul",
+   "ll": [
+    37.524,
+    126.98
+   ],
+   "r_km": 0.9,
+   "from": "Ichon Station Exit 2 (National Museum of Korea)",
+   "name": [
+    "용산·국립중앙박물관",
+    "Yongsan · National Museum of Korea",
+    "龍山・国立中央博物館",
+    "龙山·国立中央博物馆",
+    "Yongsan · Bảo tàng Quốc gia Hàn Quốc"
+   ],
+   "pages": [],
+   "picks": [
+    {
+     "slot": "solo_quick",
+     "pid": "ChIJwW4p8-ShfDURTBBtC-0hyEg",
+     "name_en": "Momoya Ichon (tonkatsu & udon)",
+     "name_ko": "",
+     "ko_ok": false,
+     "dish_en": "Japanese-style pork cutlet (katsu) sets, katsudon, udon, curry",
+     "show_to_staff_ko": "돈까스 정식 1개 주세요.",
+     "spice_level": "None",
+     "solo_friendly": null,
+     "price_range": null,
+     "tags": [],
+     "walk_from_route": "About 20 min walk from Ichon Station Exit 2 (National Museum of Korea)",
+     "badge": null,
+     "note": "In Dongbu Ichon-dong, about 10 min walk from the museum. Set meals come as one-person trays. A few nabe dishes are spicy.",
+     "order_method": null
+    },
+    {
+     "slot": "market_casual",
+     "pid": "ChIJ53iHCR6ifDUR2HAAbFmU8c4",
+     "name_en": "Starbucks Yongsan Park Tower",
+     "name_ko": "",
+     "ko_ok": false,
+     "dish_en": "Coffee, pastries and sandwiches",
+     "show_to_staff_ko": "아메리카노 1잔 주세요.",
+     "spice_level": "None",
+     "solo_friendly": true,
+     "price_range": null,
+     "tags": [],
+     "walk_from_route": "About 11 min walk from Ichon Station Exit 2 (National Museum of Korea)",
+     "badge": null,
+     "note": "On the walk between Ichon Station and the museum (Seobinggo-ro). Light food only.",
+     "order_method": null
+    },
+    {
+     "slot": "market_casual",
+     "pid": "ChIJ3w02n_ahfDUR-4w6dicNuFw",
+     "name_en": "Gontran Cherrier Ichon (French bakery)",
+     "name_ko": "",
+     "ko_ok": false,
+     "dish_en": "Croissants, breads and sandwiches",
+     "show_to_staff_ko": "크루아상 1개 주세요.",
+     "spice_level": "None",
+     "solo_friendly": null,
+     "price_range": null,
+     "tags": [],
+     "walk_from_route": "About 19 min walk from Ichon Station Exit 2 (National Museum of Korea)",
+     "badge": null,
+     "note": "French bakery in Dongbu Ichon-dong (Ichon-ro 64-gil). Good for a quick bakery lunch or takeaway.",
+     "order_method": null
+    }
+   ]
+  },
+  "bulguksa": {
+   "city": "Gyeongju",
+   "ll": [
+    35.79,
+    129.332
+   ],
+   "r_km": 0.9,
+   "from": "Bulguksa parking lot",
+   "name": [
+    "불국사",
+    "Bulguksa",
+    "仏国寺",
+    "佛国寺",
+    "Chùa Bulguksa"
+   ],
+   "pages": [],
+   "picks": [
+    {
+     "slot": "market_casual",
+     "pid": "ChIJOX1GJyizZzURieJP8-yo9eY",
+     "name_en": "Cafe Maple",
+     "name_ko": "",
+     "ko_ok": false,
+     "dish_en": "Coffee, lattes and cakes",
+     "show_to_staff_ko": "1명이에요. 음료 1잔 주세요.",
+     "spice_level": "None",
+     "solo_friendly": null,
+     "price_range": null,
+     "tags": [],
+     "walk_from_route": "About 11 min walk from Bulguksa parking lot",
+     "badge": null,
+     "note": "Cafe on Bulguk-ro below the temple. Drinks and desserts, no full meals.",
+     "order_method": null
+    }
+   ]
+  },
+  "gijang": {
+   "city": "Busan",
+   "ll": [
+    35.188,
+    129.223
+   ],
+   "r_km": 0.9,
+   "from": "Haedong Yonggungsa Temple entrance",
+   "name": [
+    "해동용궁사·기장",
+    "Haedong Yonggungsa · Gijang",
+    "海東龍宮寺・機張",
+    "海东龙宫寺·机张",
+    "Chùa Haedong Yonggungsa · Gijang"
+   ],
+   "pages": [],
+   "picks": [
+    {
+     "slot": "market_casual",
+     "pid": "ChIJQxoYtDiMaDURdLdtW1L3y4M",
+     "name_en": "Cafe Yoon",
+     "name_ko": "카페 윤",
+     "ko_ok": true,
+     "dish_en": "Coffee, lemonade, scones and pastries",
+     "show_to_staff_ko": "1명이에요. 음료 1잔 주세요.",
+     "spice_level": "None",
+     "solo_friendly": null,
+     "price_range": null,
+     "tags": [],
+     "walk_from_route": "About 23 min walk from Haedong Yonggungsa Temple entrance",
+     "badge": null,
+     "note": "Bakery cafe on the coastal road between Songjeong Beach and Osiria, on the way to the temple. Light food, no full meals.",
+     "order_method": null
+    }
+   ]
   }
  }
 }
