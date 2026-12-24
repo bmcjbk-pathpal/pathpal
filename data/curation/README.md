@@ -11,3 +11,10 @@ One file per hub (`<hub id>.py`) with a list `P` of tuples:
 - name_ko only when sure, else None. Prices only from public non-Google sources or a clearly marked "about" range typical for the dish.
 - solo: True / False (BBQ, hot pots needing 2+ servings) / None (unknown).
 - Register the hub in data/hubs.json, then run `python3 tools/curate_to_json.py && python3 tools/build_lunch.py`.
+
+## Route-corridor rule (owner decision, 2026-12-24)
+Applies only to hubs whose queue entry has `"mode": "route"`: hubs with no picks (status `todo`) and hubs with only 1–2 picks (status `refill`). Hubs that already have 3+ picks keep the hub-circle rule above and are not changed.
+- Search area: the hub circle (~0.9 km) PLUS a 1 km band on either side of the route travellers actually take to and from this hub in our itineraries (index.html day plans), e.g. Ichon Station → National Museum, Osiria Station → Haedong Yonggungsa, Samneung parking → Samneung trail. Use the stop just before and just after the hub; if a hub is not in any itinerary, use its nearest station or parking lot → hub.
+- Same quality bar (Google 4.0+ with 100+ reviews, or the Naver fallback) and same storage rules (place_id only).
+- dist_km = walking distance from the hub's `from` point in hubs.json (so the walking time stays honest); if a place is on the route rather than near the hub, say so in the note (e.g. "On the way from Ichon Station").
+- `refill`: keep every existing pick, only add new ones (no duplicates). When done set status to `done`.
