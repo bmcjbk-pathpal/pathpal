@@ -719,6 +719,47 @@ body:has(.hm) .vzfab{display:none!important}
 .lin-go{font-weight:700;opacity:.55;margin-left:2px}
 .tdx{margin-top:10px}.tdxb{background:none;border:0;padding:6px 0;color:#c0392b;font-size:14px;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .tdx>span{display:block;font-size:14px;color:var(--fg,#15181e);margin-bottom:8px}.tdxc{display:flex!important;gap:8px}.tdxy{background:#c0392b;color:#fff;border:0;border-radius:999px;padding:8px 18px;font-weight:700;cursor:pointer}
+/* First visit: one intro screen with 4 strength buttons */
+.fsq{position:fixed;inset:0;overflow-y:auto;background:#121417;z-index:60;color:#fff;display:flex;flex-direction:column;-webkit-overflow-scrolling:touch}
+.fsqp{position:relative;flex:1 0 150px;min-height:150px;overflow:hidden;background:#1F2226}
+.fsqp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fsqg{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25) 0%,rgba(0,0,0,0) 30%,rgba(18,20,23,.55) 75%,#121417 100%)}
+.fsqd{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:18px;z-index:2}
+.fsqc{position:relative;flex:0 0 auto;width:100%;max-width:560px;margin:-56px auto 0;padding:0 18px calc(18px + env(safe-area-inset-bottom,0px));box-sizing:border-box}
+.fsqn b{display:block;font:800 22px 'Inter Tight',sans-serif;letter-spacing:-.02em}
+.fsqn span{display:block;font-size:12.5px;color:#c9cdd2;margin-top:3px}
+.fsqc h1{font:800 30px/1.15 'Inter Tight','Noto Sans KR',sans-serif;letter-spacing:-.02em;margin:12px 0 18px;color:#fff}
+.fsqb{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#22262c;border:1px solid #33383f;border-radius:16px;padding:13px 14px;margin:0 0 9px;color:#F2F3F4;font:inherit;cursor:pointer}
+.fsqb.pri{background:#fff;border-color:#fff;color:#111}
+.fsqe{font-size:22px;line-height:1;flex:0 0 auto}
+.fsqt{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+.fsqt b{font-size:15.5px;font-weight:800;line-height:1.3}
+.fsqb>i{font-style:normal;font-size:22px;color:#9aa1a9;flex:0 0 auto}.fsqb.pri>i{color:#111}
+.hfr{font-style:normal;font-size:11.5px;font-weight:800;color:#0a8f3c;background:#d9fbe5;border-radius:99px;padding:3px 8px;line-height:1.3}
+.fsqo{font-size:13px;color:#aab1b8;margin:6px 0 4px;text-align:center;line-height:1.4}
+.fsqs{display:block;margin:0 auto;border:0;background:none;color:#fff;font:inherit;font-size:14.5px;font-weight:600;text-decoration:underline;padding:10px 12px;cursor:pointer}
+@media(min-width:1024px){.fsqc h1{font-size:40px}}
+@media(max-height:720px){.fsqp{flex-basis:96px;min-height:96px}.fsqc{margin-top:-40px}.fsqn b{font-size:19px}.fsqc h1{font-size:24px;margin:8px 0 12px}.fsqb{padding:10px 12px;margin-bottom:7px;border-radius:14px}.fsqt b{font-size:14.5px}.fsqe{font-size:20px}.fsqo{font-size:12px;margin:4px 0 0}.fsqs{padding:8px 12px}}
+/* Home: hero card + strength rows */
+.hhr{position:relative;border-radius:18px;overflow:hidden;background:#1F2226;margin:2px 0 12px;min-height:250px;display:flex;align-items:flex-end}
+.hhr>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hhrg{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 0%,rgba(0,0,0,.35) 40%,rgba(10,12,14,.88) 100%)}
+.hhrc{position:relative;z-index:1;padding:96px 16px 16px;width:100%;box-sizing:border-box}
+.hhrk{display:block;color:#7bd88f;font-size:12.5px;font-weight:800;letter-spacing:.4px;text-transform:uppercase}
+.hhrc h2{font:800 23px/1.25 'Inter Tight','Noto Sans KR',sans-serif;letter-spacing:-.02em;margin:5px 0 6px;color:#fff}
+.hhrc p{font-size:13.5px;color:#e2e5e8;margin:0 0 12px;line-height:1.4}
+.hhrc .hnp{margin-top:6px}
+.hhrc .hpb{background:rgba(255,255,255,.25)}
+.hhrl{display:block;width:100%;border:0;background:none;color:#e8eaec;font:inherit;font-size:13.5px;text-decoration:underline;padding:10px 0 0;cursor:pointer}
+.hsrs{display:flex;flex-direction:column;gap:8px;margin:0 0 8px}
+.hsr{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#1d2127;border:1px solid #2c3138;border-radius:16px;padding:12px 14px;color:#F2F3F4;font:inherit;cursor:pointer}
+.hsre{font-size:22px;line-height:1;flex:0 0 auto}
+.hsrt{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+.hsrt b{font-size:15px;line-height:1.3}.hsrt small{font-size:12.5px;color:#9aa0a8;line-height:1.35}
+.hsr>i{font-style:normal;font-size:20px;color:#8E9399;flex:0 0 auto}
+.hchs{display:flex;gap:8px;margin:0 0 16px}
+.hch{flex:1;min-width:0;border:1px solid #2c3138;background:none;color:#cfd4d9;border-radius:99px;padding:10px 6px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
+body.hmpg .hhr{min-height:380px}
 /* Brand mark: one logo everywhere */
 .tgk{border-radius:8px}
 .mk2{display:inline-block!important;width:22px;height:22px;background:url(/favicon.svg) center/contain no-repeat;border-radius:5px;vertical-align:middle}
@@ -2620,16 +2661,18 @@ function airPhoto(){const ids=['hub-t1','icn-seoulstation','hub-t2'];let first='
 function fsSeen(){try{return localStorage.getItem('pp:fs1')==='1'}catch(e){return false}}
 function fsDone(){try{localStorage.setItem('pp:fs1','1')}catch(e){}}
 function firstScreens(){document.title='Nawagaja — Your First Trip to Korea, Without the Stress';PST={};
- const sc=(img,fb,big,small,btns,hint)=>`<section class="fsc"><img class="fsi" src="${img}" alt="" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=()=>this.remove();this.src='${fb}'"><div class="fsg"></div><div class="fsx"><h2 data-keep>${big}</h2><p data-keep>${small}</p><div class="fsb">${btns}</div></div>${hint?'<span class="fsh" aria-hidden="true">⌄</span>':''}</section>`;
- const bt=(lab,h,w)=>`<button class="${w?'fw':'fg'}" onclick="fsDone();location.hash='${h}'" data-keep>${lab}</button>`;
- const plan=L5('내 한국 여행 시작하기','Start my Korea journey','韓国旅行を始める','开始我的韩国之旅','Bắt đầu hành trình'),picks=L5('추천 일정 보기','See ready-made itineraries','モデルコースを見る','查看现成行程','Xem lịch trình mẫu');
- const air=airPhoto()||IMG.gbg;
- $('app').innerHTML=`<div class="fs3" data-keep><div class="fst"><div class="fsl"><b>Nawagaja</b><span>나와, 가자!</span></div>${langDot()}</div>
- ${sc('img/home-gyeongbokgung.jpg',IMG.gbg,L5('한국 첫 여행, 걱정 없이','Your first trip to Korea. Without the stress.','初めての韓国旅行を、不安なく。','首次韩国之旅，轻松无忧。','Chuyến đi Hàn Quốc đầu tiên. Không lo lắng.'),L5('길을 잃거나 열차를 잘못 탈까 걱정되나요? 공항에서 호텔까지, 지하철에서 다음 목적지까지 한 단계씩 안내해요.','Worried about getting lost or taking the wrong train? We guide you step by step, from the airport to your hotel and from the subway to your next stop.','道に迷ったり、電車を乗り間違えたりしないか心配？空港からホテルまで、地下鉄から次の目的地まで一歩ずつご案内します。','担心迷路或坐错车？从机场到酒店、从地铁到下一站，我们一步步带你走。','Sợ lạc đường hay đi nhầm tàu? Chúng tôi hướng dẫn từng bước, từ sân bay đến khách sạn, từ tàu điện đến điểm tiếp theo.'),bt(plan,'#/build/1',1)+bt(picks,'#/picks',0),1)}
- ${sc('img/home-airport.jpg',air,L5('방금 한국에 도착했나요?','Just landed in Korea?','韓国に着いたばかり？','刚到韩国？','Vừa đến Hàn Quốc?'),L5('교통카드 사기, 열차 찾기, 출구까지. 실제 사진으로 따라가면 돼요.','Get your transit card, find your train, take the right exit. Follow real photos. No guessing.','交通カードを買って、電車を見つけて、正しい出口へ。実際の写真で迷いません。','买交通卡、找列车、走对出口。跟着实拍照片走，不用猜。','Mua thẻ giao thông, tìm tàu, ra đúng lối. Theo ảnh thật, không cần đoán.'),bt(L5('서울 가는 길 보여주세요','Show me the way to Seoul','ソウルへの行き方を見る','带我去首尔','Chỉ đường tới Seoul'),'#/guides',1),1)}
- ${sc('img/home-gyeongju.jpg',IMG.daereungwon||IMG.gbg,L5('실제로 따라갈 수 있는 여행','A Korea trip you can actually follow','本当にたどれる韓国旅行','真正能照着走的韩国行程','Chuyến đi Hàn Quốc bạn thật sự theo được'),L5('장소 목록이 아니라, 이동 방법까지 이어진 서울·부산·경주 일정','Not just a list of places. Seoul, Busan and Gyeongju days that make sense from one stop to the next.','場所のリストではなく、移動までつながったソウル・釜山・慶州の旅程','不只是景点清单，而是首尔、釜山、庆州站站相连的行程','Không chỉ là danh sách địa điểm. Lịch Seoul, Busan, Gyeongju nối liền từng điểm.'),bt(L5('걱정 없는 여행 계획하기','Plan my stress-free trip','安心の旅を計画する','规划轻松行程','Lên kế hoạch nhẹ nhàng'),'#/build/1',1)+bt(picks,'#/picks',0),0)}
- </div>`;
- if(!airPhoto()){let n=0;const t=setInterval(()=>{const u=airPhoto(),im=document.querySelectorAll('.fs3 .fsi')[1];if(!im||++n>25){clearInterval(t);return}if(u){if(im.src!==u&&(/visitkorea/.test(im.src)||im.naturalWidth===0))im.src=u;clearInterval(t)}},700)}}
+ const go=js=>`fsDone();${js}`;
+ const bt=(e,lab,js,cls,extra)=>`<button class="fsqb${cls?' '+cls:''}" onclick="${go(js)}" data-keep><span class="fsqe" aria-hidden="true">${e}</span><span class="fsqt"><b>${lab}</b>${extra||''}</span><i aria-hidden="true">›</i></button>`;
+ const city=homeCity();
+ $('app').innerHTML=`<div class="fsq" data-keep><div class="fsqp"><img src="${IMG.gbg}" alt="" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()"><div class="fsqg"></div><div class="fsqd">${langDot()}</div></div>
+ <div class="fsqc"><div class="fsqn"><b>Nawagaja</b><span>나와! 가자! · ${L5("Come along with me — let's go!","Come along with me — let's go!",'一緒に行こう！','一起出发吧！','Cùng đi nào!')}</span></div>
+ <h1>${L5('한국 첫 여행,<br>걱정 없이.','Your first trip to Korea.<br>Without the stress.','初めての韓国旅行を、<br>不安なく。','首次韩国之旅，<br>轻松无忧。','Chuyến đi Hàn Quốc đầu tiên.<br>Không lo lắng.')}</h1>
+ ${bt('📅',L5('나에게 맞춘 일정, 1분이면 짜 드려요','Your own itinerary in 1 minute','あなただけの旅程、1分で完成','专属行程，1分钟搞定','Lịch trình riêng cho bạn, xong trong 1 phút'),"location.hash='#/build/1'",'pri')}
+ ${bt('🗺️',L5('걸어서 도는 추천 일정 바로 보기','Walkable ready-made itineraries','歩いて回れるモデルコースを見る','查看步行即可游览的推荐行程','Xem lịch trình mẫu đi bộ được'),`FV.city='${city}';FV.zone='';location.hash='#/picks'`)}
+ ${bt('📷',L5('공항·역, 사진 보며 따라가기','Airport & stations: follow real photos','空港・駅は写真を見ながら進む','机场·车站，跟着照片走','Sân bay & ga: đi theo ảnh thật'),"location.hash='#/guides'")}
+ ${bt('🤖',L5('길 잃으면 사진 찍어 AI에게 묻기','Lost? Snap a photo and ask AI','迷ったら写真を撮ってAIにきく','迷路了？拍照问AI','Lạc đường? Chụp ảnh hỏi AI'),"render();window.visionNew&&visionNew('','')",'hicv',`<em class="hfr">${L5('매일 무료 5회','5 free a day','毎日無料5回','每天免费5次','5 lượt miễn phí mỗi ngày')}</em>`)}
+ <p class="fsqo">🚶 ${L5('고른 일정은 걸어서 길찾기까지 이어져요','Your plan comes with walking directions, door to door','選んだ旅程は徒歩ナビまでつながります','选好的行程可直接步行导航','Lịch trình đã chọn có chỉ đường đi bộ tận nơi')}</p>
+ <button class="fsqs" onclick="${go('render()')}" data-keep>${L5('먼저 둘러볼게요 →','Just look around first →','まず見てみる →','先随便看看 →','Xem qua trước →')}</button></div></div>`}
 
 /* ---------- Dark home ---------- */
 function homeCity(){const cs=(P.legs||[]).map(l=>l.c);let c=HMS.city;if(!c||!CN[c])c=cs[0]||P.c||'Seoul';return c}
@@ -2647,6 +2690,19 @@ function crEnter(){const v=((document.getElementById('hcrc')||{}).value||'').tri
 function crLeave(){try{localStorage.removeItem('pp:creator')}catch(e){}flash(L2('제작자 모드를 껐어요.','Creator mode is off.'));HMS.menu=0;homePage()}
 function homeWalk(pid){const p=PST[pid];if(!p){location.hash='#/today';return}const i=p.items.findIndex(x=>x.k==='leg');if(i<0||p.items[i].g&&p.items[i].g.k==='u'){location.hash='#/today';return}segGo(pid,i)}
 function homeTaxi(pid){const p=PST[pid],f=firstStop(p);if(!f){location.hash='#/today';return}helpTo(f.x.en||f.x.n,f.x.n)}
+/* home: strength rows and the hero card (photo + next step) */
+function hsr(e,t,sub,fn,cls,extra){return `<button class="hsr${cls?' '+cls:''}" onclick="${fn}" data-keep><span class="hsre" aria-hidden="true">${e}</span><span class="hsrt"><b>${t}</b>${sub?`<small>${esc(sub)}</small>`:''}${extra||''}</span><i aria-hidden="true">›</i></button>`}
+function homeHero(city,day,pid,fs,l1,l2,bar,ph,today3){
+ const fb=hImg(CITYIMG[city])||IMG.gbg,img=`<img src="${ph}" alt="" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=()=>this.remove();this.src='${fb}'"><div class="hhrg"></div>`;
+ const card=(k,t,sub,btn,link)=>`<div class="hhr" data-keep>${img}<div class="hhrc"><small class="hhrk">${k}</small><h2>${t}</h2>${sub?`<p>${sub}</p>`:''}${btn}${link||''}</div></div>`;
+ const cta=(lab,fn)=>`<button class="hnp" onclick="${fn}" data-keep>${lab}</button>`;
+ if(!trip&&!SP.length)return card(L5('여기서 시작하세요','Start here','ここから始めましょう','从这里开始','Bắt đầu từ đây'),L5('나에게 맞춘 일정,<br>1분이면 짜 드려요','Your own itinerary,<br>built in 1 minute','あなただけの旅程、<br>1分で完成','专属行程，<br>1分钟搞定','Lịch trình riêng cho bạn,<br>xong trong 1 phút'),L5('며칠 · 누구와 · 여행 스타일만 고르면 걷는 동선과 점심까지.','Pick your days, who is coming and your style. We plan the walking route and lunch too.','日数・同行者・スタイルを選ぶだけで、歩くルートとランチまで。','选好天数、同行者和风格，步行路线和午餐都帮你排好。','Chọn số ngày, người đi cùng và phong cách. Có cả lộ trình đi bộ và bữa trưa.'),cta(L5('내 일정 만들기 →','Build my itinerary →','旅程を作る →','生成我的行程 →','Tạo lịch trình →'),"location.hash='#/build/1'"));
+ if(!trip)return card(esc(l1),esc(l2),'',cta(L5('내 일정 열기 →','Open my itinerary →','旅程を開く →','打开我的行程 →','Mở lịch trình →'),"location.hash='#/trip'"));
+ if(!day)return card(esc(cityL(city)),esc(l1),esc(l2),cta(L5('추천 일정 보기 →','See ready-made itineraries →','モデルコースを見る →','查看推荐行程 →','Xem lịch trình mẫu →'),`FV.city='${city}';FV.zone='';location.hash='#/picks'`));
+ let t=esc(l2),sub=esc(today3);
+ if(fs){t=esc(stopName(fs.x))+(fs.time?' · '+esc(fs.time):'');let n=null;try{n=nearStn(fs.x,city)}catch(e){}
+  if(n){const en=n.t[1].replace(/\s*\(.*$/,''),ko=n.t[2].replace(/\(.*$/,'');sub=esc(L5(ko+'역 · 걸어서 약 '+n.w+'분',en+' Station · about '+n.w+' min walk',en+'駅 · 徒歩約'+n.w+'分',en+'站 · 步行约'+n.w+'分钟','Ga '+en+' · đi bộ khoảng '+n.w+' phút'))}}
+ return card(esc(l1)+bar,t,sub,cta(L5('걸어서 가기 →','Walk me there →','歩いて行く →','步行前往 →','Đi bộ tới đó →'),`homeWalk('${pid}')`),`<button class="hhrl" onclick="location.hash='#/today'" data-keep>${L5('오늘 일정 전체 보기','See today\'s full plan','今日の旅程をすべて見る','查看今天全部行程','Xem cả lịch hôm nay')}</button>`)}
 function homePage(){document.title='Nawagaja — Your First Trip to Korea, Without the Stress';PST={};
  const city=homeCity(),posts=trip?genPosts():[];posts.forEach((p,i)=>{PST['h'+i]=p});
  const day=homeDay(posts,city),pid=day?'h'+posts.indexOf(day):'',fs=firstStop(day),cityDays=posts.filter(p=>p.city===city).length,tot=posts.length;
@@ -2665,16 +2721,15 @@ function homePage(){document.title='Nawagaja — Your First Trip to Korea, Witho
  const rows=[
   row(L5('나의 여행 스타일','Your travel style','旅のスタイル','我的旅行风格','Phong cách du lịch'),styleLine(),"location.hash='#/style'"),
   row(L5('내 일정','My itinerary','わたしの旅程','我的行程','Lịch trình của tôi'),L5('나에게 맞춘 일자별 일정','Your days, built for you','あなたに合わせた日ごとのプラン','为你定制的每日行程','Từng ngày, dành riêng cho bạn')+(trip?' · '+tripLine():'')+(SP.length?' · '+L5('저장 '+SP.length+'개',SP.length+' saved',SP.length+'件保存',SP.length+'个已保存',SP.length+' đã lưu'):''),"location.hash='#/trip'"),
-  row(L5('바로 쓰는 추천 일정','Ready-made itineraries','そのまま使えるモデルコース','现成推荐行程','Lịch trình mẫu có sẵn'),L5('에디터가 직접 걸어 본 코스. 저장하고 바로 출발','Walked by our editors. Save one and go.','編集部が歩いたコース。保存してすぐ出発','编辑亲自走过。收藏即可出发','Biên tập viên đã đi thử. Lưu lại và lên đường.'),`FV.city='${city}';FV.zone='';location.hash='#/picks'`),
   row(L5('가기 전에 물어보세요','Ask before you go','出発前に質問','出发前提问','Hỏi trước khi đi'),L5('24시간 안에 답해요','Reply within 24 hours','24時間以内に返信','24小时内回复','Trả lời trong 24 giờ'),"location.hash='#/ask'"),
   row(L5('여행 도움말','Korea travel help','旅のお助けガイド','旅行求助指南','Trợ giúp du lịch'),L5('이동 팁 · 실수 방지 · 막차 · 한국어 보여주기','Transit tips · Mistakes · Last train · Korean phrases','移動のコツ・失敗例・終電・韓国語','出行贴士 · 避坑 · 末班车 · 韩语','Mẹo đi lại · Sai lầm · Tàu cuối · Tiếng Hàn'),"location.href='/guides/'")].join('');
  const menu=`<div class="hmn${HMS.menu?' on':''}" onclick="if(event.target===this)homeMenu()"><div class="hmb"><button class="hmcl" onclick="homeMenu()" aria-label="close">✕</button><h3 data-keep>${L5('언어','Language','言語','语言','Ngôn ngữ')}</h3><div class="hml">${Object.keys(LANGS).map(k=>`<button aria-pressed="${k===LANG}" onclick="setSiteLang('${k}')" data-keep>${LANGS[k]}</button>`).join('')}</div>
   <button class="hmi" onclick="homeMenu();fdbOpen()" data-keep>💬 ${L5('도착 후기 남기기','Arrival feedback','到着後の感想','到达反馈','Phản hồi khi đến')}</button>
   ${isCr()?`<p class="hmc" data-keep>${L5('제작자 모드 켜짐','Creator mode is on','クリエイターモード中','创作者模式已开启','Đang bật chế độ tác giả')}</p><button class="hmi" onclick="crLeave()" data-keep>${L5('제작자 모드 끄기','Turn off creator mode','クリエイターモードを終了','关闭创作者模式','Tắt chế độ tác giả')}</button>`:`<details class="hmd"><summary data-keep>${L5('제작자 모드','Creator mode','クリエイターモード','创作者模式','Chế độ tác giả')}</summary><div class="hmr"><input id="hcrc" type="password" placeholder="creator code" autocomplete="off"><button onclick="crEnter()" data-keep>OK</button></div></details>`}</div></div>`;
  $('app').innerHTML=`<div class="hm" data-keep><div class="hmt"><label class="hcs"><span>${cityL(city)}</span><b aria-hidden="true">▾</b><select onchange="setHomeCity(this.value)" aria-label="City">${Object.keys(CN).map(c=>`<option value="${c}"${c===city?' selected':''}>${cityL(c)}</option>`).join('')}</select></label><span class="sp"></span><button class="hib" onclick="location.hash='#/ask'" aria-label="Ask before you go">${SVGI.chat}</button><button class="hib" onclick="homeMenu()" aria-label="Menu">${SVGI.menu}</button></div>
- ${!trip&&!SP.length?`<div class="hnx"><small data-keep>${L5('여기서 시작하세요','Start here','ここから始めましょう','从这里开始','Bắt đầu từ đây')}</small><b data-keep>${L5('누구와 가는지 알려주세요. 실제로 따라갈 수 있는 일차별 코스를 만들어 드려요.','Tell us who you travel with. We build days you can actually follow.','同行者を教えてください。本当にたどれる日ごとのコースを作ります。','告诉我们你和谁同行，我们规划你真正能照着走的每一天。','Cho biết bạn đi cùng ai. Chúng tôi lên lịch từng ngày bạn thật sự theo được.')}</b><button class="hnp" onclick="location.hash='#/build/1'" data-keep>${L5('내 한국 여행 시작하기 →','Start my Korea journey →','韓国旅行を始める →','开始我的韩国之旅 →','Bắt đầu hành trình →')}</button><button class="hnk" onclick="location.hash='#/guides'" data-keep>✈️ ${L5('방금 도착했나요? 서울 가는 길 →','Just landed? Show me the way to Seoul →','着いたばかり？ソウルへの行き方 →','刚到？带我去首尔 →','Vừa đến? Chỉ đường tới Seoul →')}</button></div>`:`<div class="hst"><b>${esc(l1)}</b>${bar}<small>${esc(l2)}</small></div>`}
- <div class="hph"><img src="${ph}" alt="" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=()=>this.remove();this.src='${hImg(CITYIMG[city])||IMG.gbg}'"></div>
- <div class="hics">${icon('dir',L5('길찾기','Directions','道案内','路线','Chỉ đường'),"location.hash='#/guides'")}${icon('cam',L5('사진 길묻기','Ask by photo','写真で道案内','拍照问路','Hỏi bằng ảnh'),`window.visionNew&&visionNew(${JSON.stringify(fs?stopName(fs.x):'').replace(/"/g,'&quot;')},${JSON.stringify(homeVisCtx(fs,city)).replace(/"/g,'&quot;')})`).replace('class="hic"','class="hic hicv"')}${icon('today',L5('오늘','Today','今日','今日','Hôm nay'),"location.hash='#/today'").replace('class="hic"','class="hic hict"')}${icon('walk',L5('걸어서 가기','Walk me there','歩いて行く','步行前往','Đi bộ tới đó'),`homeWalk('${pid}')`)}${icon('taxi',L5('택시 카드','Taxi card','タクシーカード','出租车卡','Thẻ taxi'),`homeTaxi('${pid}')`)}</div>
+ ${homeHero(city,day,pid,fs,l1,l2,bar,ph,today3)}
+ <div class="hsrs">${hsr('🗺️',L5('걸어서 도는 추천 일정','Walkable ready-made itineraries','歩いて回れるモデルコース','步行即可游览的推荐行程','Lịch trình mẫu đi bộ được'),L5('에디터가 직접 걸어 본 코스. 저장하고 바로 출발','Walked by our editors. Save one and go.','編集部が歩いたコース。保存してすぐ出発','编辑亲自走过。收藏即可出发','Biên tập viên đã đi thử. Lưu lại và lên đường.'),`FV.city='${city}';FV.zone='';location.hash='#/picks'`)}${hsr('📷',L5('공항·역, 사진 보며 따라가기','Airport & stations: follow real photos','空港・駅は写真を見ながら進む','机场·车站，跟着照片走','Sân bay & ga: đi theo ảnh thật'),L5('인천공항 → 서울, 한 단계씩 사진으로','Incheon Airport → Seoul, step by step in photos','仁川空港 → ソウル、写真で一歩ずつ','仁川机场 → 首尔，照片一步步带路','Sân bay Incheon → Seoul, từng bước bằng ảnh'),"location.hash='#/guides'")}${hsr('🤖',L5('길 잃으면 사진 찍어 AI에게 묻기','Lost? Snap a photo and ask AI','迷ったら写真を撮ってAIにきく','迷路了？拍照问AI','Lạc đường? Chụp ảnh hỏi AI'),'',`window.visionNew&&visionNew(${JSON.stringify(fs?stopName(fs.x):'').replace(/"/g,'&quot;')},${JSON.stringify(homeVisCtx(fs,city)).replace(/"/g,'&quot;')})`,'hicv',`<em class="hfr">${L5('매일 무료 5회','5 free a day','毎日無料5回','每天免费5次','5 lượt miễn phí mỗi ngày')}</em>`)}</div>
+ <div class="hchs"><button class="hch" onclick="homeWalk('${pid}')" data-keep>🚶 ${L5('걸어서 가기','Walk me there','歩いて行く','步行前往','Đi bộ tới đó')}</button><button class="hch" onclick="homeTaxi('${pid}')" data-keep>🚕 ${L5('택시 카드','Taxi card','タクシーカード','出租车卡','Thẻ taxi')}</button></div>
  <div class="hbk"><h3 data-keep>${L5('여행 예약','Book for your trip','旅の予約','行程预订','Đặt cho chuyến đi')}</h3><div class="hbg">${[
   ['🎟️',L5('데이 프로그램','Day programs','デイプログラム','一日游','Tour trong ngày'),L5('가이드 투어·체험','Guided tours & experiences','ガイドツアー・体験','导游团·体验','Tour & trải nghiệm'),"location.hash='#/tours'"],
   ['📶',L5('eSIM · 유심','eSIM · SIM','eSIM・SIM','eSIM·SIM卡','eSIM · SIM'),L5('도착하자마자 데이터','Data the moment you land','到着してすぐデータ','落地即可上网','Có mạng ngay khi đến'),"essOpen()"],
@@ -2842,11 +2897,12 @@ window.lunchShow=function(id,i){const p=LUNCH[id].picks[i];const z=document.crea
 addEventListener('hashchange',()=>lunchClose());
 })();
 
-/* ===== AI photo directions (Vision AI MVP) — free 10 tries per browser ===== */
+/* ===== AI photo directions (Vision AI MVP) — 5 free tries per browser per day ===== */
 (function(){
-const FREE=10,KEY='pp:vis',CTX=[];
-const used=()=>{try{return Math.max(0,parseInt(localStorage.getItem(KEY)||'0',10)||0)}catch(e){return 0}};
-const setUsed=n=>{try{localStorage.setItem(KEY,String(n))}catch(e){}};
+const FREE=5,KEY='pp:vis',CTX=[];
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+const used=()=>{try{const v=String(localStorage.getItem(KEY)||''),m=v.match(/^(.+):(\d+)$/);return m&&m[1]===today()?Math.max(0,parseInt(m[2],10)||0):0}catch(e){return 0}};
+const setUsed=n=>{try{localStorage.setItem(KEY,today()+':'+n)}catch(e){}};
 const left=()=>Math.max(0,FREE-used());
 const T={
  title:()=>L5('사진으로 길 묻기','Ask with a photo','写真で道をきく','拍照问路','Hỏi đường bằng ảnh'),
@@ -2857,8 +2913,8 @@ const T={
  gal:()=>L5('🖼️ 앨범에서 고르기','🖼️ From gallery','🖼️ アルバムから選ぶ','🖼️ 从相册选择','🖼️ Từ thư viện'),
  ask:()=>L5('AI에게 묻기','Ask AI','AIにきく','问AI','Hỏi AI'),
  wait:()=>L5('표지판을 읽는 중…','Reading the signs…','標識を読んでいます…','正在读取指示牌…','Đang đọc biển…'),
- left:n=>L5(`무료 ${n}/${FREE}회 남음`,`${n}/${FREE} left`,`無料 残り${n}/${FREE}回`,`免费剩余 ${n}/${FREE} 次`,`Còn ${n}/${FREE} lượt`),
- done:()=>L5('10회 무료 체험을 모두 사용했습니다. 정식 패스가 곧 오픈됩니다!','You have used all 10 free tries. The full pass is coming soon!','10回の無料体験をすべて使いました。正式パスはまもなくオープンします！','10次免费体验已全部用完。正式通行证即将推出！','Bạn đã dùng hết 10 lượt miễn phí. Gói chính thức sắp ra mắt!'),
+ left:n=>L5(`오늘 무료 ${n}/${FREE}회 남음`,`${n}/${FREE} free left today`,`本日の無料 残り${n}/${FREE}回`,`今日免费剩余 ${n}/${FREE} 次`,`Hôm nay còn ${n}/${FREE} lượt miễn phí`),
+ done:()=>L5('오늘 무료 5회를 모두 사용했어요. 내일 다시 5회가 생겨요. 여행 기간권도 곧 열려요!','You have used today\'s 5 free tries. You get 5 more tomorrow. Trip passes are coming soon!','本日の無料5回をすべて使いました。明日また5回使えます。旅行期間パスもまもなく登場！','今天的5次免费已用完，明天会再有5次。旅行期间通行证即将推出！','Bạn đã dùng hết 5 lượt miễn phí hôm nay. Ngày mai có thêm 5 lượt. Vé theo chuyến đi sắp ra mắt!'),
  err:()=>L5('지금은 답을 받지 못했어요. 잠시 후 다시 시도해 주세요. (횟수는 차감되지 않았어요)','No answer right now. Please try again shortly. (This try was not counted.)','今は回答を取得できませんでした。少し後でもう一度お試しください。（回数は減っていません）','暂时无法获取回答，请稍后再试。（未扣次数）','Hiện chưa nhận được câu trả lời. Vui lòng thử lại sau. (Không bị trừ lượt)'),
  day:()=>L5('오늘 이용 한도에 도달했어요. 내일 다시 이용해 주세요.','Daily limit reached. Please try again tomorrow.','本日の利用上限に達しました。明日またお試しください。','已达今日使用上限，请明天再试。','Đã đạt giới hạn hôm nay. Vui lòng thử lại vào ngày mai.'),
  priv:()=>L5('사진은 답변을 만드는 데만 쓰고 저장하지 않아요. 사람 얼굴이 크게 나오지 않게 찍어 주세요.','Photos are used only to answer and are not stored. Please avoid close-ups of people.','写真は回答にのみ使い、保存しません。人の顔が大きく写らないようにしてください。','照片仅用于生成回答，不会保存。请避免拍到人脸特写。','Ảnh chỉ dùng để trả lời và không được lưu. Vui lòng tránh chụp cận mặt người.'),

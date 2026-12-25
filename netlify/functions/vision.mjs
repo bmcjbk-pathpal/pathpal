@@ -7,7 +7,7 @@
 //   VISION_MODEL       (optional, default claude-haiku-5-5)
 import { getStore } from "@netlify/blobs";
 
-const DAILY_LIMIT_PER_IP = 15;
+const DAILY_LIMIT_PER_IP = 10; // site gives 5 free per browser per day; 10 per IP leaves room for shared hotel Wi-Fi
 const MAX_IMAGE_BYTES = 1.5 * 1024 * 1024; // ~1.5 MB of base64 after client resize
 const LANG_NAME = { ko: "Korean", en: "English", ja: "Japanese", zh: "Simplified Chinese", vi: "Vietnamese" };
 
@@ -76,7 +76,7 @@ export default async (req, context) => {
   const dest = String(body.dest || "").slice(0, 120).trim();
   const ctx = String(body.ctx || "").slice(0, 500).trim();
 
-  // Simple abuse guard: 15 requests per IP per day (UTC day), stored in Netlify Blobs.
+  // Simple abuse guard: 10 requests per IP per day (UTC day), stored in Netlify Blobs.
   const ip = context.ip || req.headers.get("x-nf-client-connection-ip") || "unknown";
   const day = new Date().toISOString().slice(0, 10);
   const k = `${day}/${ip}`;
