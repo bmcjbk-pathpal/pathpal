@@ -5624,6 +5624,23 @@
      "badge": null,
      "note": "On the way from Gupabal Station (Line 3), right where you board bus 704 to the village. Easy fallback lunch with many non-spicy choices.",
      "order_method": null
+    },
+    {
+     "slot": "market_casual",
+     "pid": "ChIJE_GUTreXfDURMQzx3St42KI",
+     "name_en": "Starbucks The Bukhansan",
+     "name_ko": "",
+     "ko_ok": false,
+     "dish_en": "Coffee, tea and cakes with a big Bukhansan mountain view",
+     "show_to_staff_ko": "1명이에요. 음료 1잔 주세요.",
+     "spice_level": "None",
+     "solo_friendly": null,
+     "price_range": null,
+     "tags": [],
+     "walk_from_route": "About 44 min walk from Eunpyeong Hanok Village (Yeonseo-ro)",
+     "badge": null,
+     "note": "On the way: next to the Bukhansanseong trail centre (bus 704), where the Baegundae hike starts and ends, the stop before the village. Drinks and cakes, no full meals.",
+     "order_method": null
     }
    ]
   },
