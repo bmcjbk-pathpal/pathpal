@@ -551,5 +551,22 @@
    "Chùa Haedong Yonggungsa · Gijang"
   ],
   "pages": []
+ },
+ "sanseong": {
+  "city": "Busan",
+  "ll": [
+   35.2513,
+   129.0538
+  ],
+  "r_km": 0.9,
+  "from": "Sanseong Village bus stop",
+  "name": [
+   "금정산성마을",
+   "Geumjeong Sanseong Village",
+   "金井山城マウル",
+   "金井山城村",
+   "Làng Sanseong Geumjeong"
+  ],
+  "pages": []
  }
 }

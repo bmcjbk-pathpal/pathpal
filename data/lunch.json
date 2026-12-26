@@ -5895,6 +5895,59 @@
      "order_method": null
     }
    ]
+  },
+  "sanseong": {
+   "city": "Busan",
+   "ll": [
+    35.2513,
+    129.0538
+   ],
+   "r_km": 0.9,
+   "from": "Sanseong Village bus stop",
+   "name": [
+    "금정산성마을",
+    "Geumjeong Sanseong Village",
+    "金井山城マウル",
+    "金井山城村",
+    "Làng Sanseong Geumjeong"
+   ],
+   "pages": [],
+   "picks": [
+    {
+     "slot": "non_spicy",
+     "pid": "ChIJN9c_JXGTaDURBz_2vWQ4WL8",
+     "name_en": "Dongnae Samgyetang (Bae Jong-gwan)",
+     "name_ko": "",
+     "ko_ok": false,
+     "dish_en": "Ginseng chicken soup (samgyetang)",
+     "show_to_staff_ko": "삼계탕 1개 주세요.",
+     "spice_level": "None",
+     "solo_friendly": null,
+     "price_range": "about 15,000–20,000 KRW (typical for samgyetang)",
+     "tags": [],
+     "walk_from_route": "About 113 min walk from Sanseong Village bus stop",
+     "badge": null,
+     "note": "On the way: in the Dongnae Oncheon spa area near Oncheonjang Station, where the Sanseong bus starts. Mild, warming soup.",
+     "order_method": null
+    },
+    {
+     "slot": "market_casual",
+     "pid": "ChIJreN6qpCTaDUR9xahob7glK4",
+     "name_en": "Momos Coffee (Main Branch)",
+     "name_ko": "모모스커피 본점",
+     "ko_ok": true,
+     "dish_en": "Specialty coffee and pastries",
+     "show_to_staff_ko": "1명이에요. 음료 1잔 주세요.",
+     "spice_level": "None",
+     "solo_friendly": null,
+     "price_range": null,
+     "tags": [],
+     "walk_from_route": "About 105 min walk from Sanseong Village bus stop",
+     "badge": null,
+     "note": "On the way: a short walk from Oncheonjang Station (Line 1), where the Sanseong bus starts. One of Busan’s best-known coffee roasters. Drinks and pastries, no full meals.",
+     "order_method": null
+    }
+   ]
   }
  }
 }
